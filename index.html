@@ -829,6 +829,16 @@ body:has(#mini.on) #toast{bottom:auto;top:calc(var(--safe-t) + 70px)}
 .hole{background:var(--card2);border:1px solid var(--line);border-radius:22px}
 .hole::after{content:"";position:absolute;left:12%;right:12%;bottom:8%;height:20%;border-radius:50%;background:#5a3f2c;z-index:0}
 .hole .who{z-index:1}
+.wtabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.wtabs button{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:15px}
+.wtabs button small{font-size:11px;color:var(--sub);font-variant-numeric:tabular-nums}
+.wtabs button.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.wtabs button.on small{color:var(--card);opacity:.8}
+.wtabs .own{margin-left:auto;font-size:12px}
+.hat{font-size:11px;line-height:1.3}
+.unlocks{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
+.unlocks .more{font-size:12px;color:var(--sub);font-weight:700}
+.rankcd{text-align:center;font-size:12px;color:var(--sub);margin-bottom:6px;font-variant-numeric:tabular-nums}
 
 </style>
 </head>
@@ -862,7 +872,7 @@ body:has(#mini.on) #toast{bottom:auto;top:calc(var(--safe-t) + 70px)}
 <script type="module">
 /* オンラインで遊ぶときだけ使います（たいアカウントと同じ Firebase。ログインは不要です） */
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-app.js";
-import { getFirestore, doc, collection, setDoc, getDoc, deleteDoc, onSnapshot, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
+import { getFirestore, doc, collection, setDoc, getDoc, deleteDoc, onSnapshot, query, orderBy, limit, getDocs, getDocsFromServer } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
 const app = initializeApp({
   apiKey: "AIzaSyDNKPM8KCe6RGWuaQOUDorBtjCD3IGoe1E",
   authDomain: "tai-account.firebaseapp.com",
@@ -871,7 +881,7 @@ const app = initializeApp({
   messagingSenderId: "579819210756",
   appId: "1:579819210756:web:7eba19a9d4c2ac7697cd51"
 });
-window.FBX = { db:getFirestore(app), doc, collection, setDoc, getDoc, deleteDoc, onSnapshot, query, orderBy, limit };
+window.FBX = { db:getFirestore(app), doc, collection, setDoc, getDoc, deleteDoc, onSnapshot, query, orderBy, limit, getDocs, getDocsFromServer };
 window.dispatchEvent(new Event('fbx-ready'));
 </script>
 <script>
@@ -1096,7 +1106,7 @@ const HATS = [
   {id:'neko', name:'ねこ耳', need:10}, {id:'hachimaki', name:'はちまき', need:15}, {id:'knit', name:'ニット帽', need:21},
   {id:'crown', name:'王冠', need:28}, {id:'usagi', name:'うさ耳', need:36}, {id:'phones', name:'ヘッドホン', need:45}, {id:'flower', name:'花かんむり', need:55}
 ];
-function chef({color = COLORS[0], hat = 'chef', skin = 0, mood = 'normal'} = {}, vb = '0 0 64 72'){
+function chef({color = COLORS[0], hat = 'chef', skin = 0, mood = 'normal', cloth = 'basic'} = {}, vb = '0 0 64 72'){
   const sk = SKINS[skin] || SKINS[0];
   const hats = {
     chef:`<path d="M18 22 c-8 0 -9 -12 0 -12 c1 -7 12 -9 14 -3 c3 -6 14 -4 14 3 c9 0 8 12 0 12 v6 h-28z" fill="#fff" ${L}/><path d="M18 24 h28" fill="none" stroke="#e5e7ee" stroke-width="2"/>`,
@@ -1112,9 +1122,12 @@ function chef({color = COLORS[0], hat = 'chef', skin = 0, mood = 'normal'} = {},
   };
   const eyes = mood === 'happy' ? `<path d="M22 37 q3 -4 6 0 M36 37 q3 -4 6 0" fill="none" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/>`
     : `<circle cx="25" cy="36" r="2.8" fill="${INK}"/><circle cx="39" cy="36" r="2.8" fill="${INK}"/><circle cx="26" cy="35" r=".9" fill="#fff"/><circle cx="40" cy="35" r=".9" fill="#fff"/>`;
-  return svg(`<path d="M12 72 c0 -12 8 -18 20 -18 c12 0 20 6 20 18z" fill="#fff" ${L}/><path d="M20 72 v-12 c4 3 20 3 24 0 v12z" fill="${color}" ${LT}/><path d="M28 56 l4 4 l4 -4" fill="none" stroke="${color}" stroke-width="3" stroke-linecap="round"/>
+  const body = cloth && cloth !== 'basic' && typeof CLOTH_GEN !== 'undefined' && CLOTH_GEN[cloth] ? CLOTH_GEN[cloth]()
+    : `<path d="M12 72 c0 -12 8 -18 20 -18 c12 0 20 6 20 18z" fill="#fff" ${L}/><path d="M20 72 v-12 c4 3 20 3 24 0 v12z" fill="${color}" ${LT}/><path d="M28 56 l4 4 l4 -4" fill="none" stroke="${color}" stroke-width="3" stroke-linecap="round"/>`;
+  const hatSvg = hats[hat] || (typeof HAT_GEN !== 'undefined' && HAT_GEN[hat] ? HAT_GEN[hat]() : hats.chef);
+  return svg(`${body}
     <circle cx="32" cy="36" r="18" fill="${sk}" ${L}/>${eyes}<path d="M28 43 q4 4 8 0" fill="${mood === 'happy' ? '#ff8a8a' : 'none'}" ${LT}/>
-    <ellipse cx="20" cy="42" rx="3.6" ry="2.2" fill="#ff8f9c" opacity=".6"/><ellipse cx="44" cy="42" rx="3.6" ry="2.2" fill="#ff8f9c" opacity=".6"/>${hats[hat] || hats.chef}`, vb);
+    <ellipse cx="20" cy="42" rx="3.6" ry="2.2" fill="#ff8f9c" opacity=".6"/><ellipse cx="44" cy="42" rx="3.6" ry="2.2" fill="#ff8f9c" opacity=".6"/>${hatSvg}`, vb);
 }
 
 /* ---------- 係のアイコン ---------- */
@@ -1158,6 +1171,64 @@ function logoSVG(){
   const hat = svg(`<path d="M16 34 c-10 0 -11 -15 0 -15 c1 -9 15 -11 17 -4 c4 -8 17 -5 17 4 c11 0 10 15 0 15 v8 h-34z" fill="#fff" ${L}/><path d="M16 36 h34" fill="none" stroke="#e6e1da" stroke-width="2.4"/>`, '0 0 66 46');
   return `<div class="logo" aria-label="なかよしキッチン"><span class="lg-hat">${hat}</span><span class="lg-w">なかよし<b>キッチン</b></span></div>`;
 }
+
+/* =====================================================================
+   着せ替え：帽子150種類・服150種類（形×色で作ります。★で解放）
+   ===================================================================== */
+const WPAL = [
+  {id:'ichigo', n:'いちご', c1:'#f0566a', c2:'#ffd0d8'}, {id:'mikan', n:'みかん', c1:'#ff9a3c', c2:'#fff0c8'},
+  {id:'lemon', n:'レモン', c1:'#ffd84a', c2:'#5a8adb'}, {id:'mint', n:'ミント', c1:'#5cc8a8', c2:'#e8fff6'},
+  {id:'sora', n:'そら', c1:'#5aa8ff', c2:'#ffffff'}, {id:'budou', n:'ぶどう', c1:'#9a6ad4', c2:'#f2e6ff'},
+  {id:'sakura', n:'さくら', c1:'#ffb0c8', c2:'#ffffff'}, {id:'choco', n:'チョコ', c1:'#7a4a32', c2:'#f2c9a6'},
+  {id:'yoru', n:'よる', c1:'#2e3a66', c2:'#ffd34d'}, {id:'yuki', n:'ゆき', c1:'#e9eef5', c2:'#5aa8ff'}
+];
+/* ---------- 帽子の形（c1：本体、c2：飾り） ---------- */
+const HAT_SHAPES = [
+  {id:'top', n:'シルクハット', d:(a, b) => `<rect x="20" y="2" width="24" height="20" rx="2" fill="${a}" ${L}/><rect x="20" y="15" width="24" height="4" fill="${b}"/><path d="M12 22 h40 c0 4 -6 5 -20 5 c-14 0 -20 -1 -20 -5z" fill="${a}" ${L}/>`},
+  {id:'straw', n:'麦わら帽子', d:(a, b) => `<path d="M6 24 c0 -4 12 -6 26 -6 c14 0 26 2 26 6 c0 3 -12 4 -26 4 c-14 0 -26 -1 -26 -4z" fill="#f2d08a" ${L}/><path d="M18 20 c0 -10 6 -14 14 -14 c8 0 14 4 14 14z" fill="#f2d08a" ${L}/><path d="M18 18 h28 v4 h-28z" fill="${a}"/>`},
+  {id:'cap', n:'キャップ', d:(a, b) => `<path d="M12 24 c0 -12 9 -18 20 -18 c11 0 20 6 20 18z" fill="${a}" ${L}/><path d="M32 24 c8 -2 18 -1 26 3 c-6 2 -18 2 -26 0z" fill="${a}" ${L}/><circle cx="32" cy="6" r="2.4" fill="${b}" ${LT}/><path d="M24 16 h10" stroke="${b}" stroke-width="3" stroke-linecap="round"/>`},
+  {id:'bucket', n:'バケットハット', d:(a, b) => `<path d="M8 26 l6 -6 h36 l6 6 c-8 3 -40 3 -48 0z" fill="${a}" ${L}/><path d="M16 21 c0 -10 6 -15 16 -15 c10 0 16 5 16 15z" fill="${a}" ${L}/><path d="M16 18 h32" stroke="${b}" stroke-width="2.4"/>`},
+  {id:'wizard', n:'とんがり帽子', d:(a, b) => `<path d="M10 26 c6 -3 38 -3 44 0 c-6 3 -38 3 -44 0z" fill="${a}" ${L}/><path d="M18 25 l16 -24 l12 24z" fill="${a}" ${L}/><path d="M30 12 l1.4 3 l3 .3 l-2.3 2 l.7 3 l-2.8 -1.6 l-2.8 1.6 l.7 -3 l-2.3 -2 l3 -.3z" fill="${b}"/>`},
+  {id:'santa', n:'サンタ帽', d:(a, b) => `<path d="M14 24 c0 -12 10 -18 20 -18 c8 0 14 6 18 14 l-6 4z" fill="${a}" ${L}/><path d="M12 22 h36 v6 h-36z" fill="#fff" ${L}/><circle cx="52" cy="22" r="4.6" fill="#fff" ${L}/><path d="M22 14 l3 3" stroke="${b}" stroke-width="2"/>`},
+  {id:'helmet', n:'ヘルメット', d:(a, b) => `<path d="M10 28 c0 -14 10 -22 22 -22 c12 0 22 8 22 22z" fill="${a}" ${L}/><path d="M8 28 h48" ${L}/><path d="M32 6 v22" stroke="${b}" stroke-width="3"/>${hl(22, 14, 5, 2.6)}`},
+  {id:'band', n:'カチューシャ', d:(a, b) => `<path d="M12 28 c0 -14 9 -20 20 -20 c11 0 20 6 20 20" fill="none" stroke="${INK}" stroke-width="5.4"/><path d="M12 28 c0 -14 9 -20 20 -20 c11 0 20 6 20 20" fill="none" stroke="${a}" stroke-width="3"/><circle cx="20" cy="12" r="4" fill="${b}" ${LT}/><circle cx="20" cy="12" r="1.6" fill="${a}"/>`},
+  {id:'kuma', n:'くま耳', d:(a, b) => `<circle cx="16" cy="14" r="7.5" fill="${a}" ${L}/><circle cx="48" cy="14" r="7.5" fill="${a}" ${L}/><circle cx="16" cy="14" r="3.6" fill="${b}"/><circle cx="48" cy="14" r="3.6" fill="${b}"/>`},
+  {id:'inu', n:'いぬ耳', d:(a, b) => `<path d="M14 18 c-6 2 -8 14 -4 18 c3 -4 6 -8 8 -14z" fill="${a}" ${L}/><path d="M50 18 c6 2 8 14 4 18 c-3 -4 -6 -8 -8 -14z" fill="${a}" ${L}/><path d="M16 16 c4 -6 28 -6 32 0" fill="none" stroke="${b}" stroke-width="3"/>`},
+  {id:'tiara', n:'ティアラ', d:(a, b) => `<path d="M18 22 l2 -8 l5 5 l7 -10 l7 10 l5 -5 l2 8z" fill="${a}" ${L}/><circle cx="32" cy="13" r="2.4" fill="${b}" ${LT}/><circle cx="22" cy="17" r="1.6" fill="${b}"/><circle cx="42" cy="17" r="1.6" fill="${b}"/>`},
+  {id:'party', n:'パーティー帽', d:(a, b) => `<path d="M22 22 l10 -20 l10 20z" fill="${a}" ${L}/><path d="M26 14 l10 3 M24 19 l14 2" stroke="${b}" stroke-width="2.4"/><circle cx="32" cy="2" r="3" fill="${b}" ${LT}/>`},
+  {id:'bandana', n:'バンダナ', d:(a, b) => `<path d="M12 26 c0 -12 9 -18 20 -18 c11 0 20 6 20 18 c-10 -2 -30 -2 -40 0z" fill="${a}" ${L}/>${dots([[20, 18], [28, 14], [36, 14], [44, 18], [32, 21], [24, 22], [40, 22]], 1.6, b)}<path d="M50 24 l8 2 l-4 6z" fill="${a}" ${LT}/>`},
+  {id:'goggle', n:'ゴーグル', d:(a, b) => `<path d="M12 26 c0 -12 9 -18 20 -18 c11 0 20 6 20 18" fill="none" stroke="${a}" stroke-width="4"/><circle cx="24" cy="18" r="6" fill="${b}" stroke="${a}" stroke-width="3"/><circle cx="40" cy="18" r="6" fill="${b}" stroke="${a}" stroke-width="3"/>${hl(22, 16, 2, 1.2)}${hl(38, 16, 2, 1.2)}`}
+];
+/* ---------- 服の形（胸から下の絵） ---------- */
+const TORSO = 'M12 72 c0 -12 8 -18 20 -18 c12 0 20 6 20 18z';
+const patt = (id, body) => `<defs><pattern id="${id}" width="8" height="8" patternUnits="userSpaceOnUse">${body}</pattern></defs>`;
+const CLOTH_SHAPES = [
+  {id:'tee', n:'Tシャツ', d:(a, b) => `<path d="${TORSO}" fill="${a}" ${L}/><path d="M26 55 q6 5 12 0" fill="none" stroke="${b}" stroke-width="2.4"/>`},
+  {id:'parka', n:'パーカー', d:(a, b) => `<path d="${TORSO}" fill="${a}" ${L}/><path d="M22 56 c2 6 18 6 20 0" fill="${b}" ${LT}/><path d="M29 60 v7 M35 60 v7" stroke="${b}" stroke-width="2" stroke-linecap="round"/><rect x="24" y="66" width="16" height="6" rx="2" fill="none" ${LT}/>`},
+  {id:'border', n:'ボーダー', d:(a, b, k) => `${patt('bd' + k, `<rect width="8" height="8" fill="#fff"/><rect width="8" height="4" fill="${a}"/>`)}<path d="${TORSO}" fill="url(#bd${k})" ${L}/>`},
+  {id:'dot', n:'ドット', d:(a, b, k) => `${patt('dt' + k, `<rect width="8" height="8" fill="${a}"/><circle cx="4" cy="4" r="1.6" fill="${b}"/>`)}<path d="${TORSO}" fill="url(#dt${k})" ${L}/>`},
+  {id:'check', n:'チェック', d:(a, b, k) => `${patt('ck' + k, `<rect width="8" height="8" fill="${b}"/><rect width="4" height="8" fill="${a}" opacity=".55"/><rect width="8" height="4" fill="${a}" opacity=".55"/>`)}<path d="${TORSO}" fill="url(#ck${k})" ${L}/>`},
+  {id:'stripe', n:'ストライプ', d:(a, b, k) => `${patt('st' + k, `<rect width="8" height="8" fill="#fff"/><rect width="3" height="8" fill="${a}"/>`)}<path d="${TORSO}" fill="url(#st${k})" ${L}/>`},
+  {id:'sailor', n:'セーラー服', d:(a, b) => `<path d="${TORSO}" fill="#fff" ${L}/><path d="M18 58 l14 10 l14 -10 l4 6 l-18 6 l-18 -6z" fill="${a}" ${LT}/><path d="M28 64 l4 4 l4 -4 l-2 6 h-4z" fill="${b}" ${LT}/>`},
+  {id:'kimono', n:'着物', d:(a, b) => `<path d="${TORSO}" fill="${a}" ${L}/><path d="M26 54 l6 10 l6 -10" fill="none" stroke="#fff" stroke-width="2.4"/><rect x="13" y="64" width="38" height="6" fill="${b}" ${LT}/>`},
+  {id:'suit', n:'スーツ', d:(a, b) => `<path d="${TORSO}" fill="${a}" ${L}/><path d="M26 54 l6 14 l6 -14z" fill="#fff" ${LT}/><path d="M30 58 h4 l1 9 l-3 3 l-3 -3z" fill="${b}" ${LT}/>`},
+  {id:'overall', n:'オーバーオール', d:(a, b) => `<path d="${TORSO}" fill="${b}" ${L}/><path d="M20 72 v-10 h24 v10z" fill="${a}" ${LT}/><path d="M22 62 l-3 -7 M42 62 l3 -7" stroke="${a}" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="65" r="1.4" fill="#fff"/><circle cx="40" cy="65" r="1.4" fill="#fff"/>`},
+  {id:'jersey', n:'ジャージ', d:(a, b) => `<path d="${TORSO}" fill="${a}" ${L}/><path d="M32 55 v17" stroke="#fff" stroke-width="2"/><path d="M15 64 l5 -8 M49 64 l-5 -8" stroke="${b}" stroke-width="3" stroke-linecap="round"/>`},
+  {id:'vest', n:'ベスト', d:(a, b) => `<path d="${TORSO}" fill="#fff" ${L}/><path d="M14 72 c0 -10 6 -15 12 -16 l6 16z M50 72 c0 -10 -6 -15 -12 -16 l-6 16z" fill="${a}" ${LT}/><circle cx="32" cy="64" r="1.4" fill="${b}"/><circle cx="32" cy="69" r="1.4" fill="${b}"/>`},
+  {id:'dress', n:'ワンピース', d:(a, b) => `<path d="${TORSO}" fill="${a}" ${L}/><path d="M22 56 c3 4 7 4 10 1 c3 3 7 3 10 -1" fill="none" stroke="${b}" stroke-width="3" stroke-linecap="round"/>${dots([[24, 66], [32, 64], [40, 66]], 1.8, b)}`},
+  {id:'coat', n:'コックコート', d:(a, b) => `<path d="${TORSO}" fill="#fff" ${L}/><path d="M24 55 c3 4 13 4 16 0 l-2 5 c-3 2 -9 2 -12 0z" fill="${a}" ${LT}/>${dots([[27, 64], [37, 64], [27, 69], [37, 69]], 1.6, b === '#ffffff' ? a : b)}`},
+  {id:'apron', n:'エプロン', d:(a, b) => `<path d="${TORSO}" fill="${b === '#ffffff' ? '#f2f2f2' : b}" ${L}/><path d="M20 72 v-12 c4 3 20 3 24 0 v12z" fill="${a}" ${LT}/><path d="M28 56 l4 4 l4 -4" fill="none" stroke="${a}" stroke-width="3" stroke-linecap="round"/>`}
+];
+/* ---------- 一覧（150ずつ） ---------- */
+const HAT_GEN = {}, CLOTH_GEN = {};
+const extraHats = [];
+HAT_SHAPES.forEach((s, si) => WPAL.forEach((p, pi) => { const id = `h_${s.id}_${p.id}`; HAT_GEN[id] = () => s.d(p.c1, p.c2); extraHats.push({id, name:`${s.n}（${p.n}）`, si, pi}); }));
+/* 形ごとに色を順番に混ぜて、★が少しずつ必要になるように並べます */
+extraHats.sort((a, b) => a.pi - b.pi || a.si - b.si).forEach((h, i) => HATS.push({id:h.id, name:h.name, need:56 + i * 3}));
+const CLOTHES = [{id:'basic', name:'エプロン（いつもの）', need:0}];
+const clothList = [];
+CLOTH_SHAPES.forEach((s, si) => WPAL.forEach((p, pi) => { const id = `c_${s.id}_${p.id}`; CLOTH_GEN[id] = () => s.d(p.c1, p.c2, si * 10 + pi); clothList.push({id, name:`${s.n}（${p.n}）`, si, pi}); }));
+clothList.sort((a, b) => a.pi - b.pi || a.si - b.si).slice(0, 149).forEach((c, i) => CLOTHES.push({id:c.id, name:c.name, need:2 + Math.floor(i * 2.6)}));
 
 /* =====================================================================
    お店・材料・料理・係
@@ -2491,7 +2562,7 @@ const PID = (() => { let p = localStorage.getItem('nk:pid'); if (!p){ p = 'p' + 
 const hostNow = () => Date.now() + (NET.isHost ? 0 : NET.offset);
 function whenFB(){ return new Promise((res, rej) => { if (window.FBX) return res(); const to = setTimeout(() => rej(new Error('offline')), 9000); window.addEventListener('fbx-ready', () => { clearTimeout(to); res(); }, {once:true}); }); }
 const roomRef = code => FBX.doc(FBX.db, ROOT, code);
-const meDoc = () => ({name:ME.name, color:ME.color, hat:ME.hat, skin:ME.skin, roles:ME.roles, up:LSJ.get('nk:up', {}), joined:NET.joined || Date.now(), last:Date.now()});
+const meDoc = () => ({name:ME.name, color:ME.color, hat:ME.hat, skin:ME.skin, roles:ME.roles, cloth:ME.cloth || 'basic', up:LSJ.get('nk:up', {}), joined:NET.joined || Date.now(), last:Date.now()});
 
 function netChanged(){
   const st = NET.st; if (!st) return;
@@ -2597,7 +2668,7 @@ function subscribe(){
       Object.entries(m).forEach(([id, p]) => {
         if (Date.now() - (p.last || 0) > 25000 && id !== PID) return;
         const cur = NET.st.players[id], keep = cur && cur.auto && !(p.roles && p.roles.length);
-        const np = {name:p.name, color:p.color, hat:p.hat, skin:p.skin, roles:keep ? cur.roles : (p.roles || []), joined:p.joined || 0, up:p.up || {}};
+        const np = {name:p.name, color:p.color, hat:p.hat, skin:p.skin, roles:keep ? cur.roles : (p.roles || []), joined:p.joined || 0, up:p.up || {}, cloth:p.cloth || 'basic'};
         if (keep) np.auto = true;
         if (!cur || JSON.stringify(cur) !== JSON.stringify(np)){ NET.st.players[id] = np; ch = true; }
       });
@@ -2766,10 +2837,11 @@ function recordResult(r){
   const ch = challengeOf(r.week);
   if (!CHAL[r.week] && ch.ok(r)){ CHAL[r.week] = 1; LSJ.set('nk:chal', CHAL); lastChal = true; }
   const after = totalStars();
-  return HATS.filter(h => h.need > before && h.need <= after);
+  return HATS.filter(h => h.need > before && h.need <= after).map(h => Object.assign({kind:'hat'}, h))
+    .concat(CLOTHES.filter(c => c.need > before && c.need <= after).map(c => Object.assign({kind:'cloth'}, c)));
 }
-const meArt = mood => chef({color:ME.color, hat:ME.hat, skin:ME.skin, mood});
-const pArt = (p, mood) => chef({color:p.color, hat:p.hat, skin:p.skin, mood});
+const meArt = mood => chef({color:ME.color, hat:ME.hat, skin:ME.skin, cloth:ME.cloth, mood});
+const pArt = (p, mood) => chef({color:p.color, hat:p.hat, skin:p.skin, cloth:p.cloth, mood});
 const BUBBLE = () => svg(`<path d="M12 14 h40 a6 6 0 0 1 6 6 v20 a6 6 0 0 1 -6 6 h-22 l-10 9 v-9 h-8 a6 6 0 0 1 -6 -6 v-20 a6 6 0 0 1 6 -6z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><circle cx="22" cy="30" r="3.4" fill="currentColor"/><circle cx="32" cy="30" r="3.4" fill="currentColor"/><circle cx="42" cy="30" r="3.4" fill="currentColor"/>`);
 const ARROW_UP = () => svg(`<path d="M32 50 V14 M18 28 L32 14 L46 28" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`);
 const ARROW_DN = () => svg(`<path d="M32 14 V50 M18 36 L32 50 L46 36" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`);
@@ -2867,6 +2939,7 @@ function showHelp(){
     <button class="btn green" data-h="x">閉じる</button>`, 'helpov');
   o.onclick = e => { if (e.target.closest('[data-h]') || e.target === o){ sfx('tap'); closeOv(); } };
 }
+let dressTab = 'hat', dressOwn = false;
 function renderDress(){
   const s = totalStars(), d = $('#dress');
   d.innerHTML = `<div class="topbar"><button class="btn round" data-a="back" aria-label="戻る"><span class="ic mono">${ICON.back()}</span></button><h2>着せ替え</h2><span class="starcount"><span class="ic">${ICON.star()}</span>${s}</span></div>
@@ -2875,19 +2948,24 @@ function renderDress(){
     <div class="card opts">
       <div><h4>エプロン</h4><div class="swatches">${COLORS.map(c => `<button data-color="${c}" class="${ME.color === c ? 'on' : ''}" style="background:${c}" aria-label="色"></button>`).join('')}</div></div>
       <div><h4>肌</h4><div class="swatches">${SKINS.map((c, i) => `<button data-skin="${i}" class="${ME.skin === i ? 'on' : ''}" style="background:${c}" aria-label="肌"></button>`).join('')}</div></div>
-      <div><h4>帽子（★で解放）</h4><div class="hats">${HATS.map(h => { const lock = h.need > s; return `<button class="hat ${ME.hat === h.id ? 'on' : ''} ${lock ? 'lock' : ''}" data-hat="${h.id}" ${lock ? 'data-lock="1"' : ''}>
-        <div class="av">${chef({color:ME.color, hat:h.id, skin:ME.skin})}</div>${esc(h.name)}${lock ? `<span class="need"><i>${ICON.star()}</i>${h.need}</span>` : ''}</button>`; }).join('')}</div></div>
+      <div><div class="wtabs"><button data-wt="hat" class="${dressTab === 'hat' ? 'on' : ''}">帽子<small>${HATS.filter(h => h.need <= s).length}/${HATS.length}</small></button><button data-wt="cloth" class="${dressTab === 'cloth' ? 'on' : ''}">服<small>${CLOTHES.filter(h => h.need <= s).length}/${CLOTHES.length}</small></button>
+        <button data-wt="own" class="own ${dressOwn ? 'on' : ''}">解放済みだけ</button></div>
+        <div class="hats">${(dressTab === 'hat' ? HATS : CLOTHES).filter(h => !dressOwn || h.need <= s).map(h => { const lock = h.need > s, isHat = dressTab === 'hat', on = isHat ? ME.hat === h.id : (ME.cloth || 'basic') === h.id;
+          return `<button class="hat ${on ? 'on' : ''} ${lock ? 'lock' : ''}" ${isHat ? `data-hat="${h.id}"` : `data-cloth="${h.id}"`} ${lock ? `data-lock="1" data-need="${h.need}"` : ''}>
+          <div class="av">${chef({color:ME.color, hat:isHat ? h.id : ME.hat, skin:ME.skin, cloth:isHat ? ME.cloth : h.id})}</div>${esc(h.name)}${lock ? `<span class="need"><i>${ICON.star()}</i>${h.need}</span>` : ''}</button>`; }).join('')}</div></div>
     </div></div>`;
   show('dress');
 }
 $('#dress').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.a === 'back'){ sfx('tap'); const n = $('#drName').value.trim(); if (n) ME.name = n.slice(0, 8); saveMe(); renderTitle(); return; }
-  if (b.dataset.lock){ sfx('nope'); toastMsg(`★${HATS.find(h => h.id === b.dataset.hat).need}で解放`); return; }
+  if (b.dataset.wt){ sfx('tap'); if (b.dataset.wt === 'own') dressOwn = !dressOwn; else dressTab = b.dataset.wt; const sc = $('#dress .opts').scrollTop; renderDress(); if (b.dataset.wt === 'own') $('#dress .opts').scrollTop = sc; return; }
+  if (b.dataset.lock){ sfx('nope'); toastMsg(`★${b.dataset.need}で解放`); return; }
   const n = $('#drName').value.trim(); if (n) ME.name = n.slice(0, 8);
   if (b.dataset.color) ME.color = b.dataset.color;
   if (b.dataset.skin) ME.skin = +b.dataset.skin;
   if (b.dataset.hat) ME.hat = b.dataset.hat;
+  if (b.dataset.cloth) ME.cloth = b.dataset.cloth;
   saveMe(); sfx('pop'); renderDress();
 });
 
@@ -3647,7 +3725,7 @@ function showResult(){
     <div class="res-row"><span class="pill"><i>${ICON.heart()}</i>笑顔 ${r.served}/${r.total}</span><span class="pill"><i>${ICON.coin()}</i>${r.coins}${lastRecord ? '<em class="rec">新記録</em>' : ''}</span><span class="pill sub">最高 ${COINBEST[`${r.week}:${r.stage}`] || r.coins}</span><span class="pill"><i>${ICON.star()}</i>合計 ${totalStars()}</span></div>
     ${lastChal ? `<div class="chalok"><small>チャレンジ達成</small><b>${esc(challengeOf(r.week).desc)}</b><span>★3</span></div>` : ''}
     ${statsHTML(st, r)}
-    ${unlocked.map(h => `<div class="unlock"><div class="av">${chef({color:ME.color, hat:h.id, skin:ME.skin, mood:'happy'})}</div><div style="text-align:left"><small>新しい着せ替え</small><br><b>${esc(h.name)}</b></div></div>`).join('')}
+    ${unlocked.length ? `<div class="unlocks">${unlocked.slice(0, 3).map(h => `<div class="unlock"><div class="av">${chef({color:ME.color, hat:h.kind === 'hat' ? h.id : ME.hat, skin:ME.skin, cloth:h.kind === 'cloth' ? h.id : ME.cloth, mood:'happy'})}</div><div style="text-align:left"><small>新しい${h.kind === 'hat' ? '帽子' : '服'}</small><br><b>${esc(h.name)}</b></div></div>`).join('')}${unlocked.length > 3 ? `<span class="more">ほか${unlocked.length - 3}つ</span>` : ''}</div>` : ''}
     <div class="ov-btns">${host ? `<button class="btn" data-r="lobby">${NET.mode === 'solo' ? '終了' : '部屋へ'}</button><button class="btn yellow" data-r="again">もう一度</button><button class="btn big green" data-r="next">次のステージ</button>`
       : `<div class="waitmsg">ホストの選択待ち</div><button class="btn" data-r="leave">退出</button>`}</div>`);
   $$('.stars i', o).forEach((s, i) => setTimeout(() => { s.classList.add('in'); if (s.dataset.on === '1') sfx('star'); }, 500 + i * 380));
@@ -4256,20 +4334,20 @@ function rankSubmit(gid, score){
   if (!window.FBX || !score) return Promise.resolve(false);
   const sent = LSJ.get('nk:rankSent', {});
   if ((sent[gid] || 0) >= score && sent[gid + ':n'] === ME.name) return Promise.resolve(false);
-  return FBX.setDoc(FBX.doc(FBX.db, RANK_ROOT, gid, 's', PID), {name:ME.name, color:ME.color, hat:ME.hat, skin:ME.skin, score, at:Date.now()})
+  return FBX.setDoc(FBX.doc(FBX.db, RANK_ROOT, gid, 's', PID), {name:ME.name, color:ME.color, hat:ME.hat, skin:ME.skin, cloth:ME.cloth || 'basic', score, at:Date.now()})
     .then(() => { sent[gid] = score; sent[gid + ':n'] = ME.name; LSJ.set('nk:rankSent', sent); return true; }).catch(() => false);
 }
-function rankFetch(gid, n = 50){
-  return new Promise(res => {
-    if (!window.FBX) return res(null);
-    let done = false, un = null;
-    const fin = v => { if (done) return; done = true; res(v); setTimeout(() => { try{ un && un(); }catch(e){} }, 0); };
-    try{
-      const q = FBX.query(FBX.collection(FBX.db, RANK_ROOT, gid, 's'), FBX.orderBy('score', 'desc'), FBX.limit(n));
-      un = FBX.onSnapshot(q, snap => { const out = []; snap.forEach(d => out.push(Object.assign({id:d.id}, d.data()))); out.sort((a, b) => b.score - a.score || a.at - b.at); fin(out.slice(0, n)); }, () => fin(null));
-    }catch(e){ fin(null); }
-    setTimeout(() => fin(null), 7000);
-  });
+/* サーバーから直接読む（端末に残った古い記録や、自分の書きこみだけで順位を出さない） */
+async function rankFetch(gid, n = 50){
+  if (!window.FBX || !FBX.query) return null;
+  try{
+    const q = FBX.query(FBX.collection(FBX.db, RANK_ROOT, gid, 's'), FBX.orderBy('score', 'desc'), FBX.limit(n));
+    const get = FBX.getDocsFromServer || FBX.getDocs;
+    const snap = await Promise.race([get(q), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 8000))]);
+    const out = []; snap.forEach(d => { const v = d.data(); if (v && typeof v.score === 'number') out.push(Object.assign({id:d.id}, v)); });
+    out.sort((a, b) => b.score - a.score || (a.at || 0) - (b.at || 0));
+    return out.slice(0, n);
+  }catch(e){ console.warn('rank', e); return null; }
 }
 
 /* 結果に順位を出す */
@@ -4289,22 +4367,31 @@ miniEnd = function(g, score){
 };
 
 /* ランキング画面 */
-let rankTab = '';
+let rankTab = '', rankTimer = null, rankLeft = 10;
+function rankLoad(){
+  const want = rankTab, g = MINI.find(x => x.id === want);
+  return rankFetch(want).then(list => {
+    if (rankTab !== want || !$('#rankList')) return;
+    if (!list){ $('#rankList').innerHTML = '<div class="loading">オフライン</div>'; return; }
+    if (!list.length){ $('#rankList').innerHTML = '<div class="loading">まだ記録なし</div>'; return; }
+    $('#rankList').innerHTML = list.map((x, i) => `<div class="rrow ${x.id === PID ? 'me' : ''} ${i < 3 ? 'top' + (i + 1) : ''}"><span class="no">${i + 1}</span><i>${chef({color:x.color || COLORS[0], hat:x.hat || 'chef', skin:x.skin || 0, cloth:x.cloth || 'basic', mood:'happy'})}</i><b>${esc(String(x.name || 'コック').slice(0, 8))}</b><span class="sc">${Number(x.score) || 0}${g.unit}</span></div>`).join('');
+  });
+}
+function rankTick(){
+  if (curScreen !== 'rank'){ clearInterval(rankTimer); rankTimer = null; return; }
+  rankLeft--; const c = $('#rankCd'); if (c) c.textContent = `${Math.max(0, rankLeft)}秒後に更新`;
+  if (rankLeft <= 0){ rankLeft = 10; rankLoad(); }
+}
 function renderRank(gid){
   stopMini();
   rankTab = gid || rankTab || MINI[0].id;
   const g = MINI.find(x => x.id === rankTab);
   $('#rank').innerHTML = `<div class="topbar"><button class="btn round" data-rkb="back" aria-label="戻る"><span class="ic mono">${ICON.back()}</span></button><h2>ランキング</h2><span class="starcount">自分 ${miniBest()[rankTab] || 0}${g.unit}</span></div>
     <div class="btabs">${MINI.map(m => `<button data-rkt="${m.id}" class="${m.id === rankTab ? 'on' : ''}">${esc(m.name.replace('チャレンジ', ''))}</button>`).join('')}</div>
-    <div class="ranklist" id="rankList"><div class="loading">読み込み中</div></div>`;
+    <div class="rankcd" id="rankCd">10秒後に更新</div><div class="ranklist" id="rankList"><div class="loading">読み込み中</div></div>`;
   show('rank');
-  const want = rankTab;
-  rankSubmit(rankTab, miniBest()[rankTab] || 0).then(() => rankFetch(rankTab)).then(list => {
-    if (rankTab !== want || !$('#rankList')) return;
-    if (!list){ $('#rankList').innerHTML = '<div class="loading">オフライン</div>'; return; }
-    if (!list.length){ $('#rankList').innerHTML = '<div class="loading">まだ記録なし</div>'; return; }
-    $('#rankList').innerHTML = list.map((x, i) => `<div class="rrow ${x.id === PID ? 'me' : ''} ${i < 3 ? 'top' + (i + 1) : ''}"><span class="no">${i + 1}</span><i>${chef({color:x.color || COLORS[0], hat:x.hat || 'chef', skin:x.skin || 0, mood:'happy'})}</i><b>${esc(String(x.name || 'コック').slice(0, 8))}</b><span class="sc">${Number(x.score) || 0}${g.unit}</span></div>`).join('');
-  });
+  rankLeft = 10; clearInterval(rankTimer); rankTimer = setInterval(rankTick, 1000);
+  rankSubmit(rankTab, miniBest()[rankTab] || 0).then(rankLoad);
 }
 $('#rank').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
@@ -4367,7 +4454,7 @@ function moleSpawn(first){
       const h = $(`[data-hole="${i}"]`, $('#mgMole')), w = $('.who', h);
       w.innerHTML = bad ? `<i class="burnt">${A.patty_ready()}</i>` : `<i>${animalFace(a, 'happy')}</i>`; h.classList.add('up'); h.dataset.bad = bad ? '1' : '';
       const life = Math.max(550, 1100 - MG.score * 15);
-      MG.live[i] = setTimeout(() => { h.classList.remove('up'); delete MG.live[i]; }, life);
+      MG.live[i] = setTimeout(() => { h.classList.remove('up'); if (MG && MG.live) delete MG.live[i]; }, life);
     }
   }
   MG.spawn = setTimeout(() => moleSpawn(false), first ? 300 : Math.max(380, 700 - MG.score * 8));
