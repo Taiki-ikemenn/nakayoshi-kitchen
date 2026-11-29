@@ -1043,6 +1043,37 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .spoonbox .jar{grid-row:1;grid-column:1}
 .spoonbox .mbowl{grid-row:1;grid-column:2}
 .spoonbox .spoons{grid-row:2}
+/* ---------- お店カレンダー ---------- */
+#calscr .calwrap{flex:1;min-height:0;overflow-y:auto;padding:4px max(3vw,14px) calc(30px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+.cal-lead{color:var(--sub);margin:0 0 12px;font-size:14px}
+.cal-now{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.cal-now .sign{position:relative;border-radius:18px;padding:14px 18px;color:#fff;background:var(--c);box-shadow:0 10px 24px -14px rgba(0,0,0,.5);overflow:hidden}
+.cal-now .sign small{display:block;font-size:12px;opacity:.9;letter-spacing:.08em}
+.cal-now .sign b{display:block;font-size:clamp(24px,5vw,36px);line-height:1.15;font-weight:900;letter-spacing:.04em}
+.cal-now .sign span{font-size:13px;opacity:.95}
+.cal-legend{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px}
+.cal-legend span{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 10px 3px 4px}
+.cal-legend i{width:14px;height:14px;border-radius:50%;background:var(--c)}
+.cal-yr{font-size:18px;font-weight:900;margin:20px 0 8px;letter-spacing:.06em}
+.cal-months{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
+.cal-month{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px}
+.cal-month h3{margin:0 0 6px;font-size:16px;font-weight:900}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.cal-grid .dow{font-size:10px;color:var(--sub);text-align:center;font-weight:700}
+.cal-grid .dow.su{color:#d9442b}.cal-grid .dow.sa{color:#3a7bd5}
+.cal-grid .d{position:relative;aspect-ratio:1/1.08;border-radius:8px;background:color-mix(in srgb,var(--c) 16%,var(--card));display:flex;flex-direction:column;align-items:center;padding-top:2px;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;overflow:hidden}
+.cal-grid .d.start{background:var(--c);color:#fff}
+.cal-grid .d em{font-style:normal;font-size:8px;line-height:1.05;margin-top:1px;white-space:nowrap;max-width:100%;overflow:hidden}
+.cal-grid .d.today{outline:3px solid var(--ink);outline-offset:-1px}
+.cal-grid .d.blank,.cal-grid .d.pre{background:none}.cal-grid .d.pre{color:var(--sub);opacity:.5}
+.cal-scroll{overflow-x:auto}
+.cal-list{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.cal-list td{white-space:nowrap;padding:7px 10px;border-bottom:1px solid var(--line);font-size:14px}
+.cal-list td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.cal-list .dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--c);margin-right:7px;vertical-align:-1px}
+.cal-list tr.cur td{font-weight:900;background:color-mix(in srgb,var(--c,#e0913a) 8%,var(--card))}
+.cal-note{font-size:12px;color:var(--sub);margin-top:10px}
+.weekcard .calink{margin-top:6px;align-self:flex-start}
 
 </style>
 </head>
@@ -1065,6 +1096,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
 <section class="screen" id="interior"></section>
 <section class="screen" id="petscr"></section>
 <section class="screen" id="achscr"></section>
+<section class="screen" id="calscr"></section>
 <!-- プレイ -->
 <section class="screen" id="play">
   <div class="hud" id="hud"></div>
@@ -5870,6 +5902,62 @@ function calcOpen(){
   });
 }
 function calcShow(){ const c = $('#calc'); if (!c) return; $('.cx-d b', c).textContent = CALC.d; $('.cx-d small', c).textContent = CALC.op && CALC.acc != null ? `${CALC.acc} ${CALC.op}` : ''; }
+
+/* =====================================================================
+   お店カレンダー（3日ごとのお店の交代）
+   ===================================================================== */
+const CAL_ICON = () => svg(`<rect x="8" y="12" width="48" height="42" rx="7" fill="#fff" ${L}/><path d="M8 24 h48" ${L}/><rect x="8" y="12" width="48" height="12" rx="6" fill="#e2456f" ${L}/><path d="M20 8 v8 M44 8 v8" ${L}/><rect x="16" y="30" width="9" height="8" rx="2" fill="#e0913a"/><rect x="28" y="30" width="9" height="8" rx="2" fill="#3a87d4"/><rect x="40" y="30" width="9" height="8" rx="2" fill="#2e9a6b"/><rect x="16" y="41" width="9" height="8" rx="2" fill="#c9a227"/>`);
+const CAL_COL = {pan:'#d98a3a', ramen:'#d9442b', sushi:'#2e8a8a', pizza:'#3f8f3a', cake:'#e2456f', curry:'#c9900f', burger:'#8a4b2f', pancake:'#a86ad4', tako:'#3a5bb8', gyoza:'#6b7a2a', udon:'#5a6b7d', crepe:'#c050b8', yoshoku:'#a33a5a'};
+const calC = s => CAL_COL[s.id] || s.pal.sign;
+const CAL_WD = ['日', '月', '火', '水', '木', '金', '土'];
+const calShopAt = dt => { const w = Math.floor((new Date(dt.getFullYear(), dt.getMonth(), dt.getDate()).getTime() - EPOCH) / WEEK + 1e-9), k = Math.round((new Date(dt.getFullYear(), dt.getMonth(), dt.getDate()) - EPOCH) / 864e5); return {w, s:SHOPS[mod(w, SHOPS.length)], start:mod(k, 3) === 0}; };
+const calFmt = d => `${d.getMonth() + 1}/${d.getDate()}（${CAL_WD[d.getDay()]}）`;
+function renderCalendar(){
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const ep = new Date(EPOCH), t0 = today < ep ? ep : today, cur = calShopAt(t0);
+  const cs = new Date(EPOCH + cur.w * WEEK), ce = new Date(+cs + 2 * 864e5), ns = new Date(+cs + WEEK), nx = calShopAt(ns);
+  let months = '', lastY = 0;
+  const endY = today.getFullYear() + 1;
+  for (let y = Math.max(2026, today.getFullYear()), m = y === 2026 ? 10 : 0; y <= endY; m++){
+    if (m > 11){ m = 0; y++; if (y > endY) break; }
+    if (y !== lastY){ if (lastY) months += '</div>'; months += `<div class="cal-yr">${y}年</div><div class="cal-months">`; lastY = y; }
+    const first = new Date(y, m, 1), days = new Date(y, m + 1, 0).getDate();
+    let cells = CAL_WD.map((w, i) => `<div class="dow ${i === 0 ? 'su' : i === 6 ? 'sa' : ''}">${w}</div>`).join('');
+    for (let i = 0; i < first.getDay(); i++) cells += '<div class="d blank"></div>';
+    for (let d = 1; d <= days; d++){
+      const dt = new Date(y, m, d);
+      if (dt < ep){ cells += `<div class="d pre">${d}</div>`; continue; }
+      const a = calShopAt(dt);
+      cells += `<div class="d ${a.start ? 'start' : ''} ${+dt === +today ? 'today' : ''}" style="--c:${calC(a.s)}" title="${esc(a.s.name)}">${d}${a.start ? `<em>${esc(a.s.name.replace(/屋$/, '').split('・')[0])}</em>` : ''}</div>`;
+    }
+    months += `<div class="cal-month"><h3>${m + 1}月</h3><div class="cal-grid">${cells}</div></div>`;
+  }
+  months += '</div>';
+  let rows = '';
+  for (let k = cur.w; k < cur.w + SHOPS.length + 1; k++){
+    const s = new Date(EPOCH + k * WEEK), e = new Date(+s + 2 * 864e5), sh = SHOPS[mod(k, SHOPS.length)];
+    rows += `<tr class="${k === cur.w ? 'cur' : ''}"><td class="n">${calFmt(s)}</td><td style="--c:${calC(sh)}"><span class="dot"></span>${esc(sh.name)}</td><td class="n">〜${calFmt(e)}</td></tr>`;
+  }
+  $('#calscr').innerHTML = `<div class="topbar"><button class="btn round" data-cl="back" aria-label="戻る"><span class="ic mono">${ICON.back()}</span></button><h2>お店カレンダー</h2><span class="starcount">${SHOPS.length}店</span></div>
+    <div class="calwrap"><p class="cal-lead">お店は3日ごとに交代。${SHOPS.length * 3}日で${SHOPS.length}店をひと回り。</p>
+      <div class="cal-now"><div class="sign" style="--c:${calC(cur.s)}"><small>今のお店</small><b>${esc(cur.s.name)}</b><span>${calFmt(cs)}〜${calFmt(ce)}</span></div>
+        <div class="sign" style="--c:${calC(nx.s)}"><small>次のお店</small><b>${esc(nx.s.name)}</b><span>${calFmt(ns)}から</span></div></div>
+      <div class="cal-legend">${SHOPS.map(s => `<span style="--c:${calC(s)}"><i></i>${esc(s.name)}</span>`).join('')}</div>
+      <div class="cal-yr">これからの交代</div><div class="cal-scroll"><table class="cal-list"><tbody>${rows}</tbody></table></div>
+      ${months}<p class="cal-note">日付が変わるのは、遊んでいる端末の時計で0時。</p></div>`;
+  show('calscr');
+  $('#calscr').scrollTop = 0;
+}
+$('#calscr').addEventListener('click', e => { if (e.target.closest('[data-cl="back"]')){ sfx('tap'); renderTitle(); } });
+const _renderTitle8 = renderTitle;
+renderTitle = function(){
+  _renderTitle8();
+  const tb = $('#title .tbtns');
+  if (tb && !$('[data-x="cal"]', tb)) tb.append(elm(`<button class="btn" data-x="cal"><span class="ic">${CAL_ICON()}</span>カレンダー</button>`));
+  const wc = $('#title .weekcard .info'); if (wc && !$('.calink', wc)) wc.insertAdjacentHTML('beforeend', `<button class="btn sm calink" data-x="cal">カレンダー</button>`);
+};
+$('#title').addEventListener('click', e => { if (e.target.closest('[data-x="cal"]')){ sfx('tap'); renderCalendar(); } });
+if (curScreen === 'title') renderTitle();
 
 </script>
 </body>
