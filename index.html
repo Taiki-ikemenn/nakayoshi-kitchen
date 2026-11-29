@@ -2680,6 +2680,97 @@ const LIQ = {soup:'#d9a25c', tsauce:'#d8402f', miso:'#c78a4a', cream:'#fffaf0', 
 const SPOONC = {honey:'#f2b232', jam:'#d8304a', butter:'#ffe08a', katsuo:'#d9a070', tenkasu:'#f2d48a', matcha:'#7fb24a', ikura:'#ff6a2a', corn:'#ffd34d', blueberry:'#4a4fa8', an:'#6b3042', wakame:'#3f7a3a', olive:'#5c7a2a', menma:'#c9a25c', negi:'#7cc35a', nira:'#4f9a3a'};
 
 /* =====================================================================
+   新しいお店（その11）：うどん・そば屋
+   ===================================================================== */
+/* ---------- 材料の絵 ---------- */
+const noodleBundle = (c, s, band) => svg(`${shadow()}<rect x="8" y="24" width="48" height="20" rx="6" fill="${c}" ${L}/>${[28, 32, 36, 40].map(y => `<path d="M11 ${y} h42" stroke="${s}" stroke-width="1.6"/>`).join('')}<rect x="28" y="21" width="8" height="26" rx="2" fill="${band}" ${LT}/>`);
+const noodleNest = (c, s, w) => svg(`${shadow()}<ellipse cx="32" cy="40" rx="22" ry="11" fill="${c}" ${L}/>${[33, 37, 41, 45].map(y => `<path d="M13 ${y} q5 -4 10 0 t10 0 t10 0 t8 0" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round"/>`).join('')}`);
+A.udon = () => noodleBundle('#fffaf0', '#e8dcc4', '#3a87d4');
+A.udon_ready = () => noodleNest('#fffdf6', '#e6dcc6', 3);
+A.soba = () => noodleBundle('#b8a48a', '#8f7a60', '#2e6b3a');
+A.soba_ready = () => noodleNest('#a8957a', '#7d6a52', 1.8);
+A.dashi = () => svg(`${shadow()}<rect x="20" y="16" width="24" height="36" rx="6" fill="#8a5a2b" ${L}/><rect x="25" y="9" width="14" height="9" rx="3" fill="#c9343a" ${L}/><rect x="23" y="28" width="18" height="12" rx="2" fill="#fff4dc" ${LT}/><path d="M28 34 h8" stroke="#8a5a2b" stroke-width="2"/>`);
+A.dashi_ready = () => batterBowl('#c9a36a');
+A.aburaage = () => svg(`${shadow()}<rect x="10" y="22" width="44" height="26" rx="5" fill="#e3a043" ${L}/>${dots([[18, 30], [28, 36], [40, 30], [46, 40], [22, 42], [34, 28]], 1.6, '#c27a24')}${hl(20, 27, 6, 2)}`);
+A.aburaage_cut = () => svg(`${shadow()}${[[12, 46, 30, 22, 30, 46], [34, 46, 52, 46, 34, 22]].map(p => `<path d="M${p[0]} ${p[1]} L${p[2]} ${p[3]} L${p[4]} ${p[5]}z" fill="#e3a043" ${L}/>`).join('')}`);
+A.kamaboko = () => svg(`${shadow()}<path d="M10 46 c0 -16 10 -24 22 -24 c12 0 22 8 22 24z" fill="#fff" ${L}/><path d="M14 46 c0 -12 8 -20 18 -20 c10 0 18 8 18 20" fill="none" stroke="#f28aa0" stroke-width="4"/><rect x="8" y="46" width="48" height="6" rx="2" fill="#e8c98e" ${L}/>`);
+A.kamaboko_cut = () => svg(`${shadow()}${[[22, 40], [42, 40]].map(([x, y]) => `<path d="M${x - 10} ${y + 6} c0 -8 4 -14 10 -14 c6 0 10 6 10 14z" fill="#fff" ${L}/><path d="M${x - 8} ${y + 6} c0 -6 3 -11 8 -11 c5 0 8 5 8 11" fill="none" stroke="#f28aa0" stroke-width="3"/>`).join('')}`);
+A.ebiten = () => svg(`${shadow()}<path d="M12 40 c4 -14 26 -18 38 -8 c4 4 2 10 -4 10 c-10 0 -24 4 -34 -2z" fill="#f6ead0" ${L}/><path d="M50 30 l6 -6 l-1 8z" fill="#ff8a76" ${LT}/>`);
+A.ebiten_ready = () => svg(`${shadow()}<path d="M10 42 c4 -16 28 -20 40 -9 c5 5 2 12 -5 12 c-11 0 -25 4 -35 -3z" fill="#f2c45a" ${L}/>${dots([[18, 38], [26, 33], [34, 32], [42, 35], [30, 40], [22, 42]], 2, '#e3a043')}<path d="M50 30 l7 -7 l-1 9z" fill="#ff6a4a" ${LT}/>`);
+
+Object.assign(ING, {
+  udon:     {name:'うどん',     raw:'udon',     ready:'udon_ready',     steps:['cook'], cook:5000},
+  soba:     {name:'そば',       raw:'soba',     ready:'soba_ready',     steps:['cook'], cook:4500},
+  dashi:    {name:'だし',       raw:'dashi',    ready:'dashi_ready',    steps:['mix']},
+  aburaage: {name:'油あげ',     raw:'aburaage', ready:'aburaage_cut',   steps:['cut'], chop:3},
+  kamaboko: {name:'かまぼこ',   raw:'kamaboko', ready:'kamaboko_cut',   steps:['cut'], chop:4},
+  ebiten:   {name:'えび天',     raw:'ebiten',   ready:'ebiten_ready',   steps:['cook'], cook:5500}
+});
+Object.assign(MEAS_DEF, {udon:['scale', 200], soba:['scale', 150], dashi:['cup', 250, 'ml'], aburaage:['scale', 30], kamaboko:['scale', 40], ebiten:['scale', 60]});
+['udon', 'soba', 'dashi', 'aburaage', 'kamaboko', 'ebiten'].forEach(c => { const d = MEAS_DEF[c], g = ING[c]; g.meas = {k:d[0], b:d[1], u:d[2] || 'g'}; g.art = Object.assign({}, g.art || {}, {measure:g.raw}); });
+LIQ.dashi = '#c9a36a';
+
+/* ---------- 料理の絵 ---------- */
+Object.assign(tp, {
+  age:(x, y) => `<rect x="${x - 6}" y="${y - 4}" width="12" height="8" rx="2" fill="#e3a043" ${LT}/>`,
+  kamaboko:(x, y) => `<path d="M${x - 5} ${y + 2} c0 -4 2 -6 5 -6 c3 0 5 2 5 6z" fill="#fff" ${LT}/><path d="M${x - 4} ${y + 2} c0 -3 2 -5 4 -5 c2 0 4 2 4 5" fill="none" stroke="#f28aa0" stroke-width="1.6"/>`,
+  ebiten:(x, y) => `<path d="M${x - 9} ${y + 2} c2 -7 13 -9 18 -3 c-2 4 -12 6 -18 3z" fill="#f2c45a" ${LT}/><path d="M${x + 9} ${y - 1} l4 -4" stroke="#ff6a4a" stroke-width="2.4" stroke-linecap="round"/>`
+});
+/* どんぶりのうどん・そば（soba=true でそば） */
+function menBowl(tops, soba = false, broth = '#c9a36a'){
+  return svg(`${shadow(32, 57, 26)}<path d="M6 30 h52 c0 14 -11 24 -26 24 c-15 0 -26 -10 -26 -24z" fill="#3a2a22" ${L}/><path d="M10 38 c6 6 14 8 22 8 c8 0 16 -2 22 -8" fill="none" stroke="#c9343a" stroke-width="2"/>
+    <ellipse cx="32" cy="30" rx="26" ry="8" fill="${broth}" ${L}/>${[29, 32].map(y => `<path d="M12 ${y} q5 -3 10 0 t10 0 t10 0 t10 0" fill="none" stroke="${soba ? '#8f7a60' : '#fffaf0'}" stroke-width="${soba ? 1.8 : 3}" stroke-linecap="round"/>`).join('')}${put(tops)}`);
+}
+/* ざる */
+function zaru(soba = true, extra = ''){
+  return svg(`${shadow(32, 56, 27)}<rect x="6" y="34" width="52" height="16" rx="4" fill="#2b2b33" ${L}/><ellipse cx="32" cy="36" rx="24" ry="8" fill="#e8d2a0" ${L}/>
+    <path d="M12 36 c0 -8 8 -12 20 -12 c12 0 20 4 20 12z" fill="${soba ? '#a8957a' : '#fffdf6'}" ${L}/>${[28, 31, 34].map(y => `<path d="M16 ${y} q4 -3 8 0 t8 0 t8 0 t6 0" fill="none" stroke="${soba ? '#7d6a52' : '#e6dcc6'}" stroke-width="1.6"/>`).join('')}${extra}`);
+}
+const noriStrips = (x, y) => [0, 4, 8].map(a => `<rect x="${x - 6 + a}" y="${y}" width="2.4" height="6" fill="#2e4a3a"/>`).join('');
+D.u_kake = () => menBowl([['negi', 40, 31]]);
+D.u_kitsune = () => menBowl([['age', 30, 29], ['negi', 44, 32]]);
+D.u_tanuki = () => menBowl([['tenkasu', 26, 29], ['tenkasu', 36, 31], ['negi', 44, 30]]);
+D.u_wakame = () => menBowl([['wakame', 26, 30], ['wakame', 38, 29]]);
+D.u_ten = () => menBowl([['ebiten', 30, 28], ['negi', 46, 32]]);
+D.u_tsukimi = () => menBowl([['egg', 32, 30], ['negi', 44, 32]]);
+D.u_chikara = () => menBowl([['mochi', 26, 29], ['mochi', 36, 30], ['negi', 44, 31]]);
+D.u_kamaboko = () => menBowl([['kamaboko', 24, 30], ['kamaboko', 34, 29], ['kamaboko', 44, 31]]);
+D.u_negi = () => menBowl([['negi', 22, 29], ['negi', 32, 31], ['negi', 42, 29]]);
+D.u_gochiso = () => menBowl([['ebiten', 26, 28], ['kamaboko', 40, 30], ['negi', 46, 33]]);
+D.u_kitsunetanuki = () => menBowl([['age', 26, 29], ['tenkasu', 38, 30], ['tenkasu', 44, 32]]);
+D.u_zaru = () => zaru(false, noriStrips(30, 26));
+D.u_kamatama = () => svg(`${shadow(32, 57, 26)}<path d="M6 30 h52 c0 14 -11 24 -26 24 c-15 0 -26 -10 -26 -24z" fill="#3a2a22" ${L}/><ellipse cx="32" cy="30" rx="26" ry="8" fill="#fffdf6" ${L}/>${[28, 31, 34].map(y => `<path d="M12 ${y} q5 -3 10 0 t10 0 t10 0 t10 0" fill="none" stroke="#e6dcc6" stroke-width="3" stroke-linecap="round"/>`).join('')}${put([['egg', 32, 30], ['negi', 22, 31]])}`);
+D.s_kake = () => menBowl([['negi', 40, 31]], true);
+D.s_kitsune = () => menBowl([['age', 30, 29], ['negi', 44, 32]], true);
+D.s_tanuki = () => menBowl([['tenkasu', 26, 29], ['tenkasu', 36, 31], ['negi', 44, 30]], true);
+D.s_ten = () => menBowl([['ebiten', 30, 28], ['negi', 46, 32]], true);
+D.s_tsukimi = () => menBowl([['egg', 32, 30], ['negi', 44, 32]], true);
+D.s_wakame = () => menBowl([['wakame', 26, 30], ['wakame', 38, 29]], true);
+D.s_kamaboko = () => menBowl([['kamaboko', 24, 30], ['kamaboko', 36, 29], ['negi', 44, 32]], true);
+D.s_zaru = () => zaru(true, noriStrips(30, 26));
+D.s_tenzaru = () => zaru(true, noriStrips(24, 26) + tp.ebiten(42, 28));
+D.us_tendon = () => donburi([['ebiten', 26, 30], ['ebiten', 40, 31]]);
+D.us_kitsunedon = () => donburi([['age', 26, 30], ['age', 38, 31], ['negi', 46, 32]]);
+D.us_chikarasoba = () => menBowl([['mochi', 26, 29], ['mochi', 36, 30], ['negi', 44, 31]], true);
+
+SHOPS.push({id:'udon', name:'うどん・そば屋', cooker:'stove', cookName:'鍋', bgm:1, sauce:'#8a5a2b', sauceName:'つゆ',
+  pal:{wall:'#f6f1e4', wall2:'#e6dcc2', floor:'#b8946a', accent:'#3a6b4a', sign:'#2e4a3a'},
+  ings:['udon', 'dashi', 'aburaage', 'soba', 'negi', 'tenkasu', 'ebiten', 'wakame', 'yudetama', 'mochi', 'kamaboko', 'nori', 'gohan'],
+  dishes:[{id:'u_kake', name:'かけうどん', comps:['udon', 'dashi']}, {id:'u_kitsune', name:'きつねうどん', comps:['udon', 'dashi', 'aburaage']},
+    {id:'s_kake', name:'かけそば', comps:['soba', 'dashi']}, {id:'u_tanuki', name:'たぬきうどん', comps:['udon', 'dashi', 'tenkasu']},
+    {id:'u_negi', name:'ねぎうどん', comps:['udon', 'dashi', 'negi']}, {id:'s_kitsune', name:'きつねそば', comps:['soba', 'dashi', 'aburaage']},
+    {id:'u_ten', name:'天ぷらうどん', comps:['udon', 'dashi', 'ebiten']}, {id:'s_zaru', name:'ざるそば', comps:['soba', 'nori']},
+    {id:'u_wakame', name:'わかめうどん', comps:['udon', 'dashi', 'wakame']}, {id:'s_tanuki', name:'たぬきそば', comps:['soba', 'dashi', 'tenkasu']},
+    {id:'u_tsukimi', name:'月見うどん', comps:['udon', 'dashi', 'yudetama']}, {id:'s_ten', name:'天ぷらそば', comps:['soba', 'dashi', 'ebiten']},
+    {id:'u_chikara', name:'力うどん', comps:['udon', 'dashi', 'mochi']}, {id:'u_zaru', name:'ざるうどん', comps:['udon', 'nori']},
+    {id:'s_tsukimi', name:'月見そば', comps:['soba', 'dashi', 'yudetama']}, {id:'u_kamaboko', name:'かまぼこうどん', comps:['udon', 'dashi', 'kamaboko']},
+    {id:'us_tendon', name:'天丼', comps:['gohan', 'ebiten']}, {id:'s_wakame', name:'わかめそば', comps:['soba', 'dashi', 'wakame']},
+    {id:'u_kamatama', name:'釜玉うどん', comps:['udon', 'yudetama', 'negi']}, {id:'s_tenzaru', name:'天ざるそば', comps:['soba', 'nori', 'ebiten']},
+    {id:'us_kitsunedon', name:'きつね丼', comps:['gohan', 'aburaage', 'negi']}, {id:'s_kamaboko', name:'かまぼこそば', comps:['soba', 'dashi', 'kamaboko']},
+    {id:'us_chikarasoba', name:'力そば', comps:['soba', 'dashi', 'mochi']}, {id:'u_kitsunetanuki', name:'きつねたぬきうどん', comps:['udon', 'dashi', 'aburaage', 'tenkasu']},
+    {id:'u_gochiso', name:'ごちそううどん', comps:['udon', 'dashi', 'ebiten', 'kamaboko']}]});
+
+/* =====================================================================
    ゲームのしくみ（ホストの端末だけが進めます。ほかの端末は結果を表示します）
    ===================================================================== */
 const BURN = 9000;          // できあがりから こげるまで
