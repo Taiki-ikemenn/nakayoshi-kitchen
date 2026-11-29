@@ -2771,6 +2771,85 @@ SHOPS.push({id:'udon', name:'うどん・そば屋', cooker:'stove', cookName:'�
     {id:'u_gochiso', name:'ごちそううどん', comps:['udon', 'dashi', 'ebiten', 'kamaboko']}]});
 
 /* =====================================================================
+   新しいお店（その12）：クレープ屋
+   ===================================================================== */
+/* ---------- 材料の絵 ---------- */
+A.cdough = () => flourBag('#fff6ec', '#f28aa0');
+A.cdough_mid = () => batterBowl('#f7e3b0');
+A.cdough_ready = () => svg(`${shadow()}<ellipse cx="32" cy="38" rx="25" ry="12" fill="#f2cf8a" ${L}/>${dots([[22, 36], [32, 34], [42, 38], [28, 42], [38, 43]], 2.2, '#dca55a')}${hl(22, 33, 6, 2)}`);
+A.custard = () => svg(`${shadow()}<path d="M20 22 h24 v28 c0 2 -2 3 -4 3 h-16 c-2 0 -4 -1 -4 -3z" fill="#fff8d8" ${L}/><path d="M20 22 l4 -8 h16 l4 8" fill="#ffe07a" ${L}/><rect x="24" y="30" width="16" height="12" rx="2" fill="#ffd34d" ${LT}/>`);
+A.custard_ready = () => batterBowl('#ffd86a');
+A.mango = () => svg(`${shadow()}<path d="M14 38 c-2 -14 10 -24 22 -22 c12 2 16 14 12 24 c-4 10 -16 12 -24 10 c-6 -2 -9 -6 -10 -12z" fill="#ffb02e" ${L}/><path d="M36 16 c4 -6 10 -6 14 -4 c-4 4 -9 6 -14 4z" fill="#4fa84a" ${LT}/>${hl(24, 28, 5, 3)}`);
+A.mango_cut = () => svg(`${shadow()}${cubes('#ffb02e', P5)}`);
+A.tuna = () => svg(`${shadow()}<ellipse cx="32" cy="44" rx="20" ry="7" fill="#c9d1da" ${L}/><path d="M12 30 v14 h40 v-14" fill="#3a7bd5" ${L}/><ellipse cx="32" cy="30" rx="20" ry="7" fill="#e3e7ec" ${L}/><path d="M22 37 c4 -3 8 3 12 0 c3 -2 6 2 8 0" fill="none" stroke="#fff" stroke-width="2"/>`);
+A.tuna_ready = () => svg(`${shadow()}<ellipse cx="32" cy="44" rx="22" ry="8" fill="#e9eef5" ${L}/>${dots([[22, 40], [28, 37], [34, 40], [40, 37], [44, 41], [26, 43], [36, 43], [31, 35]], 3.2, '#ead2b0')}`);
+
+Object.assign(ING, {
+  cdough:  {name:'クレープ生地', raw:'cdough',  mid:'cdough_mid', ready:'cdough_ready', steps:['mix', 'cook'], cook:3500},
+  custard: {name:'カスタード',   raw:'custard', ready:'custard_ready', steps:['mix']},
+  mango:   {name:'マンゴー',     raw:'mango',   ready:'mango_cut',     steps:['cut'], chop:4},
+  tuna:    {name:'ツナ',         raw:'tuna',    ready:'tuna_ready',    steps:[]}
+});
+Object.assign(MEAS_DEF, {cdough:['cup', 150, 'ml'], custard:['cup', 100, 'ml'], mango:['scale', 80], tuna:['spoon', 2, '大さじ']});
+['cdough', 'custard', 'mango', 'tuna'].forEach(c => { const d = MEAS_DEF[c], g = ING[c]; g.meas = {k:d[0], b:d[1], u:d[2] || 'g'}; g.art = Object.assign({}, g.art || {}, {measure:g.raw}); });
+Object.assign(LIQ, {cdough:'#f7e3b0', custard:'#ffd86a'}); SPOONC.tuna = '#ead2b0';
+
+/* ---------- 料理の絵 ---------- */
+Object.assign(tp, {
+  mango:(x, y) => `<rect x="${x - 3.5}" y="${y - 3.5}" width="7" height="7" rx="2" fill="#ffb02e" ${LT}/>`,
+  tuna:(x, y) => dots([[x - 3, y], [x + 2, y - 2], [x + 3, y + 2], [x - 1, y + 3]], 2.2, '#ead2b0'),
+  custard:(x, y) => `<path d="M${x - 7} ${y + 2} c-1 -4 3 -6 5 -4 c0 -4 6 -4 6 0 c3 -2 6 1 4 4z" fill="#ffd86a" ${LT}/>`
+});
+/* クレープ（包み紙つき） */
+function crepe(tops, inside = '#fff'){
+  return svg(`${shadow(32, 59, 12)}<path d="M12 24 L32 58 L52 24z" fill="#f2cf8a" ${L}/>${dots([[24, 32], [38, 30], [30, 40]], 1.8, '#dca55a')}
+    <ellipse cx="32" cy="24" rx="20" ry="7" fill="${inside}" ${L}/>${put(tops)}
+    <path d="M19 37 L32 58 L45 37 c-8 3 -18 3 -26 0z" fill="#fff" ${L}/><path d="M23 44 l3 -3 l3 3 l3 -3 l3 3 l3 -3 l3 3" fill="none" stroke="#f28aa0" stroke-width="1.6"/>`);
+}
+D.cr_sugarbutter = () => crepe([['butter', 32, 22]], '#fff6d8');
+D.cr_ichigo = () => crepe([['whip', 26, 22], ['berry', 34, 20], ['berry', 42, 23]]);
+D.cr_bananachoco = () => crepe([['banana', 24, 22], ['choco', 32, 20], ['banana', 40, 23]], '#8a5236');
+D.cr_chococream = () => crepe([['whip', 28, 22], ['choco', 38, 20], ['choco', 42, 24]]);
+D.cr_banana = () => crepe([['whip', 26, 22], ['banana', 34, 20], ['banana', 42, 23]]);
+D.cr_custard = () => crepe([['custard', 28, 22], ['custard', 38, 23]], '#ffe9a0');
+D.cr_mango = () => crepe([['whip', 26, 22], ['mango', 35, 20], ['mango', 42, 24]]);
+D.cr_hamcheese = () => crepe([['ham', 26, 22], ['cheese', 38, 21]], '#fff6d8');
+D.cr_tunasalad = () => crepe([['lettuce', 26, 22], ['tuna', 36, 21], ['lettuce', 42, 24]], '#e6f5d2');
+D.cr_ichigocustard = () => crepe([['custard', 26, 22], ['berry', 35, 20], ['berry', 42, 23]], '#ffe9a0');
+D.cr_bananacustard = () => crepe([['custard', 26, 22], ['banana', 35, 20], ['banana', 42, 23]], '#ffe9a0');
+D.cr_chocoice = () => crepe([['ice', 30, 19], ['choco', 42, 23], ['choco', 22, 24]], '#8a5236');
+D.cr_ichigoice = () => crepe([['ice', 30, 19], ['berry', 42, 23], ['berry', 22, 24]]);
+D.cr_honeybutter = () => crepe([['butter', 28, 22], ['honey', 38, 23]], '#fff6d8');
+D.cr_tunacheese = () => crepe([['tuna', 26, 22], ['cheese', 36, 21], ['tuna', 42, 24]], '#fff6d8');
+D.cr_mangoice = () => crepe([['ice', 30, 19], ['mango', 42, 23], ['mango', 22, 24]]);
+D.cr_fruit = () => crepe([['whip', 24, 22], ['berry', 31, 19], ['mango', 38, 21], ['berry', 44, 24]]);
+D.cr_chocoicecream = () => crepe([['whip', 22, 23], ['ice', 32, 18], ['choco', 42, 23]], '#8a5236');
+D.cr_hamlettuce = () => crepe([['ham', 26, 22], ['lettuce', 38, 22]], '#e6f5d2');
+D.cr_honeybanana = () => crepe([['banana', 26, 22], ['honey', 34, 23], ['banana', 42, 22]], '#fff6d8');
+D.cr_mangocustard = () => crepe([['custard', 26, 22], ['mango', 35, 20], ['mango', 42, 23]], '#ffe9a0');
+D.cr_ichigobanana = () => crepe([['whip', 24, 22], ['berry', 32, 19], ['banana', 39, 22], ['berry', 44, 24]]);
+D.cr_hamcheeselettuce = () => crepe([['ham', 24, 22], ['cheese', 33, 20], ['lettuce', 42, 23]], '#e6f5d2');
+D.cr_chocobananaice = () => crepe([['ice', 30, 18], ['banana', 22, 23], ['choco', 41, 22], ['banana', 44, 25]], '#8a5236');
+D.cr_honeyice = () => crepe([['ice', 30, 19], ['honey', 40, 24]], '#fff6d8');
+
+SHOPS.push({id:'crepe', name:'クレープ屋', cooker:'grill', cookName:'クレープ焼き器', bgm:2, sauce:'#6b3e2e', sauceName:'チョコソース',
+  pal:{wall:'#fff3f6', wall2:'#ffdbe6', floor:'#f0c4a8', accent:'#f28aa0', sign:'#d4508f'},
+  ings:['cdough', 'butter', 'cream', 'ichigo', 'banana', 'choco', 'custard', 'mango', 'ham', 'cheese', 'tuna', 'lettuce', 'ice', 'honey'],
+  dishes:[{id:'cr_sugarbutter', name:'シュガーバター', comps:['cdough', 'butter']}, {id:'cr_ichigo', name:'いちごクリーム', comps:['cdough', 'cream', 'ichigo']},
+    {id:'cr_bananachoco', name:'バナナチョコ', comps:['cdough', 'banana', 'choco']}, {id:'cr_custard', name:'カスタード', comps:['cdough', 'custard']},
+    {id:'cr_chococream', name:'チョコクリーム', comps:['cdough', 'cream', 'choco']}, {id:'cr_hamcheese', name:'ハムチーズ', comps:['cdough', 'ham', 'cheese']},
+    {id:'cr_banana', name:'バナナクリーム', comps:['cdough', 'cream', 'banana']}, {id:'cr_mango', name:'マンゴークリーム', comps:['cdough', 'cream', 'mango']},
+    {id:'cr_tunasalad', name:'ツナサラダ', comps:['cdough', 'tuna', 'lettuce']}, {id:'cr_ichigocustard', name:'いちごカスタード', comps:['cdough', 'custard', 'ichigo']},
+    {id:'cr_chocoice', name:'チョコアイス', comps:['cdough', 'ice', 'choco']}, {id:'cr_honeybutter', name:'はちみつバター', comps:['cdough', 'honey', 'butter']},
+    {id:'cr_bananacustard', name:'バナナカスタード', comps:['cdough', 'custard', 'banana']}, {id:'cr_ichigoice', name:'いちごアイス', comps:['cdough', 'ice', 'ichigo']},
+    {id:'cr_tunacheese', name:'ツナチーズ', comps:['cdough', 'tuna', 'cheese']}, {id:'cr_mangoice', name:'マンゴーアイス', comps:['cdough', 'mango', 'ice']},
+    {id:'cr_hamlettuce', name:'ハムレタス', comps:['cdough', 'ham', 'lettuce']}, {id:'cr_honeybanana', name:'はちみつバナナ', comps:['cdough', 'honey', 'banana']},
+    {id:'cr_fruit', name:'フルーツミックス', comps:['cdough', 'cream', 'ichigo', 'mango']}, {id:'cr_mangocustard', name:'マンゴーカスタード', comps:['cdough', 'custard', 'mango']},
+    {id:'cr_honeyice', name:'はちみつアイス', comps:['cdough', 'honey', 'ice']}, {id:'cr_ichigobanana', name:'いちごバナナ', comps:['cdough', 'cream', 'ichigo', 'banana']},
+    {id:'cr_chocoicecream', name:'チョコアイスクリーム', comps:['cdough', 'ice', 'cream', 'choco']}, {id:'cr_hamcheeselettuce', name:'ハムチーズレタス', comps:['cdough', 'ham', 'cheese', 'lettuce']},
+    {id:'cr_chocobananaice', name:'チョコバナナアイス', comps:['cdough', 'ice', 'banana', 'choco']}]});
+
+/* =====================================================================
    ゲームのしくみ（ホストの端末だけが進めます。ほかの端末は結果を表示します）
    ===================================================================== */
 const BURN = 9000;          // できあがりから こげるまで
