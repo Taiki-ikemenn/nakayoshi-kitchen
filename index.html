@@ -797,6 +797,38 @@ body:has(#mini.on) #toast{bottom:auto;top:calc(var(--safe-t) + 70px)}
 .fcell i{display:block;width:100%;height:100%}
 .fcell.ng{background:color-mix(in srgb,var(--bad) 15%,var(--card));border-color:var(--bad)}
 .tapme-l{font-size:13px;color:var(--sub)}
+.ukind{font-style:normal;font-size:10px;font-weight:700;color:var(--sub);border:1px solid var(--line2);border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:middle;white-space:nowrap}
+
+/* ===== ランキング ===== */
+.rankline{font-size:14px;color:var(--sub);display:flex;align-items:center;gap:8px;justify-content:center;flex-wrap:wrap}
+.rankline b{color:var(--ink);font-size:18px}
+.ranklist{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:6px;padding:2px;max-width:640px;width:100%;margin:0 auto}
+.rrow{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 14px 6px 8px}
+.rrow .no{width:30px;text-align:center;font-weight:900;font-size:16px;color:var(--sub);font-variant-numeric:tabular-nums}
+.rrow i{width:34px;height:38px;display:block;flex:none}
+.rrow b{flex:1;min-width:0;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rrow .sc{font-weight:900;font-size:17px;font-variant-numeric:tabular-nums}
+.rrow.me{border-color:var(--ok);box-shadow:0 0 0 2px var(--ok)}
+.rrow.top1 .no{color:#d4a72c}.rrow.top2 .no{color:#9aa2ae}.rrow.top3 .no{color:#c9783a}
+.rrow.top1{background:color-mix(in srgb,#d4a72c 10%,var(--card))}
+#mini .topbar .btn.sm .ic{width:18px;height:18px}
+/* 追加ミニゲーム */
+.qopts.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:520px){ .qopts.four{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.cntgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;width:min(100%,460px)}
+.cntgrid i{display:block;aspect-ratio:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px}
+.molegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:min(92cqw,86cqh,480px)}
+.hole{aspect-ratio:1;position:relative;overflow:hidden;touch-action:manipulation}
+.hole .who{position:absolute;left:15%;right:15%;bottom:-70%;height:70%;transition:bottom .12s}
+.hole.up .who{bottom:22%}
+.hole .who i{display:block;width:100%;height:100%}
+.hole .who i.burnt{filter:brightness(.35)}
+.tapme-l.center{text-align:center;margin-top:6px}
+.topbar h2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:520px){ #mini .topbar [data-m="rank"]{font-size:0;gap:0;padding:0;width:40px} #mini .topbar [data-m="rank"] .ic{width:20px;height:20px} }
+.hole{background:var(--card2);border:1px solid var(--line);border-radius:22px}
+.hole::after{content:"";position:absolute;left:12%;right:12%;bottom:8%;height:20%;border-radius:50%;background:#5a3f2c;z-index:0}
+.hole .who{z-index:1}
 
 </style>
 </head>
@@ -815,6 +847,7 @@ body:has(#mini.on) #toast{bottom:auto;top:calc(var(--safe-t) + 70px)}
 <section class="screen" id="shopup"></section>
 <section class="screen" id="book"></section>
 <section class="screen" id="mini"></section>
+<section class="screen" id="rank"></section>
 <!-- プレイ -->
 <section class="screen" id="play">
   <div class="hud" id="hud"></div>
@@ -829,7 +862,7 @@ body:has(#mini.on) #toast{bottom:auto;top:calc(var(--safe-t) + 70px)}
 <script type="module">
 /* オンラインで遊ぶときだけ使います（たいアカウントと同じ Firebase。ログインは不要です） */
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-app.js";
-import { getFirestore, doc, collection, setDoc, getDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
+import { getFirestore, doc, collection, setDoc, getDoc, deleteDoc, onSnapshot, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
 const app = initializeApp({
   apiKey: "AIzaSyDNKPM8KCe6RGWuaQOUDorBtjCD3IGoe1E",
   authDomain: "tai-account.firebaseapp.com",
@@ -838,7 +871,7 @@ const app = initializeApp({
   messagingSenderId: "579819210756",
   appId: "1:579819210756:web:7eba19a9d4c2ac7697cd51"
 });
-window.FBX = { db:getFirestore(app), doc, collection, setDoc, getDoc, deleteDoc, onSnapshot };
+window.FBX = { db:getFirestore(app), doc, collection, setDoc, getDoc, deleteDoc, onSnapshot, query, orderBy, limit };
 window.dispatchEvent(new Event('fbx-ready'));
 </script>
 <script>
@@ -2103,13 +2136,34 @@ const UPGRADES = [
   {id:'fire',  name:'強火',         desc:'焼き時間 短く',       max:2, cost:[300, 900]},
   {id:'plate', name:'お皿',         desc:'きれいなお皿 +2枚',   max:2, cost:[200, 600]},
   {id:'chair', name:'ふかふかの椅子', desc:'お客の待ち時間 長く', max:2, cost:[400, 1000]},
-  {id:'tip',   name:'チップ箱',     desc:'もらえるコイン 1割増し', max:1, cost:[1200]}
+  {id:'tip',   name:'チップ箱',     desc:'自分の財布に入るコイン 1割増し', max:2, cost:[1200, 2500]},
+  {id:'whisk', name:'泡立て器',     desc:'混ぜる回数 1周少なく', max:1, cost:[500]},
+  {id:'sponge', name:'よく落ちるスポンジ', desc:'こする回数 少なく', max:2, cost:[300, 800]},
+  {id:'timer', name:'キッチンタイマー', desc:'焦げるまでの時間 長く', max:2, cost:[300, 800]},
+  {id:'conveyor', name:'大きい送り口', desc:'待ち・完成品を多く置ける', max:2, cost:[400, 1000]},
+  {id:'piping', name:'絞り袋',       desc:'なぞるのが楽になる', max:2, cost:[300, 800]},
+  {id:'piggy', name:'貯金箱',       desc:'ミニゲームのコイン 2割増し', max:2, cost:[600, 1500]}
 ];
+/* 自分の強化（その人の作業に効く） */
+const pUp = (st, pid, k) => { const p = st && pid && st.players && st.players[pid]; return (p && p.up && p.up[k]) || 0; };
+/* 場所の強化：その係を受け持つ人の中で、いちばん強い強化を使う */
+const STATION_UP = {pan:'yaku', board:'kiru', bowl:'mazeru', plate:'arau', conveyor:'zairyo', chair:null};
+function stationUps(st){
+  const ids = Object.keys(st.players || {}), out = {};
+  Object.entries(STATION_UP).forEach(([k, r]) => {
+    const holders = r ? ids.filter(id => myStations(st, id).includes(r)) : ids;
+    out[k] = Math.max(0, ...holders.map(id => pUp(st, id, k)));
+  });
+  return out;
+}
+const capOf = (st, loc) => CAP[loc] + (loc === 'tray' ? 4 : 2) * upLv(st, 'conveyor');
 const upLv = (st, k) => (st && st.up && st.up[k]) || 0;
 const boardsN = st => 2 + upLv(st, 'board');
 const pansN = st => 3 + upLv(st, 'pan');
 const bowlsN = st => 2 + upLv(st, 'bowl');
-const cookMs = (st, c) => Math.round((ING[c].cook || 4000) * (1 - .12 * upLv(st, 'fire')));
+const cookMs = (st, c, pid) => Math.round((ING[c].cook || 4000) * (1 - .12 * (pid ? pUp(st, pid, 'fire') : 0)));
+const itCook = (st, it) => it.ck || cookMs(st, it.c);
+const itBurn = (st, it) => it.bt || burnMs(st);
 
 /* ---------- 季節のイベント（その期間だけ、どのお店にも季節メニューが出る） ---------- */
 A.kabocha = () => svg(`${shadow()}<path d="M12 36 c0 -10 6 -16 12 -16 c3 0 5 1 8 1 c3 0 5 -1 8 -1 c6 0 12 6 12 16 c0 10 -9 15 -20 15 c-11 0 -20 -5 -20 -15z" fill="#f08a3c" ${L}/><path d="M24 22 c-4 8 -4 22 0 28 M40 22 c4 8 4 22 0 28 M32 21 v30" fill="none" stroke="#c9601f" stroke-width="2"/><path d="M32 21 v-6 l4 -2" fill="none" stroke="#4fa84a" stroke-width="3.4" stroke-linecap="round"/>`);
@@ -2178,10 +2232,10 @@ function shopIngs(st){
 const BURN = 9000;          // できあがりから こげるまで
 /* やさしい：連打が少なく、焦げにくく、お客が長く待つ */
 const isEasy = st => !!st && st.diff === 'easy';
-const chopN = (c, st) => { const n = (ING[c].chop || 4) - upLv(st, 'knife'); return isEasy(st) ? Math.max(2, Math.ceil(n * .6)) : Math.max(2, n); };   // 何回たたくと切れるか
+const chopN = (c, st, pid) => { const n = (ING[c].chop || 4) - pUp(st, pid, 'knife'); return isEasy(st) ? Math.max(2, Math.ceil(n * .6)) : Math.max(2, n); };   // 何回たたくと切れるか
 const burnMs = st => isEasy(st) ? BURN * 1.8 : BURN;
-const mixN = st => isEasy(st) ? 2 : 3;       // 何周まぜるか
-const washN = st => isEasy(st) ? 4 : 7;      // 何往復こするか
+const mixN = (st, pid) => Math.max(1, (isEasy(st) ? 2 : 3) - pUp(st, pid, 'whisk'));       // 何周まぜるか
+const washN = (st, pid) => Math.max(3, (isEasy(st) ? 4 : 7) - 2 * pUp(st, pid, 'sponge'));      // 何往復こするか
 const on = (st, r) => !!st && (st.enabled || BASE_ROLES).includes(r);
 const CAP = {cutq:4, cookq:4, mixq:4, tray:8};
 const ACTIVE_STATES = ['wait'];
@@ -2241,9 +2295,9 @@ function startStage(st, n){
   const wk = weekInfo();
   if (wk.w !== st.week){ st.week = wk.w; st.shop = wk.shop.id; st.theme = wk.theme.id; }
   st.stage = n;
-  st.up = Object.assign({}, LSJ.get('nk:up', {}));          // ホストの強化
   const ev = eventAt(); st.ev = ev ? ev.id : '';
   st.cfg = stageConfig(st.shop, st.week, n, players, ev);
+  st.up = stationUps(st);          // 場所の強化（その係の人の強化）
   st.cfg.patience = Math.round(st.cfg.patience * (1 + .12 * upLv(st, 'chair')));
   if (isEasy(st)){ st.cfg.patience = Math.round(st.cfg.patience * 1.4); st.cfg.gap = Math.round(st.cfg.gap * 1.15); }
   const qn = st.quickN != null ? st.quickN : (st.quick ? 5 : 0);
@@ -2278,8 +2332,8 @@ function tick(st, now){
   if (st.orders.length !== before) ch = true;
   for (const it of st.items){
     if (it.loc !== 'pan') continue;
-    if (!it.done && now >= it.cs + cookMs(st, it.c)){ it.done = true; fx(st, 'cooked', {i:it.id}); ch = true; }
-    if (!it.burnt && now >= it.cs + cookMs(st, it.c) + burnMs(st)){ it.burnt = true; fx(st, 'burnt', {i:it.id}); ch = true; }
+    if (!it.done && now >= it.cs + itCook(st, it)){ it.done = true; fx(st, 'cooked', {i:it.id}); ch = true; }
+    if (!it.burnt && now >= it.cs + itCook(st, it) + itBurn(st, it)){ it.burnt = true; fx(st, 'burnt', {i:it.id}); ch = true; }
   }
   if (!st.queue.length && !st.orders.length){
     const total = st.cfg.total, ratio = st.served / total;
@@ -2307,7 +2361,7 @@ function fillBoards(st){
   }
 }
 function moveNext(st, it){
-  it.s++; delete it.slot; delete it.chop; delete it.mix; delete it.cs; delete it.done; delete it.burnt;
+  it.s++; delete it.slot; delete it.chop; delete it.mix; delete it.cs; delete it.done; delete it.burnt; delete it.ck; delete it.bt;
   it.loc = nextLoc(st, it.c, it.s);
 }
 
@@ -2328,7 +2382,7 @@ function apply(st, a, pid){
     case 'take': {
       if (!shopIngs(st).includes(a.c)) return {ok:false};
       const loc = nextLoc(st, a.c, 0);
-      if (locCount(st, loc) >= CAP[loc]){ fx(st, 'full', {loc, p:pid}); return {ok:false, why:'full', loc}; }
+      if (locCount(st, loc) >= capOf(st, loc)){ fx(st, 'full', {loc, p:pid}); return {ok:false, why:'full', loc}; }
       st.items.push({id:nid(st), c:a.c, s:0, loc, by:pid});
       fillAll(st); fx(st, 'take', {c:a.c, p:pid}); bump(st, pid, 'take');
       return {ok:true, loc};
@@ -2336,19 +2390,19 @@ function apply(st, a, pid){
     case 'chop': {
       if (!item || item.loc !== 'board') return {ok:false};
       item.chop = (item.chop || 0) + 1;
-      if (item.chop >= chopN(item.c, st)){ moveNext(st, item); fx(st, 'cut', {c:item.c, p:pid}); bump(st, pid, 'cut'); fillAll(st); }
+      if (item.chop >= chopN(item.c, st, pid)){ moveNext(st, item); fx(st, 'cut', {c:item.c, p:pid}); bump(st, pid, 'cut'); fillAll(st); }
       return {ok:true};
     }
     case 'stir': {
       if (!item || item.loc !== 'bowl') return {ok:false};
       item.mix = (item.mix || 0) + 1;
-      if (item.mix >= mixN(st)){ moveNext(st, item); fx(st, 'mixed', {c:item.c, p:pid}); bump(st, pid, 'mix'); fillAll(st); }
+      if (item.mix >= mixN(st, pid)){ moveNext(st, item); fx(st, 'mixed', {c:item.c, p:pid}); bump(st, pid, 'mix'); fillAll(st); }
       return {ok:true};
     }
     case 'scrub': {
       const d = st.sink && st.sink[0]; if (!d || d.id !== a.d) return {ok:false};
       d.n++;
-      if (d.n >= washN(st)){ st.sink.shift(); st.clean++; fx(st, 'washed', {p:pid}); bump(st, pid, 'wash'); }
+      if (d.n >= washN(st, pid)){ st.sink.shift(); st.clean++; fx(st, 'washed', {p:pid}); bump(st, pid, 'wash'); }
       return {ok:true};
     }
     case 'deco': {
@@ -2364,11 +2418,12 @@ function apply(st, a, pid){
       let slot = -1; for (let s = 0; s < pansN(st); s++) if (!used.has(s)){ slot = s; break; }
       if (slot < 0){ fx(st, 'full', {loc:'pan', p:pid}); return {ok:false, why:'full'}; }
       item.loc = 'pan'; item.slot = slot; item.cs = st.now; item.done = false;
+      item.ck = cookMs(st, item.c, pid); item.bt = Math.round(burnMs(st) * (1 + .3 * pUp(st, pid, 'timer')));
       fx(st, 'cookin', {c:item.c, p:pid});
       return {ok:true};
     }
     case 'out': {
-      if (!item || item.loc !== 'pan' || st.now < item.cs + cookMs(st, item.c)) return {ok:false};
+      if (!item || item.loc !== 'pan' || st.now < item.cs + itCook(st, item)) return {ok:false};
       if (item.burnt){ st.items = st.items.filter(i => i !== item); fx(st, 'toss', {p:pid}); return {ok:true, burnt:true}; }
       moveNext(st, item); fillAll(st); fx(st, 'out', {c:item.c, p:pid}); bump(st, pid, 'cook');
       return {ok:true};
@@ -2393,7 +2448,7 @@ function apply(st, a, pid){
       /* 続けて出すと連続ボーナス */
       st.streak = st.now - (st.lastServe || 0) < 12000 ? (st.streak || 0) + 1 : 1; st.lastServe = st.now;
       const coins = Math.round((d.comps.length * 10 + Math.round(left * 10) * 2 + (o.deco ? 5 + Math.round(o.decoQ * 10) : 0)) * (o.hurry ? 1.5 : 1)) + (st.streak >= 2 ? Math.min(5, st.streak - 1) * 5 : 0);
-      const coinsT = Math.round(coins * (1 + .1 * upLv(st, 'tip')));
+      const coinsT = coins;
       const ms = st.now - o.at; if (!st.fast || ms < st.fast.ms) st.fast = {ms, dish:o.dish, p:pid};
       st.dishN = st.dishN || {}; st.dishN[o.dish] = (st.dishN[o.dish] || 0) + 1;
       o.state = 'happy'; o.leaveAt = st.now + 1800; o.coins = coinsT;
@@ -2436,7 +2491,7 @@ const PID = (() => { let p = localStorage.getItem('nk:pid'); if (!p){ p = 'p' + 
 const hostNow = () => Date.now() + (NET.isHost ? 0 : NET.offset);
 function whenFB(){ return new Promise((res, rej) => { if (window.FBX) return res(); const to = setTimeout(() => rej(new Error('offline')), 9000); window.addEventListener('fbx-ready', () => { clearTimeout(to); res(); }, {once:true}); }); }
 const roomRef = code => FBX.doc(FBX.db, ROOT, code);
-const meDoc = () => ({name:ME.name, color:ME.color, hat:ME.hat, skin:ME.skin, roles:ME.roles, joined:NET.joined || Date.now(), last:Date.now()});
+const meDoc = () => ({name:ME.name, color:ME.color, hat:ME.hat, skin:ME.skin, roles:ME.roles, up:LSJ.get('nk:up', {}), joined:NET.joined || Date.now(), last:Date.now()});
 
 function netChanged(){
   const st = NET.st; if (!st) return;
@@ -2542,7 +2597,7 @@ function subscribe(){
       Object.entries(m).forEach(([id, p]) => {
         if (Date.now() - (p.last || 0) > 25000 && id !== PID) return;
         const cur = NET.st.players[id], keep = cur && cur.auto && !(p.roles && p.roles.length);
-        const np = {name:p.name, color:p.color, hat:p.hat, skin:p.skin, roles:keep ? cur.roles : (p.roles || []), joined:p.joined || 0};
+        const np = {name:p.name, color:p.color, hat:p.hat, skin:p.skin, roles:keep ? cur.roles : (p.roles || []), joined:p.joined || 0, up:p.up || {}};
         if (keep) np.auto = true;
         if (!cur || JSON.stringify(cur) !== JSON.stringify(np)){ NET.st.players[id] = np; ch = true; }
       });
@@ -3094,7 +3149,7 @@ function renderPlay(){
 function badgeFor(r, st, need){
   if (r === 'zairyo') return Object.values(need).reduce((a, b) => a + b, 0);
   if (r === 'kiru') return st.items.filter(i => i.loc === 'cutq' || i.loc === 'board').length;
-  if (r === 'yaku') return st.items.filter(i => i.loc === 'cookq').length + st.items.filter(i => i.loc === 'pan' && hostNow() >= i.cs + cookMs(st, i.c)).length;
+  if (r === 'yaku') return st.items.filter(i => i.loc === 'cookq').length + st.items.filter(i => i.loc === 'pan' && hostNow() >= i.cs + itCook(st, i)).length;
   if (r === 'recipe') return st.items.filter(i => i.loc === 'tray').length + st.orders.filter(o => o.state === 'wait' && orderReady(st, o)).length;
   if (r === 'mazeru') return st.items.filter(i => i.loc === 'mixq' || i.loc === 'bowl').length;
   if (r === 'arau') return (st.sink || []).length;
@@ -3109,7 +3164,7 @@ function faceMood(e, o){
 function renderStation(r, pn, st, need){
   const pb = $('.pb', pn);
   if (r === 'zairyo'){
-    const full = {mixq:st.items.filter(i => i.loc === 'mixq').length >= CAP.mixq, cutq:st.items.filter(i => i.loc === 'cutq').length >= CAP.cutq, cookq:st.items.filter(i => i.loc === 'cookq').length >= CAP.cookq, tray:st.items.filter(i => i.loc === 'tray').length >= CAP.tray};
+    const full = {mixq:st.items.filter(i => i.loc === 'mixq').length >= capOf(st, 'mixq'), cutq:st.items.filter(i => i.loc === 'cutq').length >= capOf(st, 'cutq'), cookq:st.items.filter(i => i.loc === 'cookq').length >= capOf(st, 'cookq'), tray:st.items.filter(i => i.loc === 'tray').length >= capOf(st, 'tray')};
     $$('.crate', pb).forEach(c => {
       const k = c.dataset.take, n = need[k] || 0, b = $('.need', c);
       b.hidden = !n; b.textContent = n; c.classList.toggle('want', !!n);
@@ -3127,7 +3182,7 @@ function renderStation(r, pn, st, need){
         bd.innerHTML = it ? `<div class="crumbs"></div><div class="tapme">連打</div><div class="combo"></div><div class="it">${ingArt(it.c, it.s)}</div><div class="knife">${KNIFE()}</div><div class="bar"><b></b></div>`
           : `<div class="crumbs"></div><div class="emp">材料待ち</div>`;
       }
-      if (it){ const n = Math.max(it.chop || 0, localChop[it.id] || 0); $('.bar b', bd).style.width = Math.min(100, n / chopN(it.c, st) * 100) + '%'; }
+      if (it){ const n = Math.max(it.chop || 0, localChop[it.id] || 0); $('.bar b', bd).style.width = Math.min(100, n / chopN(it.c, st, PID) * 100) + '%'; }
     });
   }
   if (r === 'yaku'){
@@ -3138,7 +3193,7 @@ function renderStation(r, pn, st, need){
       const it = st.items.find(i => i.loc === 'pan' && i.slot === +sl.dataset.slot), id = it ? it.id : '';
       if (sl.dataset.i !== id){
         sl.dataset.i = id; sl.dataset.pend = ''; sl.dataset.state = ''; sl.classList.remove('taken', 'ready', 'warn', 'burnt', 'holding');
-        sl.dataset.cs = it ? it.cs : ''; sl.dataset.ck = it ? cookMs(st, it.c) : '';
+        sl.dataset.cs = it ? it.cs : ''; sl.dataset.ck = it ? itCook(st, it) : ''; sl.dataset.bt = it ? itBurn(st, it) : '';
         sl.innerHTML = it ? `<div class="it cooking">${ingArt(it.c, it.s)}</div><svg class="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" stroke="rgba(255,255,255,.22)"/><circle class="pr" cx="50" cy="50" r="44" stroke="#ffd34d" stroke-dasharray="276.5" stroke-dashoffset="276.5" transform="rotate(-90 50 50)"/></svg>${HOLD_SVG}<i class="steam"></i><i class="steam" style="animation-delay:.6s;margin-left:14px"></i><span class="done" hidden></span>`
           : `<div class="emp">${esc(shopOf(st.shop).cookName)}</div>`;
         sl.classList.toggle('on', !!it);
@@ -3157,7 +3212,7 @@ function renderStation(r, pn, st, need){
           <div class="bw">${BOWL()}<div class="it">${ingArt(it.c, it.s)}</div></div><div class="whisk">${WHISK()}</div><div class="tapme">ぐるぐる</div>`
           : `<div class="bw empty">${BOWL()}</div><div class="emp">材料待ち</div>`;
       }
-      if (it){ const n = Math.max(it.mix || 0, localMix[it.id] || 0); $('.pr', bw).setAttribute('stroke-dashoffset', 282.7 * (1 - Math.min(1, n / mixN(st)))); }
+      if (it){ const n = Math.max(it.mix || 0, localMix[it.id] || 0); $('.pr', bw).setAttribute('stroke-dashoffset', 282.7 * (1 - Math.min(1, n / mixN(st, PID)))); }
     });
   }
   if (r === 'arau'){
@@ -3168,7 +3223,7 @@ function renderStation(r, pn, st, need){
       w.dataset.d = id;
       w.innerHTML = d ? `<div class="pl">${A.plate_dirty()}</div><div class="suds"></div><div class="tapme">ゴシゴシ</div><div class="bar"><b></b></div>` : `<div class="emp">洗い物なし</div>`;
     }
-    if (d){ const k = Math.max(d.n, localScrub[d.id] || 0), p = Math.min(1, k / washN(st)); $('.bar b', w).style.width = p * 100 + '%'; const pl = $('.pl', w); if (pl) pl.style.setProperty('--clean', p); }
+    if (d){ const k = Math.max(d.n, localScrub[d.id] || 0), p = Math.min(1, k / washN(st, PID)); $('.bar b', w).style.width = p * 100 + '%'; const pl = $('.pl', w); if (pl) pl.style.setProperty('--clean', p); }
     const sk = $('.stack', pb), m = Math.max(0, (st.sink || []).length - 1);
     if (sk.dataset.n !== String(m)){ sk.dataset.n = m; sk.innerHTML = m ? `<span>あと ${m}</span>` : ''; }
   }
@@ -3274,7 +3329,7 @@ function frame(){
     if (!sl.dataset.i || sl.dataset.pend === sl.dataset.i) return;
     const cs = +sl.dataset.cs, ck = +sl.dataset.ck, p = Math.min(1, (now - cs) / ck), pr = $('.pr', sl);
     if (pr) pr.setAttribute('stroke-dashoffset', 276.5 * (1 - p));
-    const over = now - cs - ck, state = p < 1 ? 'cook' : over >= burnMs(st) ? 'burnt' : over >= burnMs(st) - 3500 ? 'warn' : 'ready';
+    const over = now - cs - ck, state = p < 1 ? 'cook' : over >= (+sl.dataset.bt || burnMs(st)) ? 'burnt' : over >= (+sl.dataset.bt || burnMs(st)) - 3500 ? 'warn' : 'ready';
     if (sl.dataset.state !== state){
       sl.dataset.state = state;
       sl.classList.toggle('ready', state !== 'cook'); sl.classList.toggle('warn', state === 'warn'); sl.classList.toggle('burnt', state === 'burnt');
@@ -3334,13 +3389,13 @@ function gestMove(e){
     const turns = g.acc / (Math.PI * 2); localMix[g.id] = g.base + turns;
     const wk = $('.whisk', g.el); if (wk){ const r = g.el.getBoundingClientRect(); wk.style.left = (e.clientX - r.left) + 'px'; wk.style.top = (e.clientY - r.top) + 'px'; wk.classList.add('on'); }
     const it = $('.it', g.el); if (it) it.style.transform = `rotate(${g.acc * 20}deg)`;
-    const pr = $('.pr', g.el); if (pr) pr.setAttribute('stroke-dashoffset', 282.7 * (1 - Math.min(1, localMix[g.id] / mixN(NET.st))));
+    const pr = $('.pr', g.el); if (pr) pr.setAttribute('stroke-dashoffset', 282.7 * (1 - Math.min(1, localMix[g.id] / mixN(NET.st, PID))));
     while (Math.floor(turns) > g.sent){ g.sent++; sfx('chop'); send({t:'stir', i:g.id}); }
   }
   if (g.k === 'scrub'){
     const dx = e.clientX - g.x, dy = e.clientY - g.y; g.x = e.clientX; g.y = e.clientY;
     const m = Math.abs(dx) >= Math.abs(dy) ? dx : dy, s = Math.sign(m); if (!s) return;
-    if (s !== g.dir){ if (g.run > 22 && g.dir){ localScrub[g.d] = (localScrub[g.d] || 0) + 1; sfx('chop'); bubbles(g.el, e); send({t:'scrub', d:g.d}); const w = NET.st.sink && NET.st.sink[0]; if (w && w.id === g.d){ const p = Math.min(1, Math.max(w.n, localScrub[g.d]) / washN(NET.st)); $('.bar b', g.el).style.width = p * 100 + '%'; const pl = $('.pl', g.el); if (pl) pl.style.setProperty('--clean', p); } } g.dir = s; g.run = 0; }
+    if (s !== g.dir){ if (g.run > 22 && g.dir){ localScrub[g.d] = (localScrub[g.d] || 0) + 1; sfx('chop'); bubbles(g.el, e); send({t:'scrub', d:g.d}); const w = NET.st.sink && NET.st.sink[0]; if (w && w.id === g.d){ const p = Math.min(1, Math.max(w.n, localScrub[g.d]) / washN(NET.st, PID)); $('.bar b', g.el).style.width = p * 100 + '%'; const pl = $('.pl', g.el); if (pl) pl.style.setProperty('--clean', p); } } g.dir = s; g.run = 0; }
     g.run += Math.abs(m);
   }
 }
@@ -3367,8 +3422,8 @@ function decoMove(e){
   const u = [(e.clientX - D0.G.x0) / D0.G.s, (e.clientY - D0.G.y0) / D0.G.s];
   D0.path.push(u); D0.n++;
   let dmin = 1e9; for (let i = 1; i < D0.pts.length; i++) dmin = Math.min(dmin, segDist(u, D0.pts[i - 1], D0.pts[i]));
-  if (dmin > 11) D0.off++;
-  if (D0.next < D0.pts.length && Math.hypot(u[0] - D0.pts[D0.next][0], u[1] - D0.pts[D0.next][1]) < 11){ const c = $(`.cp[data-n="${D0.next}"]`, D0.el); if (c) c.classList.add('hit'); D0.next++; sfx('tap'); }
+  if (dmin > 11 + 3 * (LSJ.get('nk:up', {}).piping || 0)) D0.off++;
+  if (D0.next < D0.pts.length && Math.hypot(u[0] - D0.pts[D0.next][0], u[1] - D0.pts[D0.next][1]) < 11 + 3 * (LSJ.get('nk:up', {}).piping || 0)){ const c = $(`.cp[data-n="${D0.next}"]`, D0.el); if (c) c.classList.add('hit'); D0.next++; sfx('tap'); }
   const ink = $('.ink', D0.el); if (ink) ink.setAttribute('points', D0.path.map(p => p.map(v => v.toFixed(1)).join(',')).join(' '));
 }
 function decoEnd(){
@@ -3459,7 +3514,7 @@ $('#play').addEventListener('pointerdown', e => {
     if (itEl){ itEl.classList.remove('hit'); void itEl.offsetWidth; itEl.classList.add('hit'); }
     if (cb && combo.n >= 3){ cb.textContent = `×${combo.n}`; cb.classList.remove('on'); void cb.offsetWidth; cb.classList.add('on'); }
     crumbs(bd, CRUMB[it.c] || '#ccc');
-    const n = chopN(it.c, NET.st);
+    const n = chopN(it.c, NET.st, PID);
     sfx(localChop[id] >= n ? 'cut' : 'chop');
     const bar = $('.bar b', bd); if (bar) bar.style.width = Math.min(100, localChop[id] / n * 100) + '%';
     const tm = $('.tapme', bd); if (tm) tm.hidden = true;
@@ -3626,15 +3681,18 @@ const ALL_DISHES = () => SHOPS.flatMap(s => s.dishes.map(d => d.id)).concat(EVEN
 const GOLD = '#d4a72c';
 const todayKey = (t = new Date()) => `${t.getFullYear()}-${t.getMonth() + 1}-${t.getDate()}`;
 const STAMP = () => LSJ.get('nk:stamp', {last:'', n:0, cards:0});
-const UP_ICON = {pan:() => ROLE_ART.yaku(), board:() => ROLE_ART.kiru(), bowl:() => ROLE_ART.mazeru(), knife:() => ROLE_ART.kiru(), fire:() => ROLE_ART.yaku(), plate:() => ROLE_ART.arau(), chair:() => ICON.people(), tip:() => ICON.coin()};
+const UP_ICON = {pan:() => ROLE_ART.yaku(), board:() => ROLE_ART.kiru(), bowl:() => ROLE_ART.mazeru(), knife:() => ROLE_ART.kiru(), fire:() => ROLE_ART.yaku(), plate:() => ROLE_ART.arau(), chair:() => ICON.people(), tip:() => ICON.coin(),
+  whisk:() => ROLE_ART.mazeru(), sponge:() => ROLE_ART.arau(), timer:() => ICON.bell(), conveyor:() => ROLE_ART.zairyo(), piping:() => ROLE_ART.kazaru(), piggy:() => ICON.coin()};
+const UP_KIND = {pan:'焼く係', board:'切る係', bowl:'混ぜる係', plate:'洗う係', conveyor:'材料係', chair:'みんな', knife:'自分', fire:'自分', timer:'自分', whisk:'自分', sponge:'自分', piping:'自分', tip:'自分', piggy:'自分'};
 
 /* ---------- 結果を記録するときに：財布・図鑑・スタンプ ---------- */
 let lastGain = null;
 const _recordResult = recordResult;
 recordResult = function(r){
   const unlocked = _recordResult(r);
-  const gain = {coins:r.coins, newBook:[], stamp:null};
-  WALLET.add(r.coins);
+  const tipLv = UP().tip || 0, earned = Math.round(r.coins * (1 + .1 * tipLv));
+  const gain = {coins:earned, newBook:[], stamp:null};
+  WALLET.add(earned);
   const book = BOOK();
   Object.entries(r.dishN || {}).forEach(([id, n]) => { if (!book[id]) gain.newBook.push(id); book[id] = (book[id] || 0) + n; });
   LSJ.set('nk:book', book);
@@ -3696,9 +3754,9 @@ $('#title').addEventListener('click', e => {
 function renderUpgrades(){
   const up = UP(), w = WALLET.get();
   $('#shopup').innerHTML = `<div class="topbar"><button class="btn round" data-u="back" aria-label="戻る"><span class="ic mono">${ICON.back()}</span></button><h2>お店の強化</h2><span class="starcount"><span class="ic">${ICON.coin()}</span>${w}</span></div>
-    <div class="upwrap"><p class="uphint">ステージで集めたコインで買える。みんなで遊ぶときは、部屋を作った人の強化が使われる。</p>
+    <div class="upwrap"><p class="uphint">ステージやミニゲームで集めたコインで買える。みんなで遊ぶときも、自分で買った強化が使われる。「自分」は自分の作業に、「○○係」はその係の人の中でいちばん強い強化が効く。</p>
     <div class="upgrid">${UPGRADES.map(u => { const lv = up[u.id] || 0, maxed = lv >= u.max, cost = maxed ? 0 : u.cost[lv];
-      return `<div class="upcard ${maxed ? 'max' : ''}"><i>${UP_ICON[u.id]()}</i><div class="ut"><b>${esc(u.name)}</b><small>${esc(u.desc)}</small>
+      return `<div class="upcard ${maxed ? 'max' : ''}"><i>${UP_ICON[u.id]()}</i><div class="ut"><b>${esc(u.name)}<em class="ukind">${UP_KIND[u.id] || ''}</em></b><small>${esc(u.desc)}</small>
         <span class="lv">${Array.from({length:u.max}, (_, k) => `<em class="${k < lv ? 'on' : ''}"></em>`).join('')}</span></div>
         <button class="btn ${maxed ? '' : 'green'}" data-u="${u.id}" ${maxed || cost > w ? 'disabled' : ''}>${maxed ? '最大' : `<span class="ic">${ICON.coin()}</span>${cost}`}</button></div>`; }).join('')}</div></div>`;
   show('shopup');
@@ -3782,7 +3840,7 @@ function miniEnd(g, score){
   if (MG && MG.timer) clearInterval(MG.timer);
   const best = miniBest(), isBest = score > (best[g.id] || 0);
   if (isBest){ best[g.id] = score; LSJ.set('nk:mini', best); }
-  const coins = score * g.coin; WALLET.add(coins);
+  const coins = Math.round(score * g.coin * (1 + .2 * (UP().piggy || 0))); WALLET.add(coins);
   sfx('clear');
   const o = overlay(`<h3>${score}${g.unit}</h3>${isBest ? '<div class="newrec">新記録</div>' : `<div class="lead">最高 ${best[g.id]}${g.unit}</div>`}
     <div class="gain"><span class="pill"><i>${ICON.coin()}</i>財布 +${coins}</span></div>
@@ -4188,6 +4246,163 @@ $('#mini').addEventListener('click', e => {
   if (b.dataset.find === MG.t){ MG.score++; $('#mgScore').textContent = MG.score; sfx('serve'); findNext(); }
   else { sfx('nope'); b.classList.add('ng'); setTimeout(() => b.classList.remove('ng'), 300); }
 });
+
+/* =========================================================
+   ミニゲームのランキング（ミニゲームごと・オンライン）
+   ＋ミニゲーム追加：作り方仕分け・数えて・お客さんタッチ
+   ========================================================= */
+const RANK_ROOT = 'nakayoshiRank';
+function rankSubmit(gid, score){
+  if (!window.FBX || !score) return Promise.resolve(false);
+  const sent = LSJ.get('nk:rankSent', {});
+  if ((sent[gid] || 0) >= score && sent[gid + ':n'] === ME.name) return Promise.resolve(false);
+  return FBX.setDoc(FBX.doc(FBX.db, RANK_ROOT, gid, 's', PID), {name:ME.name, color:ME.color, hat:ME.hat, skin:ME.skin, score, at:Date.now()})
+    .then(() => { sent[gid] = score; sent[gid + ':n'] = ME.name; LSJ.set('nk:rankSent', sent); return true; }).catch(() => false);
+}
+function rankFetch(gid, n = 50){
+  return new Promise(res => {
+    if (!window.FBX) return res(null);
+    let done = false, un = null;
+    const fin = v => { if (done) return; done = true; res(v); setTimeout(() => { try{ un && un(); }catch(e){} }, 0); };
+    try{
+      const q = FBX.query(FBX.collection(FBX.db, RANK_ROOT, gid, 's'), FBX.orderBy('score', 'desc'), FBX.limit(n));
+      un = FBX.onSnapshot(q, snap => { const out = []; snap.forEach(d => out.push(Object.assign({id:d.id}, d.data()))); out.sort((a, b) => b.score - a.score || a.at - b.at); fin(out.slice(0, n)); }, () => fin(null));
+    }catch(e){ fin(null); }
+    setTimeout(() => fin(null), 7000);
+  });
+}
+
+/* 結果に順位を出す */
+const _miniEnd4 = miniEnd;
+miniEnd = function(g, score){
+  _miniEnd4(g, score);
+  const card = $('#ov .ovcard'); if (!card) return;
+  const line = elm(`<div class="rankline">ランキング確認中</div>`); card.insertBefore(line, $('.ov-btns', card));
+  const best = miniBest()[g.id] || score;
+  rankSubmit(g.id, best).then(() => rankFetch(g.id)).then(list => {
+    if (!document.body.contains(line)) return;
+    if (!list){ line.textContent = 'ランキングはオンラインのときだけ'; return; }
+    const i = list.findIndex(x => x.id === PID);
+    line.innerHTML = i >= 0 ? `ランキング <b>${i + 1}位</b>（${list.length}人中）<button class="btn sm" data-rk="${g.id}">見る</button>` : `ランキング 圏外 <button class="btn sm" data-rk="${g.id}">見る</button>`;
+  });
+  card.addEventListener('click', e => { const b = e.target.closest('[data-rk]'); if (b){ e.stopPropagation(); sfx('tap'); closeOv(); renderRank(b.dataset.rk); } });
+};
+
+/* ランキング画面 */
+let rankTab = '';
+function renderRank(gid){
+  stopMini();
+  rankTab = gid || rankTab || MINI[0].id;
+  const g = MINI.find(x => x.id === rankTab);
+  $('#rank').innerHTML = `<div class="topbar"><button class="btn round" data-rkb="back" aria-label="戻る"><span class="ic mono">${ICON.back()}</span></button><h2>ランキング</h2><span class="starcount">自分 ${miniBest()[rankTab] || 0}${g.unit}</span></div>
+    <div class="btabs">${MINI.map(m => `<button data-rkt="${m.id}" class="${m.id === rankTab ? 'on' : ''}">${esc(m.name.replace('チャレンジ', ''))}</button>`).join('')}</div>
+    <div class="ranklist" id="rankList"><div class="loading">読み込み中</div></div>`;
+  show('rank');
+  const want = rankTab;
+  rankSubmit(rankTab, miniBest()[rankTab] || 0).then(() => rankFetch(rankTab)).then(list => {
+    if (rankTab !== want || !$('#rankList')) return;
+    if (!list){ $('#rankList').innerHTML = '<div class="loading">オフライン</div>'; return; }
+    if (!list.length){ $('#rankList').innerHTML = '<div class="loading">まだ記録なし</div>'; return; }
+    $('#rankList').innerHTML = list.map((x, i) => `<div class="rrow ${x.id === PID ? 'me' : ''} ${i < 3 ? 'top' + (i + 1) : ''}"><span class="no">${i + 1}</span><i>${chef({color:x.color || COLORS[0], hat:x.hat || 'chef', skin:x.skin || 0, mood:'happy'})}</i><b>${esc(String(x.name || 'コック').slice(0, 8))}</b><span class="sc">${Number(x.score) || 0}${g.unit}</span></div>`).join('');
+  });
+}
+$('#rank').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  sfx('tap');
+  if (b.dataset.rkb === 'back') return renderMini();
+  if (b.dataset.rkt) renderRank(b.dataset.rkt);
+});
+const _renderMini4 = renderMini;
+renderMini = function(){
+  _renderMini4();
+  const tb = $('#mini .topbar'); if (tb && !$('[data-m="rank"]', tb)) tb.insertBefore(elm(`<button class="btn sm" data-m="rank"><span class="ic">${ICON.star()}</span>ランキング</button>`), $('.starcount', tb));
+};
+$('#mini').addEventListener('click', e => { if (e.target.closest('[data-m="rank"]')){ e.stopImmediatePropagation(); sfx('tap'); renderRank(); } }, true);
+
+/* ---------- ミニゲーム追加 ---------- */
+MINI.push({id:'sort', name:'作り方仕分け', desc:'材料の最初の作業を当てる（20秒）', icon:() => ROLE_ART.kiru(), unit:'個', coin:5},
+  {id:'count', name:'数えてみよう', desc:'材料の数を3秒で数える（5問）', icon:() => ROLE_ART.zairyo(), unit:'問', coin:20},
+  {id:'mole', name:'お客さんタッチ', desc:'顔を出したお客をタッチ（20秒）', icon:() => ICON.people(), unit:'人', coin:4});
+const _startMini6 = startMini;
+startMini = function(id){
+  if (!['sort', 'count', 'mole'].includes(id)) return _startMini6(id);
+  stopMini();
+  const g = MINI.find(x => x.id === id);
+  MG = {id, score:0, started:false, round:0};
+  if (id === 'sort'){
+    miniFrame(g, `<div class="mg-area quiz"><div class="qart show small" id="mgSortArt"></div><div class="qtext" id="mgSortName"></div>
+      <div class="qopts four">${['切る', '焼く', '混ぜる', 'そのまま'].map(t => `<button class="btn" data-sort="${t}">${t}</button>`).join('')}</div><div class="tapme-l">ボタンで開始</div></div>`);
+    sortNext();
+  }
+  if (id === 'count'){ miniFrame(g, `<div class="mg-area quiz" id="mgCount"></div>`); countRound(); }
+  if (id === 'mole'){
+    miniFrame(g, `<div class="mg-area"><div class="molegrid" id="mgMole">${Array.from({length:9}, (_, i) => `<div class="hole" data-hole="${i}"><div class="who"></div></div>`).join('')}</div></div><div class="tapme-l center">お客をタッチで開始</div>`);
+    MG.live = {}; moleSpawn(true);
+  }
+  show('mini');
+};
+const STEP_JA = {cut:'切る', cook:'焼く', mix:'混ぜる'};
+function sortNext(){
+  const cs = Object.keys(ING).filter(c => A[ING[c].raw]), c = cs[Math.floor(Math.random() * cs.length)];
+  MG.c = c; MG.ans = ING[c].steps.length ? STEP_JA[ING[c].steps[0]] : 'そのまま';
+  $('#mgSortArt').innerHTML = `<i>${A[ING[c].raw]()}</i>`; $('#mgSortName').textContent = `${ING[c].name}：最初の作業は？`;
+}
+function countRound(){
+  const box = $('#mgCount'); if (!box || !MG) return;
+  $('#mgTime').textContent = `${MG.round + 1}/5`;
+  const kinds = pickN(Object.keys(ING).filter(c => A[ING[c].raw]), 3), target = kinds[0], n = 2 + Math.floor(Math.random() * 6), total = n + 4 + Math.floor(Math.random() * 6);
+  const items = Array.from({length:total}, (_, i) => i < n ? target : kinds[1 + (i % 2)]).sort(() => Math.random() - .5);
+  MG.ans = n; MG.lock = true;
+  box.innerHTML = `<div class="qtext">「${esc(ING[target].name)}」はいくつ？</div><div class="cntgrid">${items.map(c => `<i>${A[ING[c].raw]()}</i>`).join('')}</div><div class="memcount">3</div>`;
+  let k = 3; MG.timer = setInterval(() => { k--; const mc = $('.memcount', box); if (mc) mc.textContent = k || ''; if (k > 0) return; clearInterval(MG.timer); if (!MG || MG.id !== 'count') return;
+    const opts = [...new Set([n, n + 1, Math.max(1, n - 1), n + 2])].slice(0, 4).sort((a, b) => a - b);
+    box.innerHTML = `<div class="qtext">「${esc(ING[target].name)}」はいくつ？</div><div class="qart show small"><i>${A[ING[target].raw]()}</i></div><div class="qopts four">${opts.map(v => `<button class="btn" data-cnt="${v}">${v}こ</button>`).join('')}</div>`;
+    MG.lock = false; }, 1000);
+}
+function moleSpawn(first){
+  if (!MG || MG.id !== 'mole') return;
+  if (!first){
+    const free = [...Array(9).keys()].filter(i => !MG.live[i]); if (free.length){
+      const i = free[Math.floor(Math.random() * free.length)], bad = Math.random() < .2, keys = Object.keys(ANIMALS), a = keys[Math.floor(Math.random() * keys.length)];
+      const h = $(`[data-hole="${i}"]`, $('#mgMole')), w = $('.who', h);
+      w.innerHTML = bad ? `<i class="burnt">${A.patty_ready()}</i>` : `<i>${animalFace(a, 'happy')}</i>`; h.classList.add('up'); h.dataset.bad = bad ? '1' : '';
+      const life = Math.max(550, 1100 - MG.score * 15);
+      MG.live[i] = setTimeout(() => { h.classList.remove('up'); delete MG.live[i]; }, life);
+    }
+  }
+  MG.spawn = setTimeout(() => moleSpawn(false), first ? 300 : Math.max(380, 700 - MG.score * 8));
+}
+$('#mini').addEventListener('pointerdown', e => {
+  if (!MG) return;
+  const g = MINI.find(x => x.id === MG.id);
+  if (MG.id === 'mole'){
+    const h = e.target.closest('.hole'); if (!h) return;
+    if (!MG.started){ MG.started = true; const tm = $('#mini .tapme-l'); if (tm) tm.remove(); miniTimer(g, 20, () => { clearTimeout(MG.spawn); miniEnd(g, MG.score); }); }
+    if (!h.classList.contains('up')) return;
+    const i = +h.dataset.hole; clearTimeout(MG.live[i]); delete MG.live[i]; h.classList.remove('up');
+    if (h.dataset.bad){ MG.score = Math.max(0, MG.score - 2); sfx('nope'); } else { MG.score++; sfx('serve'); }
+    $('#mgScore').textContent = MG.score;
+  }
+});
+$('#mini').addEventListener('click', e => {
+  if (!MG) return;
+  const g = MINI.find(x => x.id === MG.id);
+  const s = e.target.closest('[data-sort]');
+  if (s && MG.id === 'sort'){
+    if (!MG.started){ MG.started = true; const tm = $('#mini .tapme-l'); if (tm) tm.remove(); miniTimer(g, 20, () => miniEnd(g, MG.score)); }
+    const ok = s.dataset.sort === MG.ans; MG.score = Math.max(0, MG.score + (ok ? 1 : -1)); $('#mgScore').textContent = MG.score;
+    sfx(ok ? 'take' : 'nope'); s.classList.add(ok ? 'ok' : 'ng'); setTimeout(() => s.classList.remove('ok', 'ng'), 220); sortNext();
+  }
+  const c = e.target.closest('[data-cnt]');
+  if (c && MG.id === 'count' && !MG.lock){
+    MG.lock = true; const ok = +c.dataset.cnt === MG.ans; c.classList.add(ok ? 'ok' : 'ng');
+    if (!ok){ const r = $(`[data-cnt="${MG.ans}"]`, $('#mgCount')); if (r) r.classList.add('ok'); }
+    if (ok){ MG.score++; $('#mgScore').textContent = MG.score; } sfx(ok ? 'serve' : 'nope'); MG.round++;
+    setTimeout(() => { if (!MG || MG.id !== 'count') return; if (MG.round >= 5) return miniEnd(g, MG.score); countRound(); }, 900);
+  }
+});
+const _stopMini6 = stopMini;
+stopMini = function(){ if (MG){ clearTimeout(MG.spawn); Object.values(MG.live || {}).forEach(t => clearTimeout(t)); } _stopMini6(); };
 
 </script>
 </body>
