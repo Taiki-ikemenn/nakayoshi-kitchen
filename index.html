@@ -923,6 +923,25 @@ body:has(#mini.on) #toast{bottom:auto;top:calc(var(--safe-t) + 70px)}
 .minicard .mstars{display:flex;gap:2px;font-style:normal}
 .minicard .mstars i{width:16px;height:16px;display:block;padding:0;background:none;opacity:.25}
 .minicard .mstars i.on{opacity:1}
+input,textarea{-webkit-user-select:text;user-select:text}
+.msgform{display:flex;gap:6px;align-items:center}
+.msgform input{min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:4px 12px;background:var(--card2);color:var(--ink);width:min(220px,40vw)}
+#cheerbar{flex-wrap:wrap}
+#stampMenu{grid-template-columns:repeat(2,auto)}
+#stampMenu .msgform{grid-column:1/-1}
+#stampMenu .msgform input{width:100%;flex:1}
+.pubov .ovcard{width:min(640px,100%)}
+.publist{width:100%;display:flex;flex-direction:column;gap:8px;max-height:50vh;overflow:auto}
+.pubrow{display:flex;align-items:center;gap:8px;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:8px 12px;text-align:left}
+.pubrow div{flex:1;min-width:0}
+.pubrow b{display:block;font-size:15px}
+.pubrow small{font-size:12px;color:var(--sub)}
+.pubopt{font-size:13px;color:var(--sub);display:flex;align-items:center;gap:6px}
+.pubopt input{width:20px;height:20px}
+.pubinfo{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;font-weight:700;color:var(--ok);background:color-mix(in srgb,var(--ok) 8%,var(--card));border:1px solid var(--ok);border-radius:14px;padding:8px 12px}
+.pubinfo span{display:flex;align-items:center;gap:2px;color:var(--sub);font-weight:500}
+.pubinfo i{width:24px;height:27px;display:block}
+.ghosttag{font-size:11px;font-weight:700;color:#fff;background:#8a7aa8;border-radius:999px;padding:3px 10px;white-space:nowrap}
 
 </style>
 </head>
@@ -2380,7 +2399,7 @@ const STATION_UP = {pan:'yaku', board:'kiru', bowl:'mazeru', plate:'arau', conve
 function stationUps(st){
   const ids = Object.keys(st.players || {}), out = {};
   Object.entries(STATION_UP).forEach(([k, r]) => {
-    const holders = r ? ids.filter(id => myStations(st, id).includes(r)) : ids;
+    const holders = (r ? ids.filter(id => myStations(st, id).includes(r)) : ids).filter(id => !st.players[id].ghost);
     out[k] = Math.max(0, ...holders.map(id => pUp(st, id, k)));
   });
   return out;
@@ -2501,7 +2520,7 @@ function needCounts(st){
 
 function balanceRoles(st){
   st.extra = {};
-  const ids = Object.keys(st.players).filter(id => !st.players[id].watch).sort((a, b) => (st.players[a].joined || 0) - (st.players[b].joined || 0));
+  const ids = Object.keys(st.players).filter(id => !st.players[id].watch && !st.players[id].ghost).sort((a, b) => (st.players[a].joined || 0) - (st.players[b].joined || 0));
   if (ids.length <= 1) return;
   const en = st.enabled;
   const mine = id => (st.players[id].roles || []).filter(r => en.includes(r)).concat(st.extra[id] || []);
@@ -2521,7 +2540,7 @@ function balanceRoles(st){
 function startStage(st, n){
   st.enabled = enabledRoles(n, st.off || []);
   balanceRoles(st);
-  const players = Math.max(1, Object.values(st.players).filter(p => !p.watch).length);
+  const players = Math.max(1, Object.values(st.players).filter(p => !p.watch && !p.ghost).length);
   const wk = weekInfo();
   if (wk.w !== st.week){ st.week = wk.w; st.shop = wk.shop.id; st.theme = wk.theme.id; }
   st.stage = n;
@@ -2576,12 +2595,12 @@ function tick(st, now){
     if (!it.burnt && now >= it.cs + itCook(st, it) + itBurn(st, it)){ it.burnt = true; fx(st, 'burnt', {i:it.id}); ch = true; }
   }
   if (!st.queue.length && !st.orders.length){
-    const crew = Object.keys(st.players).filter(id => !st.players[id].watch);
+    const crew = Object.keys(st.players).filter(id => !st.players[id].watch && !st.players[id].ghost);
     let allBonus = false;
     if (crew.length >= 2 && crew.every(id => { const s = (st.stats || {})[id] || {}; return Object.values(s).reduce((a, b) => a + b, 0) >= 5; })){ st.coins += 50; allBonus = true; }
     const total = st.cfg.total, ratio = st.served / total;
     const stars = ratio >= .9 ? 3 : ratio >= .6 ? 2 : 1;
-    st.result = {stars, served:st.served, total, coins:st.coins, stage:st.stage, shop:st.shop, week:st.week, stats:st.stats || {}, maxStreak:st.maxStreak || 0, hurryServed:st.hurryServed || 0, fast:st.fast || null, dishN:st.dishN || {}, ev:st.ev || '', team:st.team || 0, allBonus, bossDone:st.bossDone || 0, courseDone:st.courseDone || 0, crew:Object.values(st.players).filter(p => !p.watch).length};
+    st.result = {stars, served:st.served, total, coins:st.coins, stage:st.stage, shop:st.shop, week:st.week, stats:st.stats || {}, maxStreak:st.maxStreak || 0, hurryServed:st.hurryServed || 0, fast:st.fast || null, dishN:st.dishN || {}, ev:st.ev || '', team:st.team || 0, allBonus, bossDone:st.bossDone || 0, courseDone:st.courseDone || 0, crew:Object.values(st.players).filter(p => !p.watch && !p.ghost).length};
     st.phase = 'result'; st.items = []; fx(st, 'result'); ch = true;
   }
   return ch;
@@ -2618,8 +2637,8 @@ function apply(st, a, pid){
   if (a.t === 'quick' && pid === st.host && st.phase !== 'play' && st.phase !== 'intro'){ st.quickN = Math.max(0, Math.min(40, a.n | 0)); st.endAt = a.end || ''; return {ok:true}; }
   if (a.t === 'diff' && pid === st.host && st.phase !== 'play' && st.phase !== 'intro'){ st.diff = a.v === 'easy' ? 'easy' : 'normal'; return {ok:true}; }
   if (a.t === 'lobby' && pid === st.host){ st.phase = 'lobby'; st.orders = []; st.items = []; st.result = null; return {ok:true}; }
-  if (a.t === 'stamp' && P && STAMPS[a.k]){ if (st.now - (P.lastStamp || 0) < 900) return {ok:false}; P.lastStamp = st.now; fx(st, 'stamp', {k:a.k, p:pid}); return {ok:true}; }
-  if (a.t === 'cheer' && P && st.phase === 'play'){ if (st.now - (P.lastCheer || 0) < 4000) return {ok:false}; P.lastCheer = st.now; st.orders.forEach(o => { if (o.state === 'wait') o.until += 1500; }); fx(st, 'cheer', {p:pid, k:a.k}); return {ok:true}; }
+  if (a.t === 'stamp' && P && (STAMPS[a.k] || (a.k === 'custom' && a.m))){ if (st.now - (P.lastStamp || 0) < 900) return {ok:false}; P.lastStamp = st.now; fx(st, 'stamp', {k:a.k, p:pid, m:a.m ? String(a.m).slice(0, 30) : ''}); return {ok:true}; }
+  if (a.t === 'cheer' && P && st.phase === 'play'){ if (st.now - (P.lastCheer || 0) < 4000) return {ok:false}; P.lastCheer = st.now; st.orders.forEach(o => { if (o.state === 'wait') o.until += 1500; }); fx(st, 'cheer', {p:pid, k:a.k, m:a.m ? String(a.m).slice(0, 30) : ''}); return {ok:true}; }
   if (st.phase !== 'play') return {ok:false, why:'notplay'};
   if (P && P.watch) return {ok:false, why:'watch'};
   const shop = shopOf(st.shop);
@@ -2695,7 +2714,7 @@ function apply(st, a, pid){
       st.streak = st.now - (st.lastServe || 0) < 12000 ? (st.streak || 0) + 1 : 1; st.lastServe = st.now;
       const coins = Math.round((d.comps.length * 10 + Math.round(left * 10) * 2 + (o.deco ? 5 + Math.round(o.decoQ * 10) : 0)) * (o.hurry ? 1.5 : 1)) + (st.streak >= 2 ? Math.min(5, st.streak - 1) * 5 : 0);
       let coinsT = Math.round(coins * (st.sig && o.dish === st.sig ? 1.2 : 1));
-      const crew = Object.keys(st.players).filter(id => !st.players[id].watch);
+      const crew = Object.keys(st.players).filter(id => !st.players[id].watch && !st.players[id].ghost);
       if (crew.length >= 2 && crew.every(id => st.now - ((st.lastAct || {})[id] || 0) < 6000)){ coinsT += 10; st.team = (st.team || 0) + 1; fx(st, 'team', {o:o.id}); }
       const ms = st.now - o.at; if (!st.fast || ms < st.fast.ms) st.fast = {ms, dish:o.dish, p:pid};
       st.dishN = st.dishN || {}; st.dishN[o.dish] = (st.dishN[o.dish] || 0) + 1;
@@ -2725,8 +2744,9 @@ function apply(st, a, pid){
 
 /* その人の画面に出す係（自分で選んだ係＋わりあてられた係＋だれも持っていない係） */
 function myStations(st, pid){
-  const en = st.enabled || BASE_ROLES, ids = Object.keys(st.players).filter(id => !st.players[id].watch);
+  const en = st.enabled || BASE_ROLES, ids = Object.keys(st.players).filter(id => !st.players[id].watch && !st.players[id].ghost);
   if (st.players[pid] && st.players[pid].watch) return [];
+  if (st.players[pid] && st.players[pid].ghost) return en.slice();
   const has = id => ((st.players[id].roles || []).filter(r => en.includes(r))).concat((st.extra || {})[id] || []);
   if (ids.length <= 1) return en.slice();
   const owned = new Set(); ids.forEach(id => has(id).forEach(r => owned.add(r)));
@@ -2749,7 +2769,7 @@ const PID = (() => { let p = localStorage.getItem('nk:pid'); if (!p){ p = 'p' + 
 const hostNow = () => Date.now() + (NET.isHost ? 0 : NET.offset);
 function whenFB(){ return new Promise((res, rej) => { if (window.FBX) return res(); const to = setTimeout(() => rej(new Error('offline')), 9000); window.addEventListener('fbx-ready', () => { clearTimeout(to); res(); }, {once:true}); }); }
 const roomRef = code => FBX.doc(FBX.db, ROOT, code);
-const meDoc = () => ({name:ME.name, color:ME.color, hat:ME.hat, skin:ME.skin, roles:ME.roles, watch:!!ME.watch, title:ME.title || '', cloth:ME.cloth || 'basic', up:LSJ.get('nk:up', {}), joined:NET.joined || Date.now(), last:Date.now()});
+const meDoc = () => ({name:ME.name, color:ME.color, hat:ME.hat, skin:ME.skin, roles:ME.roles, watch:!!ME.watch, ghost:!!ME.ghost, title:ME.title || '', cloth:ME.cloth || 'basic', up:LSJ.get('nk:up', {}), joined:NET.joined || Date.now(), last:Date.now()});
 
 function netChanged(){
   const st = NET.st; if (!st) return;
@@ -2765,7 +2785,8 @@ function schedulePush(force){
 async function pushState(){
   if (NET.mode !== 'room' || !NET.isHost || !NET.st) return;
   NET.lastPush = Date.now(); NET.st.now = Date.now();
-  try{ await FBX.setDoc(roomRef(NET.code), {s:JSON.stringify(NET.st), host:PID, upd:Date.now()}); }
+  const st = NET.st, pub = st.soloPub ? {pub:true, hn:(st.players[PID] || {}).name || 'コック', shop:st.shop, stage:st.stage, phase:st.phase, n:Object.keys(st.players).length} : {pub:false};
+  try{ await FBX.setDoc(roomRef(NET.code), Object.assign({s:JSON.stringify(st), host:PID, upd:Date.now()}, pub)); }
   catch(e){ console.warn('push', e); }
 }
 /* ホストの進行（0.1秒ごと） */
@@ -2855,7 +2876,8 @@ function subscribe(){
       Object.entries(m).forEach(([id, p]) => {
         if (Date.now() - (p.last || 0) > 25000 && id !== PID) return;
         const cur = NET.st.players[id], keep = cur && cur.auto && !(p.roles && p.roles.length);
-        const np = {name:p.name, color:p.color, hat:p.hat, skin:p.skin, roles:keep ? cur.roles : (p.roles || []), joined:p.joined || 0, up:p.up || {}, cloth:p.cloth || 'basic', watch:!!p.watch, title:p.title || ''};
+        const pubHost = NET.st.soloPub && id === NET.st.host;
+        const np = {name:p.name, color:p.color, hat:p.hat, skin:p.skin, roles:pubHost ? ROLE_IDS.slice() : keep ? cur.roles : (p.roles || []), joined:p.joined || 0, up:p.up || {}, cloth:p.cloth || 'basic', watch:pubHost ? false : !!p.watch, ghost:pubHost ? false : !!p.ghost, title:p.title || ''};
         if (keep) np.auto = true;
         if (!cur || JSON.stringify(cur) !== JSON.stringify(np)){ NET.st.players[id] = np; ch = true; }
       });
@@ -2884,7 +2906,7 @@ function subscribe(){
 }
 /* ホストの端末がいなくなったら、いちばん先に入った人が引きつぎます */
 function checkTakeover(){
-  if (NET.isHost || NET.mode !== 'room' || !NET.st) return;
+  if (NET.isHost || NET.mode !== 'room' || !NET.st || NET.st.soloPub) return;
   if (Date.now() - NET.lastRecv < 9000) return;
   const now = Date.now();
   const alive = Object.entries(NET.pdocs).filter(([id, p]) => id !== NET.st.host && now - (p.last || 0) < 12000).sort((a, b) => (a[1].joined || 0) - (b[1].joined || 0));
@@ -3028,7 +3050,7 @@ function recordResult(r){
     .concat(CLOTHES.filter(c => c.need > before && c.need <= after).map(c => Object.assign({kind:'cloth'}, c)));
 }
 const meArt = mood => chef({color:ME.color, hat:ME.hat, skin:ME.skin, cloth:ME.cloth, mood});
-const pArt = (p, mood) => chef({color:p.color, hat:p.hat, skin:p.skin, cloth:p.cloth, mood});
+const pArt = (p, mood) => { const s = chef({color:p.color, hat:p.hat, skin:p.skin, cloth:p.cloth, mood}); return p.ghost ? s.replace('<svg ', '<svg style="opacity:.45" ') : s; };
 const BUBBLE = () => svg(`<path d="M12 14 h40 a6 6 0 0 1 6 6 v20 a6 6 0 0 1 -6 6 h-22 l-10 9 v-9 h-8 a6 6 0 0 1 -6 -6 v-20 a6 6 0 0 1 6 -6z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><circle cx="22" cy="30" r="3.4" fill="currentColor"/><circle cx="32" cy="30" r="3.4" fill="currentColor"/><circle cx="42" cy="30" r="3.4" fill="currentColor"/>`);
 const ARROW_UP = () => svg(`<path d="M32 50 V14 M18 28 L32 14 L46 28" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`);
 const ARROW_DN = () => svg(`<path d="M32 14 V50 M18 36 L32 50 L46 36" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`);
@@ -3213,7 +3235,7 @@ function pickSig(){
 function renderLobby(){
   const st = NET.st; if (!st) return;
   applyShop(st.shop, st.theme);
-  const solo = NET.mode === 'solo', host = NET.isHost, ps = Object.entries(st.players).sort((a, b) => (a[1].joined || 0) - (b[1].joined || 0));
+  const solo = NET.mode === 'solo' || !!st.soloPub, host = NET.isHost, ps = Object.entries(st.players).sort((a, b) => (a[1].joined || 0) - (b[1].joined || 0));
   const maxStage = nextStageFor(st.week);
   if (!lobbyStage || lobbyStage > maxStage) lobbyStage = Math.min(st.stage || maxStage, maxStage);
   const owners = r => ps.filter(([, p]) => (p.roles || []).includes(r));
@@ -3244,7 +3266,7 @@ function renderLobby(){
 $('#lobby').addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b) return;
   sfx('tap');
-  if (b.dataset.a === 'leave'){ if (NET.mode === 'room' && !(await ask('部屋から出る？', '出る'))) return; await leaveRoom(); renderTitle(); return; }
+  if (b.dataset.a === 'leave'){ if (NET.mode === 'room' && !NET.st.soloPub && !(await ask('部屋から出る？', '出る'))) return; await leaveRoom(); renderTitle(); return; }
   if (b.dataset.a === 'sp-'){ lobbyStage = Math.max(1, lobbyStage - 1); renderLobby(); }
   if (b.dataset.a === 'sp+'){ lobbyStage = Math.min(nextStageFor(NET.st.week), lobbyStage + 1); renderLobby(); }
   if (b.dataset.a === 'start') send({t:'start', stage:lobbyStage});
@@ -3304,7 +3326,7 @@ function handleFx(st){
     if (f.type === 'course'){ sfx('serve'); burstOrder(f.o, f.coins); banner(`コース ${f.ci + 1}品目`, 'small'); }
     if (f.type === 'group'){ banner('団体さん大満足', 'small'); }
     if (f.type === 'team'){ banner('協力ボーナス', 'small team'); }
-    if (f.type === 'cheer'){ sfx('arrive'); const p = st.players[f.p]; showStamp({k:'cheer_' + f.k, p:f.p}); }
+    if (f.type === 'cheer'){ sfx('arrive'); showStamp({k:'cheer_' + f.k, p:f.p, m:f.m}); }
     if (f.type === 'host'){ const p = st.players[f.p]; toastMsg(f.p === PID ? 'ホストを引き継ぎ' : `${p ? p.name : '次の人'}がホストに`); }
     if (f.type === 'stamp'){ sfx(f.p === PID ? 'tap' : 'arrive'); showStamp(f); }
     if (f.type === 'rush'){ sfx('start'); banner('ラッシュ'); }
@@ -3589,7 +3611,7 @@ function guideTarget(st, onlyNew){
 function guide(st, now){
   let g = $('#guide');
   const basic = st.stage <= 2 && totalStars() < 3, fresh = ROLES.some(r => r.from === st.stage && (st.enabled || []).includes(r.id));
-  const show = st.phase === 'play' && (basic || fresh) && !DRAG.on && !GEST && !DECO && LSJ.get('nk:guide', true);
+  const show = st.phase === 'play' && (basic || fresh) && !DRAG.on && !GEST && !DECO && !isWatch(st) && LSJ.get('nk:guide', true);
   if (!show){ if (g) g.remove(); return; }
   if (now - guideT < 250) return; guideT = now;
   const t = guideTarget(st, !basic);
@@ -3880,7 +3902,7 @@ function stampMenu(btn){
   setTimeout(() => { const off = ev => { if (!m.contains(ev.target)){ m.remove(); document.removeEventListener('pointerdown', off, true); } }; document.addEventListener('pointerdown', off, true); }, 0);
 }
 function showStamp(f){
-  const s = STAMPS[f.k], p = NET.st && NET.st.players[f.p]; if (!s) return;
+  const s = f.m ? {t:f.m, c:(STAMPS[f.k] || {c:'#2b2520'}).c} : STAMPS[f.k], p = NET.st && NET.st.players[f.p]; if (!s) return;
   let box = $('#stampBox'); if (!box){ box = document.createElement('div'); box.id = 'stampBox'; document.body.append(box); }
   const e = document.createElement('div'); e.className = 'stamp'; e.style.setProperty('--sc', s.c);
   e.innerHTML = `<i>${p ? pArt(p, 'happy') : ''}</i><span><small>${esc(p ? p.name : '')}</small>${esc(s.t)}</span>`;
@@ -3891,7 +3913,8 @@ $('#play').addEventListener('click', async e => {
   const sb = e.target.closest('[data-a="stamp"]'); if (sb){ sfx('tap'); stampMenu(sb); return; }
   if (e.target.closest('[data-a="quit"]')){
     sfx('tap'); endDrag(true);
-    if (!(await ask(NET.mode === 'solo' ? 'やめる？' : '部屋から出る？', NET.mode === 'solo' ? 'やめる' : '出る', '続ける'))) return;
+    const soloLike = NET.mode === 'solo' || (NET.st.soloPub && NET.isHost);
+    if (!(await ask(soloLike ? 'やめる？' : '部屋から出る？', soloLike ? 'やめる' : '出る', '続ける'))) return;
     if (NET.mode === 'solo') stopNet(); else await leaveRoom();
     bgmStop(); renderTitle();
   }
@@ -3941,7 +3964,7 @@ function showResult(){
     ${lastChal ? `<div class="chalok"><small>チャレンジ達成</small><b>${esc(challengeOf(r.week).desc)}</b><span>★3</span></div>` : ''}
     ${statsHTML(st, r)}
     ${unlocked.length ? `<div class="unlocks">${unlocked.slice(0, 3).map(h => `<div class="unlock"><div class="av">${chef({color:ME.color, hat:h.kind === 'hat' ? h.id : ME.hat, skin:ME.skin, cloth:h.kind === 'cloth' ? h.id : ME.cloth, mood:'happy'})}</div><div style="text-align:left"><small>新しい${h.kind === 'hat' ? '帽子' : '服'}</small><br><b>${esc(h.name)}</b></div></div>`).join('')}${unlocked.length > 3 ? `<span class="more">ほか${unlocked.length - 3}つ</span>` : ''}</div>` : ''}
-    <div class="ov-btns">${host ? `<button class="btn" data-r="lobby">${NET.mode === 'solo' ? '終了' : '部屋へ'}</button><button class="btn yellow" data-r="again">もう一度</button><button class="btn big green" data-r="next">次のステージ</button>`
+    <div class="ov-btns">${host ? `<button class="btn" data-r="lobby">${NET.mode === 'solo' || st.soloPub ? '終了' : '部屋へ'}</button><button class="btn yellow" data-r="again">もう一度</button><button class="btn big green" data-r="next">次のステージ</button>`
       : `<div class="waitmsg">ホストの選択待ち</div><button class="btn" data-r="leave">退出</button>`}</div>`);
   $$('.stars i', o).forEach((s, i) => setTimeout(() => { s.classList.add('in'); if (s.dataset.on === '1') sfx('star'); }, 500 + i * 380));
   o.onclick = async e => {
@@ -3950,7 +3973,7 @@ function showResult(){
     const a = b.dataset.r;
     if (a === 'next'){ lobbyStage = 0; send({t:'start', stage:r.stage + 1}); }
     if (a === 'again') send({t:'start', stage:r.stage});
-    if (a === 'lobby'){ if (NET.mode === 'solo'){ stopNet(); closeOv(); bgmStop(); renderTitle(); } else send({t:'lobby'}); }
+    if (a === 'lobby'){ if (NET.mode === 'solo'){ stopNet(); closeOv(); bgmStop(); renderTitle(); } else if (st.soloPub){ await leaveRoom(); closeOv(); bgmStop(); renderTitle(); } else send({t:'lobby'}); }
     if (a === 'leave'){ await leaveRoom(); closeOv(); bgmStop(); renderTitle(); }
   };
 }
@@ -4906,6 +4929,103 @@ renderMini = function(){
   const ms = LSJ.get('nk:ministar', {});
   $$('#mini .minicard').forEach(c => { const id = c.dataset.m; c.insertAdjacentHTML('beforeend', `<em class="mstars">${[0, 1, 2].map(i => `<i class="${i < (ms[id] || 0) ? 'on' : ''}">${ICON.star(i < (ms[id] || 0))}</i>`).join('')}</em>`); });
 };
+
+/* =========================================================
+   ひとりで遊んでいる人を「見る」「幽霊で手伝う」＋自由なメッセージ
+   ========================================================= */
+/* ひとりで：オンラインなら公開の部屋を作る（だれでも見に来られる） */
+$('#title').addEventListener('click', async e => {
+  const b = e.target.closest('[data-a="solo"]'); if (!b) return;
+  if (!LSJ.get('nk:pub', true) || !window.FBX) return;          // 公開しない・オフラインのときは今までどおり
+  e.stopImmediatePropagation(); sfx('tap');
+  let ok = false;
+  try{ await Promise.race([createRoom(), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 6000))]); ok = true; }catch(err){ stopNet(); }
+  if (!ok){ soloStart(); NET.onChange = onNet; renderLobby(); return; }
+  const st = NET.st; st.soloPub = true; st.players[PID] = Object.assign(st.players[PID] || {}, {roles:ROLE_IDS.slice(), watch:false, ghost:false});
+  NET.onChange = onNet; netChanged(); renderLobby(); onNet();
+}, true);
+
+/* みんなのお店（公開中のひとりプレイ） */
+let watchTimer = null;
+const PHASE_JA = {lobby:'準備中', intro:'まもなく', play:'プレイ中', result:'結果'};
+async function fetchPublic(){
+  if (!window.FBX || !FBX.getDocs) return null;
+  try{
+    const q = FBX.query(FBX.collection(FBX.db, ROOT), FBX.orderBy('upd', 'desc'), FBX.limit(40));
+    const snap = await Promise.race([(FBX.getDocsFromServer || FBX.getDocs)(q), new Promise((_, rej) => setTimeout(() => rej(new Error('t')), 8000))]);
+    const out = []; snap.forEach(d => { const v = d.data(); if (v && v.pub && Date.now() - (v.upd || 0) < 20000 && v.host !== PID) out.push({code:d.id, hn:String(v.hn || 'コック').slice(0, 8), shop:v.shop, stage:v.stage | 0, phase:v.phase, n:v.n | 0}); });
+    return out;
+  }catch(e){ return null; }
+}
+function showPublic(){
+  const o = overlay(`<h3>みんなのお店</h3><div class="lead">ひとりで遊んでいる人を、見たり幽霊で手伝ったりできる。</div><div class="publist" id="pubList"><div class="loading">さがし中</div></div>
+    <label class="pubopt"><input type="checkbox" id="pubMe" ${LSJ.get('nk:pub', true) ? 'checked' : ''}> 自分がひとりで遊ぶときも見てもらう</label>
+    <div class="ov-btns"><button class="btn" data-pb="x">閉じる</button></div>`, 'pubov');
+  const load = () => fetchPublic().then(list => {
+    const box = $('#pubList'); if (!box) return;
+    if (!list){ box.innerHTML = '<div class="loading">オフライン</div>'; return; }
+    if (!list.length){ box.innerHTML = '<div class="loading">今はだれも遊んでいない</div>'; return; }
+    box.innerHTML = list.map(r => `<div class="pubrow"><div><b>${esc(r.hn)}</b><small>${esc((shopOf(r.shop) || {}).name || '')}・ステージ${r.stage}・${PHASE_JA[r.phase] || ''}${r.n > 1 ? `・${r.n}人` : ''}</small></div>
+      <button class="btn sm" data-pb="watch:${esc(r.code)}">見る</button><button class="btn sm green" data-pb="ghost:${esc(r.code)}">幽霊で手伝う</button></div>`).join('');
+  });
+  load(); clearInterval(watchTimer); watchTimer = setInterval(() => { if (!$('#pubList')){ clearInterval(watchTimer); return; } load(); }, 10000);
+  o.addEventListener('change', e => { if (e.target.id === 'pubMe') LSJ.set('nk:pub', e.target.checked); });
+  o.onclick = async e => {
+    const b = e.target.closest('[data-pb]'); if (!b) return; sfx('tap');
+    if (b.dataset.pb === 'x'){ clearInterval(watchTimer); closeOv(); return; }
+    const [kind, code] = b.dataset.pb.split(':');
+    ME.watch = kind === 'watch'; ME.ghost = kind === 'ghost'; saveMe();
+    try{ await joinRoom(code); clearInterval(watchTimer); closeOv(); NET.onChange = onNet; renderLobby(); onNet(); toastMsg(kind === 'ghost' ? '幽霊で手伝う' : '観戦する'); }
+    catch(err){ toastMsg('入れなかった'); }
+  };
+}
+const _renderTitle6 = renderTitle;
+renderTitle = function(){
+  ME.watch = false; ME.ghost = false;
+  _renderTitle6();
+  const tb = $('#title .tbtns'); if (tb && !$('[data-x="pub"]', tb)) tb.prepend(elm(`<button class="btn" data-x="pub"><span class="ic">${ICON.people()}</span>みんなのお店</button>`));
+};
+$('#title').addEventListener('click', e => { if (e.target.closest('[data-x="pub"]')){ sfx('tap'); showPublic(); } });
+
+/* 幽霊で手伝う人の表示 */
+const _renderLobby6 = renderLobby;
+renderLobby = function(){
+  _renderLobby6();
+  const st = NET.st; if (!st || !st.soloPub) return;
+  const others = Object.entries(st.players).filter(([id]) => id !== st.host);
+  const right = $('#lobby .lb-right'); if (!right) return;
+  const me = st.players[PID] || {};
+  right.insertAdjacentHTML('afterbegin', `<div class="pubinfo">${NET.isHost ? 'みんなが見に来られる（公開中）' : me.ghost ? `${esc((st.players[st.host] || {}).name || '')}のお店を幽霊で手伝う` : `${esc((st.players[st.host] || {}).name || '')}のお店を観戦`}
+    ${others.length ? `<span>${others.map(([, p]) => `<i>${pArt(p)}</i>`).join('')}${others.filter(([, p]) => p.ghost).length ? `幽霊${others.filter(([, p]) => p.ghost).length}` : ''}${others.filter(([, p]) => p.watch).length ? `　観戦${others.filter(([, p]) => p.watch).length}` : ''}</span>` : ''}</div>`);
+  if (!NET.isHost){ const ls = $('.lb-start', right); if (ls) ls.innerHTML = '<div class="waitmsg">開始待ち</div>'; }
+};
+const _renderPlay6 = renderPlay;
+renderPlay = function(){
+  _renderPlay6();
+  const st = NET.st; if (!st) return;
+  const me = st.players[PID] || {}, hud = $('#hud');
+  if (hud && me.ghost && !$('.ghosttag', hud)) hud.insertAdjacentHTML('afterbegin', '<span class="ghosttag">幽霊</span>');
+};
+
+/* 自由なメッセージ：観戦の応援・ひとこと */
+const _buildPlay6 = buildPlay;
+buildPlay = function(force){
+  _buildPlay6(force);
+  const cb = $('#cheerbar'); if (cb && !$('#cheerMsg', cb)) cb.insertAdjacentHTML('beforeend', `<form class="msgform" id="cheerForm"><input id="cheerMsg" maxlength="20" placeholder="メッセージ" autocomplete="off" enterkeyhint="send"><button class="btn green" type="submit">送る</button></form>`);
+};
+document.addEventListener('submit', e => {
+  const f = e.target; if (f.id !== 'cheerForm' && f.id !== 'stampForm') return;
+  e.preventDefault();
+  const inp = $('input', f), m = inp.value.trim().slice(0, 20); if (!m) return;
+  if (f.id === 'cheerForm') send({t:'cheer', k:'msg', m}); else { send({t:'stamp', k:'custom', m}); const sm = $('#stampMenu'); if (sm) sm.remove(); }
+  inp.value = ''; inp.blur(); sfx('pop');
+});
+const _stampMenu6 = stampMenu;
+stampMenu = function(btn){
+  _stampMenu6(btn);
+  const m = $('#stampMenu'); if (m && !$('#stampForm', m)) m.insertAdjacentHTML('beforeend', `<form class="msgform" id="stampForm"><input maxlength="20" placeholder="自由に入力" autocomplete="off" enterkeyhint="send"><button class="btn green" type="submit">送る</button></form>`);
+};
+if (curScreen === 'title') renderTitle();
 
 </script>
 </body>
