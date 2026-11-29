@@ -839,6 +839,11 @@ body:has(#mini.on) #toast{bottom:auto;top:calc(var(--safe-t) + 70px)}
 .unlocks{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
 .unlocks .more{font-size:12px;color:var(--sub);font-weight:700}
 .rankcd{text-align:center;font-size:12px;color:var(--sub);margin-bottom:6px;font-variant-numeric:tabular-nums}
+.modebar .btn,.modebar button.on{--rc:#2b2520}
+.modebar button.on i{background:var(--ink)}
+.mtag{font-size:12px;font-weight:700;border:1px solid var(--line2);border-radius:999px;padding:3px 10px;color:var(--ink);background:var(--card)}
+#play.nowait .order .pat{display:none}
+#play.nowait .order .tag{display:none}
 
 </style>
 </head>
@@ -2318,7 +2323,7 @@ function newRoomState(code, hostPid){
   return {v:1, code, host:hostPid, phase:'lobby', now:Date.now(), seq:0,
     week:wk.w, shop:wk.shop.id, theme:wk.theme.id, stage:1,
     players:{}, orders:[], items:[], queue:[], cfg:null, fx:[], fxSeq:0,
-    coins:0, served:0, missed:0, result:null, uid:1, diff:LSJ.get('nk:diff', 'normal'), off:LSJ.get('nk:off', []), quickN:LSJ.get('nk:quickN', 0), endAt:''};
+    coins:0, served:0, missed:0, result:null, uid:1, diff:LSJ.get('nk:diff', 'normal'), off:LSJ.get('nk:off', []), quickN:LSJ.get('nk:quickN', 0), endAt:'', slow:!!LSJ.get('nk:mode', {}).slow, one:!!LSJ.get('nk:mode', {}).one, nowait:!!LSJ.get('nk:mode', {}).nowait};
 }
 const nid = st => 'i' + (st.uid++).toString(36);
 const nextLoc = (st, c, s) => { const k = stepsOf(st, c)[s]; return k === 'cut' ? 'cutq' : k === 'cook' ? 'cookq' : k === 'mix' ? 'mixq' : 'tray'; };
@@ -2371,6 +2376,9 @@ function startStage(st, n){
   st.up = stationUps(st);          // 場所の強化（その係の人の強化）
   st.cfg.patience = Math.round(st.cfg.patience * (1 + .12 * upLv(st, 'chair')));
   if (isEasy(st)){ st.cfg.patience = Math.round(st.cfg.patience * 1.4); st.cfg.gap = Math.round(st.cfg.gap * 1.15); }
+  /* モード：ゆっくり・1人ずつ・待ち時間なし */
+  if (st.slow){ st.cfg.gap = Math.round(st.cfg.gap * 1.6); st.cfg.patience = Math.round(st.cfg.patience * 1.3); }
+  if (st.one){ st.cfg.maxActive = 1; st.cfg.rush = 0; st.cfg.queue.forEach(q => { delete q.rush; }); }
   const qn = st.quickN != null ? st.quickN : (st.quick ? 5 : 0);
   if (qn > 0 && qn < st.cfg.total){ st.cfg.queue = st.cfg.queue.slice(0, qn); st.cfg.total = qn; if (qn <= 6) st.cfg.rush = 0; }
   st.queue = st.cfg.queue.slice(); delete st.cfg.queue;
@@ -2396,7 +2404,7 @@ function tick(st, now){
     if (!q.rush) st.rushOn = false;
   }
   for (const o of st.orders){
-    if (o.state === 'wait' && now > o.until){ o.state = 'left'; o.leaveAt = now + 1800; st.missed++; fx(st, 'left', {o:o.id}); dirty(st, o); ch = true; }
+    if (o.state === 'wait' && !st.nowait && now > o.until){ o.state = 'left'; o.leaveAt = now + 1800; st.missed++; fx(st, 'left', {o:o.id}); dirty(st, o); ch = true; }
   }
   const before = st.orders.length;
   st.orders = st.orders.filter(o => o.state === 'wait' || now < o.leaveAt);
@@ -2442,6 +2450,7 @@ function apply(st, a, pid){
   if (a.t === 'roles' && P){ P.roles = (a.roles || []).filter(r => ROLE_IDS.includes(r)); return {ok:true}; }
   if (a.t === 'start' && pid === st.host && (st.phase === 'lobby' || st.phase === 'result')){ startStage(st, Math.max(1, a.stage | 0 || st.stage)); return {ok:true}; }
   if (a.t === 'off' && pid === st.host && st.phase !== 'play' && st.phase !== 'intro'){ const s = new Set(st.off || []); if (s.has(a.r)) s.delete(a.r); else if (!BASE_ROLES.includes(a.r)) s.add(a.r); st.off = [...s]; return {ok:true}; }
+  if (a.t === 'mode' && pid === st.host && st.phase !== 'play' && st.phase !== 'intro' && ['slow', 'one', 'nowait'].includes(a.k)){ st[a.k] = !!a.v; return {ok:true}; }
   if (a.t === 'quick' && pid === st.host && st.phase !== 'play' && st.phase !== 'intro'){ st.quickN = Math.max(0, Math.min(40, a.n | 0)); st.endAt = a.end || ''; return {ok:true}; }
   if (a.t === 'diff' && pid === st.host && st.phase !== 'play' && st.phase !== 'intro'){ st.diff = a.v === 'easy' ? 'easy' : 'normal'; return {ok:true}; }
   if (a.t === 'lobby' && pid === st.host){ st.phase = 'lobby'; st.orders = []; st.items = []; st.result = null; return {ok:true}; }
@@ -3033,6 +3042,7 @@ function renderLobby(){
       <div class="lb-right"><h4>${solo ? '全部の係を担当' : '係を選ぶ（複数可）'}</h4>
         <div class="roles">${ROLES.map(r => `<button class="rolecard ${mine.includes(r.id) ? 'on' : ''} ${tagOf(r) ? 'later' : ''}" data-role="${r.id}" style="--rc:${r.color}" ${solo ? 'disabled' : ''}>
           <div class="art">${ROLE_ART[r.id]()}</div><div><b>${esc(r.name)}${tagOf(r) ? `<em class="from">${tagOf(r)}</em>` : ''}</b><small>${esc(r.desc)}</small><span class="how">${esc(HOW[r.id])}</span>${solo ? '' : `<div class="who">${owners(r.id).map(([, p]) => `<i>${pArt(p)}</i>`).join('')}</div>`}</div><div class="chk">${CHECK_W()}</div></button>`).join('')}</div>
+        ${host || st.slow || st.one || st.nowait ? `<div class="usebar modebar"><small>モード</small>${[['slow', 'ゆっくり'], ['one', '1人ずつ'], ['nowait', '待ち時間なし']].map(([k, t]) => host ? `<button data-a="mode" data-k="${k}" class="${st[k] ? 'on' : ''}" style="--rc:#2b2520">${t}<i>${st[k] ? 'ON' : 'OFF'}</i></button>` : (st[k] ? `<span class="mtag">${t}</span>` : '')).join('')}</div>` : ''}
         ${host ? `<div class="usebar"><small>使う係</small>${ROLES.filter(r => r.from).map(r => `<button data-a="off" data-r="${r.id}" class="${off.includes(r.id) ? '' : 'on'}" style="--rc:${r.color}">${esc(r.short)}<i>${off.includes(r.id) ? 'OFF' : 'ON'}</i></button>`).join('')}</div>` : ''}
         <div class="lb-hint">${solo ? '係はステージ3・5・7で増える。ステージを選んで開始。' : '同じ係に複数人も可。誰も選ばない係は、係の少ない人へ自動で割り当て。係はステージ3・5・7で増える。'}</div>
         <div class="lb-start">${host ? `<div class="seg" role="group"><button data-a="diff" data-v="easy" class="${st.diff === 'easy' ? 'on' : ''}">やさしい</button><button data-a="diff" data-v="normal" class="${st.diff !== 'easy' ? 'on' : ''}">ふつう</button></div>${quickSeg(st, lobbyStage)}<div class="stagepick"><button class="btn sm round" data-a="sp-" ${lobbyStage <= 1 ? 'disabled' : ''}>‹</button><b>ステージ ${lobbyStage}<small class="spbest">${BESTS[`${st.week}:${lobbyStage}`] ? '★'.repeat(BESTS[`${st.week}:${lobbyStage}`]) + '　' : ''}${COINBEST[`${st.week}:${lobbyStage}`] ? '最高 ' + COINBEST[`${st.week}:${lobbyStage}`] : '未プレイ'}</small></b><button class="btn sm round" data-a="sp+" ${lobbyStage >= maxStage ? 'disabled' : ''}>›</button></div>
@@ -3049,6 +3059,7 @@ $('#lobby').addEventListener('click', async e => {
   if (b.dataset.a === 'sp+'){ lobbyStage = Math.min(nextStageFor(NET.st.week), lobbyStage + 1); renderLobby(); }
   if (b.dataset.a === 'start') send({t:'start', stage:lobbyStage});
   if (b.dataset.a === 'off'){ const s = new Set(NET.st.off || []); if (s.has(b.dataset.r)) s.delete(b.dataset.r); else s.add(b.dataset.r); LSJ.set('nk:off', [...s]); send({t:'off', r:b.dataset.r}); if (NET.isHost) renderLobby(); return; }
+  if (b.dataset.a === 'mode'){ const k = b.dataset.k, m = LSJ.get('nk:mode', {}); m[k] = !NET.st[k]; LSJ.set('nk:mode', m); send({t:'mode', k, v:m[k]}); if (NET.isHost) renderLobby(); return; }
   if (b.dataset.a === 'quick'){
     if (b.dataset.v === 'time'){ askEndTime(); return; }
     const n = +b.dataset.v || 0; LSJ.set('nk:quickN', n); send({t:'quick', n}); if (NET.isHost) renderLobby(); return; }
@@ -3139,7 +3150,7 @@ function buildPlay(force){
   if (!force && key === layoutKey) return;
   layoutKey = key;
   const p = $('#play');
-  p.style.setProperty('--oh', L.oh + 'px'); p.classList.toggle('compact', L.compact); p.classList.toggle('side', L.tabs && innerWidth > innerHeight && innerHeight < 600); p.classList.toggle('many', mine.length > 4);
+  p.style.setProperty('--oh', L.oh + 'px'); p.classList.toggle('compact', L.compact); p.classList.toggle('side', L.tabs && innerWidth > innerHeight && innerHeight < 600); p.classList.toggle('many', mine.length > 4); p.classList.toggle('nowait', !!st.nowait);
   p.style.setProperty('--fs', L.compact ? '24px' : '52px'); p.style.setProperty('--ds', L.compact ? '46px' : '64px'); p.style.setProperty('--cs', L.compact ? '16px' : '22px');
   const S = $('#stations');
   S.style.setProperty('--cols', L.cols); S.style.setProperty('--rows', L.rows);
@@ -3235,7 +3246,7 @@ function badgeFor(r, st, need){
   return 0;
 }
 function faceMood(e, o){
-  const left = (o.until - hostNow()) / (o.pat || (NET.st.cfg ? NET.st.cfg.patience : 60000));
+  const left = NET.st.nowait ? 1 : (o.until - hostNow()) / (o.pat || (NET.st.cfg ? NET.st.cfg.patience : 60000));
   const mood = o.state === 'happy' ? 'happy' : o.state === 'left' ? 'sad' : left < .3 ? 'sad' : 'normal';
   const f = $('.face', e); if (f.dataset.m !== mood + o.animal){ f.dataset.m = mood + o.animal; f.innerHTML = animalFace(o.animal, mood); }
 }
@@ -3704,7 +3715,7 @@ function showIntro(){
     ${Object.keys(st.players).length > 1 ? `<div class="myroles"><small>担当</small>${mineSt.map(r => `<span style="--rc:${roleOf(r).color}">${esc(roleOf(r).short)}</span>`).join('')}</div>` : ''}
     ${list.length ? `<div class="lead">${st.stage === 1 ? 'メニュー' : '新メニュー'}</div><div class="menus">${list.map(recipeHTML).join('')}</div>` : ''}
     ${st.cfg && st.cfg.ev && st.cfg.ev.length ? `<div class="evline" style="--ec:${evById(st.ev).color}"><b>${esc(evById(st.ev).name)}</b>季節メニュー：${st.cfg.ev.map(id => esc(dishOf(st.shop, id).name)).join('、')}</div>` : ''}
-    <div class="lead">${isEasy(st) ? 'やさしい・' : ''}お客 ${st.cfg ? st.cfg.total : ''}人${st.cfg && st.cfg.hurry ? `・急ぎ ${st.cfg.hurry}人` : ''}${st.cfg && st.cfg.rush ? '・ラッシュあり' : ''}</div><div class="countdown" id="cd"></div>`);
+    <div class="lead">${isEasy(st) ? 'やさしい・' : ''}${st.slow ? 'ゆっくり・' : ''}${st.one ? '1人ずつ・' : ''}${st.nowait ? '待ち時間なし・' : ''}お客 ${st.cfg ? st.cfg.total : ''}人${st.cfg && st.cfg.hurry ? `・急ぎ ${st.cfg.hurry}人` : ''}${st.cfg && st.cfg.rush ? '・ラッシュあり' : ''}</div><div class="countdown" id="cd"></div>`);
 }
 function statsHTML(st, r){
   const ids = Object.keys(st.players).filter(id => r.stats && r.stats[id]);
@@ -4043,6 +4054,7 @@ function nextCfg(st, n){
   const players = Math.max(1, Object.keys(st.players).length);
   const c = stageConfig(st.shop, st.week, n, players, eventAt());
   if (isEasy(st)) c.gap *= 1.15;
+  if (st.slow) c.gap *= 1.6;
   return c;
 }
 /* 1ステージのだいたいの時間（ミリ秒） */
