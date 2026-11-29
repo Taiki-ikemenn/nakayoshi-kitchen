@@ -859,6 +859,62 @@ body:has(#mini.on) #toast{bottom:auto;top:calc(var(--safe-t) + 70px)}
 .watchbtn.on{background:var(--ink);color:var(--card)}
 .roles.dim{opacity:.4;pointer-events:none}
 #cheerbar span{white-space:nowrap}
+.order .tag.sig{background:#c8743a}
+.sigbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sigbar small{font-size:12px;color:var(--sub);letter-spacing:.12em}
+.sigbar i{width:36px;height:36px;display:block}
+.sigbar b{font-size:14px}
+.sigbar b.none{color:var(--sub);font-weight:500}
+.sigov .ovcard{width:min(820px,100%)}
+.siggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;width:100%;max-height:52vh;overflow:auto;padding:2px}
+.sigcell{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border:1px solid var(--line);border-radius:14px;background:var(--card);font-size:12px;font-weight:700}
+.sigcell i{width:58px;height:58px;display:block}
+.sigcell.on{border-color:#c8743a;box-shadow:0 0 0 2px #c8743a}
+@media (min-width:800px) and (min-height:601px){ .menus{flex-direction:row;flex-wrap:wrap;justify-content:center} .menus .newdish{flex:1 1 300px;width:auto} }
+/* 内装・ペット・称号 */
+#decorBox{position:fixed;inset:0;pointer-events:none;z-index:0}
+#decorBox i{position:absolute;width:clamp(48px,7vw,84px);height:clamp(48px,7vw,84px);display:block;opacity:.9;transform:translate(-50%,0)}
+.intwrap,.petwrap{flex:1;min-height:0;overflow:auto;padding:2px}
+.intsec{margin-bottom:16px}
+.intsec h4{font-size:13px;color:var(--sub);letter-spacing:.12em;margin-bottom:8px}
+.intgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.intcell{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px;border:1px solid var(--line);border-radius:14px;background:var(--card);font-size:13px}
+.intcell .sw{width:72px;height:48px;border-radius:10px;border:1px solid var(--line);display:grid;place-items:center}
+.intcell .sw.sg{color:#fff;font-size:12px;font-weight:700;font-style:normal}
+.intcell .sw.dc{border:none;width:52px;height:52px}
+.intcell small{font-size:11px;color:var(--sub)}
+.intcell.on{border-color:var(--ok);box-shadow:0 0 0 2px var(--ok)}
+.intcell.lock small{color:var(--warn);font-weight:700}
+.pet{display:flex;flex-direction:column;align-items:center;gap:0;cursor:pointer}
+.pet i{width:48px;height:48px;display:block;animation:bob 2.4s ease-in-out infinite}
+.pet span{font-size:10px;font-weight:700;color:var(--sub)}
+.pet.small{flex-direction:row;gap:2px}
+.pet.small i{width:28px;height:28px}
+.petmain{display:flex;align-items:center;gap:18px;padding:16px;margin-bottom:14px}
+.petbig{position:relative;width:110px;height:110px;flex:none;cursor:pointer}
+.petbig i{display:block;width:100%;height:100%;animation:bob 2s ease-in-out infinite}
+.pethe{position:absolute;left:50%;top:0;color:#e2456f;font-size:26px;animation:hup 0.8s ease-out forwards}
+.petmain b{font-size:20px;display:block}
+.petmain small{display:block;font-size:12px;color:var(--sub);margin-top:3px}
+.petbar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:6px 0 2px;width:min(260px,100%)}
+.petbar i{display:block;height:100%;background:var(--ok);border-radius:4px}
+.petgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px}
+.petcell{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px;border:1px solid var(--line);border-radius:14px;background:var(--card);font-size:13px}
+.petcell i{width:56px;height:56px;display:block}
+.petcell small{font-size:11px;color:var(--sub)}
+.petcell.on{border-color:var(--ok);box-shadow:0 0 0 2px var(--ok)}
+.achlist{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:8px;align-content:start;padding:2px}
+.ach{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;opacity:.6}
+.ach.ok{opacity:1}
+.ach.on{border-color:var(--ok);box-shadow:0 0 0 2px var(--ok)}
+.ach .at{flex:1;min-width:0}
+.ach b{font-size:15px;display:block}
+.ach small{font-size:11px;color:var(--sub)}
+.ach .prog{font-size:12px;font-weight:700;color:var(--sub);font-variant-numeric:tabular-nums}
+.mytitle{display:block;font-size:11px;color:var(--warn);font-weight:700}
+.ptitle{color:var(--warn)!important}
+.banner.small.ach{background:var(--warn)}
+.gain .pill.achp{color:var(--warn);border-color:var(--warn);padding-left:12px}
 
 </style>
 </head>
@@ -878,6 +934,9 @@ body:has(#mini.on) #toast{bottom:auto;top:calc(var(--safe-t) + 70px)}
 <section class="screen" id="book"></section>
 <section class="screen" id="mini"></section>
 <section class="screen" id="rank"></section>
+<section class="screen" id="interior"></section>
+<section class="screen" id="petscr"></section>
+<section class="screen" id="achscr"></section>
 <!-- プレイ -->
 <section class="screen" id="play">
   <div class="hud" id="hud"></div>
@@ -1374,11 +1433,13 @@ const challengeOf = w => CHALLENGES[mod(w * 3 + 1, CHALLENGES.length)];
 /* ---------- ステージ（番号から自動で作ります） ---------- */
 function hashStr(s){ let h = 2166136261; for (let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
 function rngOf(seed){ let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
-const dishCount = (n, len = 7) => Math.min(len, 2 + Math.floor((n - 1) / 2));
-function stageConfig(shopId, week, n, players, ev){
+const dishCount = (n, len = 7) => Math.min(len, 2 + (n - 1) * 3);   // ステージが1つ上がるごとに3品ずつ増える
+function stageConfig(shopId, week, n, players, ev, sig){
   const shop = shopOf(shopId), rnd = rngOf(hashStr(`${shopId}:${week}:${n}`));
   const solo = players <= 1, cnt = dishCount(n, shop.dishes.length);
-  const pool = shop.dishes.slice(0, cnt), evd = ev ? ev.dishes : [], all = pool.concat(evd);
+  const pool = shop.dishes.slice(0, cnt), evd = ev ? ev.dishes : [];
+  const sigD = sig && shop.dishes.find(d => d.id === sig); if (sigD && !pool.includes(sigD)) pool.push(sigD);
+  const all = pool.concat(evd);
   /* 人数が多いほど お客も多く、間かくも短くなります */
   const total = Math.min(32, 5 + Math.ceil(n * 1.2) + (players - 1) * 2);
   const maxActive = Math.min(4, 2 + Math.floor((n - 1) / 3) + (players >= 3 ? 1 : 0));
@@ -1391,7 +1452,7 @@ function stageConfig(shopId, week, n, players, ev){
     // あたらしい料理が少し多めに出ます
     /* 切る・焼くの仕事量が かたよらないように、少ない方を使う料理を出やすくします */
     const lack = load.cut <= load.cook ? 'cut' : 'cook';
-    const weights = all.map((d, j) => (j >= pool.length ? 1.6 : j === pool.length - 1 && cnt > 1 ? 2.2 : 1) * (work(d)[lack] ? 2.5 : 1));
+    const weights = all.map((d, j) => (j >= pool.length ? 1.6 : sigD && d === sigD ? 3 : j >= Math.max(0, cnt - 3) && cnt > 2 ? 1.8 : 1) * (work(d)[lack] ? 2.5 : 1));
     let r = rnd() * weights.reduce((a, b) => a + b, 0), k = 0;
     while (r > weights[k]){ r -= weights[k]; k++; }
     const pick = all[Math.min(k, all.length - 1)], wk = work(pick); load.cut += wk.cut; load.cook += wk.cook;
@@ -1416,8 +1477,8 @@ function stageConfig(shopId, week, n, players, ev){
   if (n >= 5) queue.forEach((q, i) => { if (i >= 2 && i < total - 1 && rnd() < .12){ const c = []; while (c.length < 3){ const d = all[Math.floor(rnd() * all.length)].id; if (!c.includes(d)) c.push(d); if (all.length < 3) break; } if (c.length === 3){ q.course = c; q.dish = c[0]; delete q.hurry; } } });
   /* 団体のお客（ステージ3から、最後に来る） */
   if (n >= 3 && pool.length >= 2 && queue.length){ const a = pool[Math.floor(rnd() * pool.length)].id; let b = a; while (b === a) b = pool[Math.floor(rnd() * pool.length)].id; const last = queue[queue.length - 1]; last.dish = `boss:${a}+${b}`; last.boss = 1; delete last.hurry; delete last.course; }
-  const newDish = n === 1 ? pool[pool.length - 1].id : dishCount(n, shop.dishes.length) > dishCount(n - 1, shop.dishes.length) ? pool[pool.length - 1].id : '';
-  return {total, maxActive, patience, gap, queue, newDish, rush, hurry, dishes:pool.map(d => d.id), ev:evd.map(d => d.id)};
+  const prev = n === 1 ? 0 : dishCount(n - 1, shop.dishes.length), newDishes = shop.dishes.slice(prev, cnt).map(d => d.id), newDish = newDishes[newDishes.length - 1] || '';
+  return {total, maxActive, patience, gap, queue, newDish, newDishes, sig:sigD ? sigD.id : '', rush, hurry, dishes:pool.map(d => d.id), ev:evd.map(d => d.id)};
 }
 
 /* 飾りのお手本（0〜100 の座標。順番になぞる） */
@@ -2230,6 +2291,61 @@ addMenu('gyoza', [], [{id:'g_nirasoup', name:'にらたまスープ', comps:['so
   {id:'g_niratofu', name:'にら豆腐', comps:['nira', 'tofu']}]);
 
 /* =====================================================================
+   メニュー追加（その8）：全部のお店に3品
+   ===================================================================== */
+D.hamcheesecrois = () => svg(`${shadow(32, 56, 26)}${plate()}<g transform="translate(3 3) scale(.9)">${inner(A.crois_ready)}</g>${tp.ham(26, 33)}${tp.cheese(38, 33)}`);
+D.bltsand2 = () => svg(`${shadow(32, 56, 26)}${plate()}${sandwich(['#b8573a', '#8fd16a'])}`);
+D.meloncream = () => svg(`${shadow(32, 56, 26)}${plate()}${onPlate(A.melon_ready, [[22, 47, .55], [42, 47, .55]])}${tp.whip(22, 34)}${tp.whip(42, 34)}`);
+D.r_chashuwakame = () => ramen([['chashu', 22, 30], ['wakame', 34, 29], ['chashu', 44, 31]]);
+D.r_misomoyacorn = () => ramen([['moyashi', 24, 28], ['corn', 34, 30], ['corn', 38, 32], ['moyashi', 44, 30]], '#c98a3c');
+D.r_noributter = () => ramen([['butter', 30, 29], ['nori', 22, 29], ['nori', 44, 30]]);
+D.salmonnegimaki = () => maki((x, y) => `<circle cx="${x - 1.6}" cy="${y}" r="2.2" fill="#ff9562"/><circle cx="${x + 2}" cy="${y + 1}" r="1.6" fill="#5fb447"/>`);
+D.ebitamadon = () => donburi([['ebi', 24, 30], ['egg2', 34, 30], ['ebi', 42, 32]]);
+D.hotatesalmondon = () => donburi([['hotate', 24, 30], ['salmon', 34, 30], ['hotate', 42, 32]]);
+D.z_pinecorn = () => pizza([['pine', 22, 37], ['corn', 30, 33], ['pine', 42, 37], ['corn', 34, 42], ['corn', 38, 34]]);
+D.z_salamipiman = () => pizza([['salami', 22, 37], ['piman', 32, 33], ['salami', 42, 38], ['piman', 30, 42]]);
+D.z_ebicheese = () => pizza([['ebi', 24, 36], ['cheese', 34, 33], ['ebi', 40, 41], ['cheese', 28, 42]]);
+D.chocokuri = () => svg(`${shadow(32, 56, 26)}${plate()}<g transform="translate(0 -2)">${cakeSlice('#8a5236', '#5b3424', tp.kuri(30, 21) + tp.kuri(40, 18))}</g>`);
+D.matchabanana = () => svg(`${shadow(32, 56, 26)}${plate()}<g transform="translate(0 -2)">${cakeSlice('#a8d07a', '#fff', tp.banana(28, 22) + tp.banana(40, 19))}</g>`);
+D.matchachococookie = () => svg(`${shadow(32, 56, 26)}${plate()}${onPlate(A.cookie_ready, [[21, 48, .5], [43, 48, .5], [32, 43, .56]])}${tp.matcha(22, 37)}${tp.choco(43, 37)}${tp.choco(32, 31)}`);
+D.c_ebikatsu = () => curry([['katsu', 38, 35], ['ebi', 46, 40], ['ebi', 34, 41]]);
+D.c_horenhamburg = () => curry([['patty', 40, 38], ['horen', 40, 33]]);
+D.c_corncheese = () => curry([['corn', 36, 36], ['cheese', 42, 38], ['corn', 46, 36], ['corn', 40, 41]]);
+D.bacontomato = () => svg(`${shadow(32, 57, 24)}${burger(`<rect x="16" y="30" width="32" height="4" rx="2" fill="#f0473f" ${LT}/><path d="M12 34 c4 -3 7 3 10 0 c4 -3 7 3 10 0 c4 -3 7 3 10 0 c3 -2 6 1 8 0" fill="none" stroke="#b8573a" stroke-width="3.4" stroke-linecap="round"/>`)}`);
+D.ebionion = () => svg(`${shadow(32, 57, 24)}${burger(`<path d="M16 33 h32" stroke="#e3a043" stroke-width="3.4" stroke-dasharray="5 3" stroke-linecap="round"/>`).replace('fill="#8a4b2f"', 'fill="#e8a05a"')}`);
+D.chickencheesetomato = () => svg(`${shadow(32, 57, 24)}${burger(`<path d="M12 34 h40 l-6 6 l-4 -3 l-6 5 l-5 -4 l-6 5 l-4 -4 z" fill="#ffd34d" ${LT}/><rect x="16" y="30" width="32" height="4" rx="2" fill="#f0473f" ${LT}/>`).replace('fill="#8a4b2f"', 'fill="#e0a046"')}`);
+D.p_momocreamice = () => pancakes([['ice', 30, 24], ['whip', 40, 27], ['momo', 22, 29]]);
+D.p_bananabutter = () => pancakes([['butter', 32, 27], ['banana', 22, 29], ['banana', 42, 29]]);
+D.p_kiwihoney = () => pancakes([['kiwi', 24, 28], ['kiwi', 40, 28], ['honey', 32, 33]]);
+D.t_ikamochi = () => takoyaki([['ika', 24, 31], ['mochi', 34, 29], ['ika', 42, 31]]);
+D.t_takocorn = () => takoyaki([['corn', 22, 31], ['corn', 28, 29], ['corn', 36, 29], ['corn', 42, 31]]);
+D.t_sausagetenkasu = () => takoyaki([['sausage', 32, 30], ['tenkasu', 22, 32], ['tenkasu', 42, 32]]);
+D.g_kyabetsunira = () => gyozaPlate(5, tp.nira(28, 36) + tp.lettuce(40, 37));
+D.g_ebisoup = () => svg(`${shadow(32, 57, 26)}<path d="M5 30 h54 c0 14 -12 24 -27 24 c-15 0 -27 -10 -27 -24z" fill="#fff" ${L}/><ellipse cx="32" cy="30" rx="27" ry="8.5" fill="#f3e2b8" ${L}/>${put([['ebi', 24, 30], ['negi', 34, 31], ['ebi', 42, 30]])}`);
+D.g_nirachahan = () => chahan([['nira', 28, 34], ['egg2', 38, 36]]);
+
+addMenu('pan', [], [{id:'hamcheesecrois', name:'ハムチーズクロワッサン', comps:['crois', 'ham', 'cheese']}, {id:'bltsand2', name:'ベーコンレタスサンド', comps:['shokupan', 'bacon', 'lettuce']},
+  {id:'meloncream', name:'メロンクリームパン', comps:['melon', 'cream']}]);
+addMenu('ramen', [], [{id:'r_chashuwakame', name:'チャーシューわかめ', comps:['men', 'soup', 'chashu', 'wakame']}, {id:'r_misomoyacorn', name:'みそもやしコーン', comps:['men', 'miso', 'moyashi', 'corn']},
+  {id:'r_noributter', name:'のりバターラーメン', comps:['men', 'soup', 'nori', 'butter']}]);
+addMenu('sushi', [], [{id:'salmonnegimaki', name:'サーモンねぎ巻き', comps:['nori', 'kome', 'salmon', 'negi']}, {id:'ebitamadon', name:'えびたまご丼', comps:['kome', 'ebi', 'tamago']},
+  {id:'hotatesalmondon', name:'ほたてサーモン丼', comps:['kome', 'hotate', 'salmon']}]);
+addMenu('pizza', [], [{id:'z_pinecorn', name:'パインコーンピザ', comps:['pdough', 'pine', 'corn']}, {id:'z_salamipiman', name:'サラミピーマンピザ', comps:['pdough', 'salami', 'piman']},
+  {id:'z_ebicheese', name:'えびチーズピザ', comps:['pdough', 'ebi', 'cheese']}]);
+addMenu('cake', [], [{id:'chocokuri', name:'チョコくりケーキ', comps:['sponge', 'choco', 'kuri']}, {id:'matchabanana', name:'抹茶バナナケーキ', comps:['sponge', 'matcha', 'banana']},
+  {id:'matchachococookie', name:'抹茶チョコクッキー', comps:['cookie', 'matcha', 'choco']}]);
+addMenu('curry', [], [{id:'c_ebikatsu', name:'えびカツカレー', comps:['gohan', 'roux', 'ebi', 'katsu']}, {id:'c_horenhamburg', name:'ほうれん草ハンバーグカレー', comps:['gohan', 'roux', 'horen', 'patty']},
+  {id:'c_corncheese', name:'コーンチーズカレー', comps:['gohan', 'roux', 'corn', 'cheese']}]);
+addMenu('burger', [], [{id:'bacontomato', name:'ベーコントマトバーガー', comps:['bun', 'patty', 'bacon', 'tomato']}, {id:'ebionion', name:'えびオニオンバーガー', comps:['bun', 'ebi', 'onion']},
+  {id:'chickencheesetomato', name:'チキンチーズトマト', comps:['bun', 'chicken', 'cheese', 'tomato']}]);
+addMenu('pancake', [], [{id:'p_momocreamice', name:'もも生クリームアイス', comps:['pcdough', 'momo', 'cream', 'ice']}, {id:'p_bananabutter', name:'バナナバター', comps:['pcdough', 'banana', 'butter']},
+  {id:'p_kiwihoney', name:'キウイはちみつ', comps:['pcdough', 'kiwi', 'honey']}]);
+addMenu('tako', [], [{id:'t_ikamochi', name:'いかもち焼き', comps:['tdough', 'ika', 'mochi']}, {id:'t_takocorn', name:'たこコーン焼き', comps:['tdough', 'tako', 'corn']},
+  {id:'t_sausagetenkasu', name:'ソーセージ天かす焼き', comps:['tdough', 'sausage', 'tenkasu']}]);
+addMenu('gyoza', [], [{id:'g_kyabetsunira', name:'キャベツにらぎょうざ', comps:['gyoza', 'kyabetsu', 'nira']}, {id:'g_ebisoup', name:'えびスープ', comps:['soup', 'ebi', 'negi']},
+  {id:'g_nirachahan', name:'にらチャーハン', comps:['gohan', 'tokitama', 'nira']}]);
+
+/* =====================================================================
    お店の強化・季節のイベント（データ）
    ===================================================================== */
 /* ---------- 強化（コインで買う。ホストの強化がその部屋で使われる） ---------- */
@@ -2401,7 +2517,8 @@ function startStage(st, n){
   if (wk.w !== st.week){ st.week = wk.w; st.shop = wk.shop.id; st.theme = wk.theme.id; }
   st.stage = n;
   const ev = eventAt(); st.ev = ev ? ev.id : '';
-  st.cfg = stageConfig(st.shop, st.week, n, players, ev);
+  st.sig = (LSJ.get('nk:sig', {}) || {})[st.shop] || '';          // ホストの看板メニュー
+  st.cfg = stageConfig(st.shop, st.week, n, players, ev, st.sig);
   st.up = stationUps(st);          // 場所の強化（その係の人の強化）
   st.cfg.patience = Math.round(st.cfg.patience * (1 + .12 * upLv(st, 'chair')));
   if (isEasy(st)){ st.cfg.patience = Math.round(st.cfg.patience * 1.4); st.cfg.gap = Math.round(st.cfg.gap * 1.15); }
@@ -2411,9 +2528,9 @@ function startStage(st, n){
   const qn = st.quickN != null ? st.quickN : (st.quick ? 5 : 0);
   if (qn > 0 && qn < st.cfg.total){ const lastQ = st.cfg.queue[st.cfg.queue.length - 1]; st.cfg.queue = st.cfg.queue.slice(0, qn); if (lastQ.boss && qn >= 3) st.cfg.queue[qn - 1] = lastQ; st.cfg.total = qn; if (qn <= 6) st.cfg.rush = 0; }
   st.queue = st.cfg.queue.slice(); delete st.cfg.queue;
-  st.orders = []; st.items = []; st.streak = 0; st.lastServe = 0; st.stats = {}; st.maxStreak = 0; st.hurryServed = 0; st.lastAct = {}; st.team = 0;
+  st.orders = []; st.items = []; st.streak = 0; st.lastServe = 0; st.stats = {}; st.maxStreak = 0; st.hurryServed = 0; st.lastAct = {}; st.team = 0; st.bossDone = 0; st.courseDone = 0;
   st.clean = on(st, 'arau') ? st.cfg.maxActive + 1 + 2 * upLv(st, 'plate') : null; st.fast = null; st.dishN = {}; st.sink = []; st.rushOn = false; st.coins = 0; st.served = 0; st.missed = 0; st.result = null;
-  st.phase = 'intro'; st.introUntil = st.now + (st.cfg.newDish ? 6500 : 3500);
+  st.phase = 'intro'; st.introUntil = st.now + (st.cfg.newDish ? 6500 + Math.max(0, (st.cfg.newDishes || []).length - 1) * 1500 : 3500);
   fx(st, 'intro');
 }
 
@@ -2451,7 +2568,7 @@ function tick(st, now){
     if (crew.length >= 2 && crew.every(id => { const s = (st.stats || {})[id] || {}; return Object.values(s).reduce((a, b) => a + b, 0) >= 5; })){ st.coins += 50; allBonus = true; }
     const total = st.cfg.total, ratio = st.served / total;
     const stars = ratio >= .9 ? 3 : ratio >= .6 ? 2 : 1;
-    st.result = {stars, served:st.served, total, coins:st.coins, stage:st.stage, shop:st.shop, week:st.week, stats:st.stats || {}, maxStreak:st.maxStreak || 0, hurryServed:st.hurryServed || 0, fast:st.fast || null, dishN:st.dishN || {}, ev:st.ev || '', team:st.team || 0, allBonus};
+    st.result = {stars, served:st.served, total, coins:st.coins, stage:st.stage, shop:st.shop, week:st.week, stats:st.stats || {}, maxStreak:st.maxStreak || 0, hurryServed:st.hurryServed || 0, fast:st.fast || null, dishN:st.dishN || {}, ev:st.ev || '', team:st.team || 0, allBonus, bossDone:st.bossDone || 0, courseDone:st.courseDone || 0, crew:Object.values(st.players).filter(p => !p.watch).length};
     st.phase = 'result'; st.items = []; fx(st, 'result'); ch = true;
   }
   return ch;
@@ -2564,7 +2681,7 @@ function apply(st, a, pid){
       /* 続けて出すと連続ボーナス */
       st.streak = st.now - (st.lastServe || 0) < 12000 ? (st.streak || 0) + 1 : 1; st.lastServe = st.now;
       const coins = Math.round((d.comps.length * 10 + Math.round(left * 10) * 2 + (o.deco ? 5 + Math.round(o.decoQ * 10) : 0)) * (o.hurry ? 1.5 : 1)) + (st.streak >= 2 ? Math.min(5, st.streak - 1) * 5 : 0);
-      let coinsT = Math.round(coins * (o.boss ? 1.5 : 1));
+      let coinsT = Math.round(coins * (o.boss ? 1.5 : 1) * (st.sig && o.dish === st.sig ? 1.2 : 1));
       const crew = Object.keys(st.players).filter(id => !st.players[id].watch);
       if (crew.length >= 2 && crew.every(id => st.now - ((st.lastAct || {})[id] || 0) < 6000)){ coinsT += 10; st.team = (st.team || 0) + 1; fx(st, 'team', {o:o.id}); }
       const ms = st.now - o.at; if (!st.fast || ms < st.fast.ms) st.fast = {ms, dish:o.dish, p:pid};
@@ -2576,7 +2693,8 @@ function apply(st, a, pid){
         fx(st, 'course', {o:o.id, coins:coinsT, ci:o.ci}); bump(st, pid, 'serve'); dirty(st, o);
         st.dishN = st.dishN || {}; return {ok:true};
       }
-      if (o.course) coinsT += 30;
+      if (o.course){ coinsT += 30; st.courseDone = (st.courseDone || 0) + 1; }
+      if (o.boss) st.bossDone = (st.bossDone || 0) + 1;
       o.state = 'happy'; o.leaveAt = st.now + 1800; o.coins = coinsT;
       st.coins += coinsT; st.served++;
       st.maxStreak = Math.max(st.maxStreak || 0, st.streak); if (o.hurry) st.hurryServed = (st.hurryServed || 0) + 1;
@@ -2618,7 +2736,7 @@ const PID = (() => { let p = localStorage.getItem('nk:pid'); if (!p){ p = 'p' + 
 const hostNow = () => Date.now() + (NET.isHost ? 0 : NET.offset);
 function whenFB(){ return new Promise((res, rej) => { if (window.FBX) return res(); const to = setTimeout(() => rej(new Error('offline')), 9000); window.addEventListener('fbx-ready', () => { clearTimeout(to); res(); }, {once:true}); }); }
 const roomRef = code => FBX.doc(FBX.db, ROOT, code);
-const meDoc = () => ({name:ME.name, color:ME.color, hat:ME.hat, skin:ME.skin, roles:ME.roles, watch:!!ME.watch, cloth:ME.cloth || 'basic', up:LSJ.get('nk:up', {}), joined:NET.joined || Date.now(), last:Date.now()});
+const meDoc = () => ({name:ME.name, color:ME.color, hat:ME.hat, skin:ME.skin, roles:ME.roles, watch:!!ME.watch, title:ME.title || '', cloth:ME.cloth || 'basic', up:LSJ.get('nk:up', {}), joined:NET.joined || Date.now(), last:Date.now()});
 
 function netChanged(){
   const st = NET.st; if (!st) return;
@@ -2724,7 +2842,7 @@ function subscribe(){
       Object.entries(m).forEach(([id, p]) => {
         if (Date.now() - (p.last || 0) > 25000 && id !== PID) return;
         const cur = NET.st.players[id], keep = cur && cur.auto && !(p.roles && p.roles.length);
-        const np = {name:p.name, color:p.color, hat:p.hat, skin:p.skin, roles:keep ? cur.roles : (p.roles || []), joined:p.joined || 0, up:p.up || {}, cloth:p.cloth || 'basic', watch:!!p.watch};
+        const np = {name:p.name, color:p.color, hat:p.hat, skin:p.skin, roles:keep ? cur.roles : (p.roles || []), joined:p.joined || 0, up:p.up || {}, cloth:p.cloth || 'basic', watch:!!p.watch, title:p.title || ''};
         if (keep) np.auto = true;
         if (!cur || JSON.stringify(cur) !== JSON.stringify(np)){ NET.st.players[id] = np; ch = true; }
       });
@@ -3069,6 +3187,16 @@ async function qrFor(code){
   return qrCache[code];
 }
 let lobbyStage = 0;
+/* 看板メニュー：よく注文され、コインが2割増し */
+function pickSig(){
+  const st = NET.st, shop = shopOf(st.shop), cur = (LSJ.get('nk:sig', {}) || {})[st.shop] || '', book = LSJ.get('nk:book', {});
+  const o = overlay(`<h3>看板メニュー</h3><div class="lead">よく注文されて、出すとコインが2割増し。${esc(shop.name)}のメニューから選ぶ。</div>
+    <div class="siggrid">${shop.dishes.map(d => `<button class="sigcell ${d.id === cur ? 'on' : ''}" data-sg="${d.id}"><i>${dishArt(d.id)}</i><span>${esc(d.name)}</span></button>`).join('')}</div>
+    <div class="ov-btns"><button class="btn" data-sg="">なし</button><button class="btn" data-sg="x">閉じる</button></div>`, 'sigov');
+  o.onclick = e => { const b = e.target.closest('[data-sg]'); if (!b) return; sfx('tap');
+    if (b.dataset.sg !== 'x'){ const m = LSJ.get('nk:sig', {}) || {}; if (b.dataset.sg) m[st.shop] = b.dataset.sg; else delete m[st.shop]; LSJ.set('nk:sig', m); toastMsg(b.dataset.sg ? '看板メニューに決定' : '看板メニューなし'); }
+    closeOv(); renderLobby(); };
+}
 function renderLobby(){
   const st = NET.st; if (!st) return;
   applyShop(st.shop, st.theme);
@@ -3084,12 +3212,13 @@ function renderLobby(){
     <div class="lobby">
       <div class="lb-left">${solo ? `<div class="card roomcode"><small>コック</small><div class="av" style="width:110px;height:124px;margin:8px auto">${meArt('happy')}</div><b style="font-size:18px">${esc(ME.name)}</b></div>`
         : `<div class="card roomcode"><div class="rc-t"><small>合言葉</small><div class="digits">${esc(st.code)}</div></div><div class="qr" id="lbQR"></div><small class="rc-h">カメラで読み取り可</small></div>
-        <div class="card players"><h4>参加者 ${ps.length}人</h4>${ps.map(([id, p]) => `<div class="pl"><div class="av">${pArt(p, id === PID ? 'happy' : 'normal')}</div><b>${esc(p.name)}${id === st.host ? '<small>ホスト</small>' : ''}${p.watch ? '<small>観戦</small>' : ''}</b>
+        <div class="card players"><h4>参加者 ${ps.length}人</h4>${ps.map(([id, p]) => `<div class="pl"><div class="av">${pArt(p, id === PID ? 'happy' : 'normal')}</div><b>${esc(p.name)}${id === st.host ? '<small>ホスト</small>' : ''}${p.watch ? '<small>観戦</small>' : ''}${p.title ? `<small class="ptitle">${esc(p.title)}</small>` : ''}</b>
           <span class="rs">${(p.roles || []).map(r => `<i>${ROLE_ART[r]()}</i>`).join('')}</span></div>`).join('')}</div>`}</div>
       <div class="lb-right"><h4>${solo ? '全部の係を担当' : '係を選ぶ（複数可）'}</h4>
         ${!solo ? `<button class="btn sm watchbtn ${ME.watch ? 'on' : ''}" data-a="watch">${ME.watch ? '観戦する（ON）' : '観戦する'}</button>` : ''}
         <div class="roles ${ME.watch && !solo ? 'dim' : ''}">${ROLES.map(r => `<button class="rolecard ${mine.includes(r.id) ? 'on' : ''} ${tagOf(r) ? 'later' : ''}" data-role="${r.id}" style="--rc:${r.color}" ${solo ? 'disabled' : ''}>
           <div class="art">${ROLE_ART[r.id]()}</div><div><b>${esc(r.name)}${tagOf(r) ? `<em class="from">${tagOf(r)}</em>` : ''}</b><small>${esc(r.desc)}</small><span class="how">${esc(HOW[r.id])}</span>${solo ? '' : `<div class="who">${owners(r.id).map(([, p]) => `<i>${pArt(p)}</i>`).join('')}</div>`}</div><div class="chk">${CHECK_W()}</div></button>`).join('')}</div>
+        ${host ? (() => { const sid = (LSJ.get('nk:sig', {}) || {})[st.shop], sd = sid && dishOf(st.shop, sid); return `<div class="sigbar"><small>看板メニュー</small>${sd ? `<i>${dishArt(sid)}</i><b>${esc(sd.name)}</b>` : '<b class="none">なし</b>'}<button class="btn sm" data-a="sig">${sd ? '変える' : '決める'}</button></div>`; })() : ''}
         ${host || st.slow || st.one || st.nowait ? `<div class="usebar modebar"><small>モード</small>${[['slow', 'ゆっくり'], ['one', '1人ずつ'], ['nowait', '待ち時間なし']].map(([k, t]) => host ? `<button data-a="mode" data-k="${k}" class="${st[k] ? 'on' : ''}" style="--rc:#2b2520">${t}<i>${st[k] ? 'ON' : 'OFF'}</i></button>` : (st[k] ? `<span class="mtag">${t}</span>` : '')).join('')}</div>` : ''}
         ${host ? `<div class="usebar"><small>使う係</small>${ROLES.filter(r => r.from).map(r => `<button data-a="off" data-r="${r.id}" class="${off.includes(r.id) ? '' : 'on'}" style="--rc:${r.color}">${esc(r.short)}<i>${off.includes(r.id) ? 'OFF' : 'ON'}</i></button>`).join('')}</div>` : ''}
         <div class="lb-hint">${solo ? '係はステージ3・5・7で増える。ステージを選んで開始。' : '同じ係に複数人も可。誰も選ばない係は、係の少ない人へ自動で割り当て。係はステージ3・5・7で増える。'}</div>
@@ -3107,6 +3236,7 @@ $('#lobby').addEventListener('click', async e => {
   if (b.dataset.a === 'sp+'){ lobbyStage = Math.min(nextStageFor(NET.st.week), lobbyStage + 1); renderLobby(); }
   if (b.dataset.a === 'start') send({t:'start', stage:lobbyStage});
   if (b.dataset.a === 'off'){ const s = new Set(NET.st.off || []); if (s.has(b.dataset.r)) s.delete(b.dataset.r); else s.add(b.dataset.r); LSJ.set('nk:off', [...s]); send({t:'off', r:b.dataset.r}); if (NET.isHost) renderLobby(); return; }
+  if (b.dataset.a === 'sig'){ pickSig(); return; }
   if (b.dataset.a === 'watch'){ ME.watch = !ME.watch; saveMe(); updateMe(); renderLobby(); return; }
   if (b.dataset.a === 'mode'){ const k = b.dataset.k, m = LSJ.get('nk:mode', {}); m[k] = !NET.st[k]; LSJ.set('nk:mode', m); send({t:'mode', k, v:m[k]}); if (NET.isHost) renderLobby(); return; }
   if (b.dataset.a === 'quick'){
@@ -3277,7 +3407,7 @@ function renderPlay(){
   if (!orders.length){ if (!$('.empty', O)) O.innerHTML = `<div class="empty">${st.phase === 'play' ? '来店待ち' : ''}</div>`; }
   else {
     const e0 = $('.empty', O); if (e0) e0.remove();
-    keyed(O, orders, o => o.id, o => elm(`<div class="order" data-cust="${o.id}"><div class="face"></div><div class="body"><div class="dish">${dishArt(o.dish)}</div><div class="comps"></div><div class="nm">${esc(dishOf(st.shop, o.dish).name)}</div></div><div class="pat"><b></b></div><div class="hearts"></div>${o.hurry ? '<span class="tag">急ぎ</span>' : o.boss ? '<span class="tag boss">団体</span>' : o.course ? '<span class="tag course">コース</span>' : ''}</div>`),
+    keyed(O, orders, o => o.id, o => elm(`<div class="order" data-cust="${o.id}"><div class="face"></div><div class="body"><div class="dish">${dishArt(o.dish)}</div><div class="comps"></div><div class="nm">${esc(dishOf(st.shop, o.dish).name)}</div></div><div class="pat"><b></b></div><div class="hearts"></div>${st.sig && o.dish === st.sig ? '<span class="tag sig">看板</span>' : o.hurry ? '<span class="tag">急ぎ</span>' : o.boss ? '<span class="tag boss">団体</span>' : o.course ? '<span class="tag course">コース</span>' : ''}</div>`),
       (e, o) => {
         e.classList.toggle('happy', o.state === 'happy'); e.classList.toggle('left', o.state === 'left');
         e.dataset.until = o.until; e.dataset.state = o.state; e.dataset.pat = o.pat || ''; e.classList.toggle('hurry', !!o.hurry); e.classList.toggle('boss', !!o.boss);
@@ -3767,7 +3897,7 @@ function recipeHTML(d){
 }
 function showIntro(){
   const st = NET.st, shop = shopOf(st.shop), th = THEMES.find(t => t.id === st.theme) || THEMES[0];
-  const list = st.stage === 1 && st.cfg ? st.cfg.dishes.map(id => dishOf(st.shop, id)) : st.cfg && st.cfg.newDish ? [dishOf(st.shop, st.cfg.newDish)] : [];
+  const list = st.stage === 1 && st.cfg ? st.cfg.dishes.map(id => dishOf(st.shop, id)) : st.cfg && (st.cfg.newDishes || []).length ? st.cfg.newDishes.map(id => dishOf(st.shop, id)) : st.cfg && st.cfg.newDish ? [dishOf(st.shop, st.cfg.newDish)] : [];
   const nr = ROLES.filter(r => r.from === st.stage && (st.enabled || []).includes(r.id));
   const mineSt = myStations(st, PID);
   overlay(`<div class="sign">${esc(th.name + shop.name)}</div><h3>ステージ ${st.stage}</h3>
@@ -4562,6 +4692,185 @@ $('#mini').addEventListener('click', e => {
 });
 const _stopMini6 = stopMini;
 stopMini = function(){ if (MG){ clearTimeout(MG.spawn); Object.values(MG.live || {}).forEach(t => clearTimeout(t)); } _stopMini6(); };
+
+/* =========================================================
+   集める・飾る：お店の内装・看板ペット・称号と実績
+   ========================================================= */
+/* ---------- 内装（自分の画面に飾る。コインで買う） ---------- */
+const WALLS = [
+  {id:'', n:'いつもの', cost:0, css:''},
+  {id:'stripe', n:'しま', cost:300, css:'repeating-linear-gradient(90deg,#fff6e8 0 22px,#ffe9cc 22px 44px)'},
+  {id:'dot', n:'水玉', cost:300, css:'radial-gradient(circle,#ffd0d8 0 5px,transparent 6px) 0 0/34px 34px,#fff7f9'},
+  {id:'check', n:'チェック', cost:300, css:'conic-gradient(#e8f4ea 25%,#fff 0 50%,#e8f4ea 0 75%,#fff 0) 0 0/44px 44px'},
+  {id:'brick', n:'レンガ', cost:400, css:'linear-gradient(#f3d6c4 2px,transparent 2px) 0 0/60px 30px,linear-gradient(90deg,#f3d6c4 2px,transparent 2px) 0 0/60px 60px,linear-gradient(90deg,#f3d6c4 2px,transparent 2px) 30px 30px/60px 60px,#fbe9df'},
+  {id:'wood', n:'木目', cost:400, css:'repeating-linear-gradient(0deg,#f2dfc4 0 30px,#ecd4b2 30px 32px)'},
+  {id:'star', n:'星', cost:500, css:'radial-gradient(circle,#ffe08a 0 3px,transparent 4px) 0 0/40px 40px,radial-gradient(circle,#ffe08a 0 2px,transparent 3px) 20px 20px/40px 40px,#f4f1ff'},
+  {id:'heart', n:'ハート', cost:500, css:'radial-gradient(circle at 30% 40%,#ffc0cf 0 4px,transparent 5px) 0 0/36px 36px,radial-gradient(circle at 70% 40%,#ffc0cf 0 4px,transparent 5px) 0 0/36px 36px,#fff5f8'},
+  {id:'tile', n:'タイル', cost:400, css:'linear-gradient(#d8e8f2 2px,transparent 2px) 0 0/36px 36px,linear-gradient(90deg,#d8e8f2 2px,transparent 2px) 0 0/36px 36px,#f5fafd'},
+  {id:'cloud', n:'くも', cost:600, css:'radial-gradient(ellipse 40px 18px at 50% 50%,#fff 98%,transparent) 0 0/120px 80px,radial-gradient(ellipse 30px 14px at 50% 50%,#fff 98%,transparent) 60px 40px/120px 80px,#cfe8ff'}
+];
+const SIGNS = [{id:'', n:'お店の色', c:''}, {id:'red', n:'赤', c:'#c0392b', cost:200}, {id:'blue', n:'青', c:'#2e6b8a', cost:200}, {id:'green', n:'緑', c:'#2e8a5a', cost:200}, {id:'pink', n:'ピンク', c:'#c23a65', cost:200}, {id:'gold', n:'金', c:'#b8902a', cost:400}, {id:'black', n:'黒', c:'#2b2520', cost:300}];
+const DECOR = [
+  {id:'plant', n:'観葉植物', cost:300, svg:() => svg(`<path d="M22 60 h20 l-3 -14 h-14z" fill="#c9783a" ${L}/><path d="M32 46 c-10 -6 -14 -18 -8 -26 c4 6 8 14 8 26 c0 -14 4 -24 12 -30 c4 10 -2 24 -12 30" fill="#4fa84a" ${L}/>`)},
+  {id:'clock', n:'時計', cost:300, svg:() => svg(`<circle cx="32" cy="32" r="20" fill="#fff" ${L}/><path d="M32 32 v-12 M32 32 l8 5" stroke="${INK}" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="32" r="2" fill="${INK}"/>`)},
+  {id:'frame', n:'絵', cost:400, svg:() => svg(`<rect x="10" y="14" width="44" height="36" rx="3" fill="#d9a26a" ${L}/><rect x="15" y="19" width="34" height="26" fill="#cfe8ff"/><path d="M15 45 l10 -12 l8 8 l6 -6 l10 10z" fill="#4fa84a"/><circle cx="40" cy="26" r="3.6" fill="#ffd34d"/>`)},
+  {id:'lamp', n:'ランプ', cost:400, svg:() => svg(`<path d="M32 4 v12" stroke="${INK}" stroke-width="2.4"/><path d="M18 30 c0 -8 6 -14 14 -14 c8 0 14 6 14 14z" fill="#ffd34d" ${L}/><circle cx="32" cy="34" r="4" fill="#fff6c8" ${LT}/>`)},
+  {id:'vase', n:'花びん', cost:300, svg:() => svg(`<path d="M24 60 c-4 -8 -2 -18 4 -22 h8 c6 4 8 14 4 22z" fill="#5aa8ff" ${L}/>${[[24, 22, '#ff9db0'], [32, 16, '#ffd34d'], [40, 22, '#ff9db0']].map(([x, y, c]) => `<path d="M32 38 L${x} ${y}" stroke="#4fa84a" stroke-width="2"/><circle cx="${x}" cy="${y}" r="5" fill="${c}" ${LT}/>`).join('')}`)},
+  {id:'flag', n:'旗', cost:300, svg:() => svg(`${[0, 1, 2, 3, 4].map(i => `<path d="M${4 + i * 12} 10 l6 14 l6 -14z" fill="${['#f0473f', '#ffd34d', '#4fa3ff', '#4cc38a', '#ff8fa0'][i]}" ${LT}/>`).join('')}<path d="M2 10 h60" stroke="${INK}" stroke-width="2"/>`)},
+  {id:'shelf', n:'お皿の棚', cost:500, svg:() => svg(`<rect x="8" y="20" width="48" height="34" rx="3" fill="#d9a26a" ${L}/><path d="M8 37 h48" ${LT}/>${[16, 28, 40].map(x => `<ellipse cx="${x + 4}" cy="30" rx="5" ry="6" fill="#fff" ${LT}/><circle cx="${x + 4}" cy="47" r="5" fill="#e9eef5" ${LT}/>`).join('')}`)},
+  {id:'cat', n:'招きねこ', cost:800, svg:() => svg(`<path d="M18 58 c-2 -14 4 -22 14 -22 c10 0 16 8 14 22z" fill="#fff" ${L}/><circle cx="32" cy="28" r="12" fill="#fff" ${L}/><path d="M22 22 l2 -8 l6 6 M42 22 l-2 -8 l-6 6" fill="#fff" ${LT}/><circle cx="28" cy="28" r="1.4" fill="${INK}"/><circle cx="36" cy="28" r="1.4" fill="${INK}"/><path d="M44 36 c4 -4 4 -10 0 -12" fill="none" ${L}/><circle cx="32" cy="46" r="4" fill="#ffd34d" ${LT}/>`)}
+];
+const INT = () => Object.assign({own:[], wall:'', sign:'', decor:[]}, LSJ.get('nk:int', {}));
+function applyInterior(){
+  const it = INT(), w = WALLS.find(x => x.id === it.wall), sg = SIGNS.find(x => x.id === it.sign), b = document.body.style;
+  if (w && w.css) b.setProperty('background', w.css); else b.removeProperty('background');
+  if (sg && sg.c) b.setProperty('--sign', sg.c);
+  let box = $('#decorBox'); if (!box){ box = elm('<div id="decorBox"></div>'); document.body.prepend(box); }
+  const spots = [['4%', '18%'], ['88%', '20%'], ['3%', '70%'], ['90%', '72%'], ['48%', '3%']];
+  box.innerHTML = it.decor.slice(0, 5).map((id, i) => { const d = DECOR.find(x => x.id === id); return d ? `<i style="left:${spots[i][0]};top:${spots[i][1]}">${d.svg()}</i>` : ''; }).join('');
+}
+const _applyShop5 = applyShop;
+applyShop = function(a, b){ _applyShop5(a, b); applyInterior(); };
+function renderInterior(){
+  const it = INT(), w = WALLET.get();
+  const row = (title, list, kind) => `<div class="intsec"><h4>${title}</h4><div class="intgrid">${list.map(x => {
+    const own = !x.cost || it.own.includes(kind + ':' + x.id), on = kind === 'decor' ? it.decor.includes(x.id) : it[kind] === x.id;
+    const prev = kind === 'wall' ? `<i class="sw" style="background:${x.css || 'var(--bg)'}"></i>` : kind === 'sign' ? `<i class="sw sg" style="background:${x.c || 'var(--sign)'}">看板</i>` : `<i class="sw dc">${x.svg()}</i>`;
+    return `<button class="intcell ${on ? 'on' : ''} ${own ? '' : 'lock'}" data-int="${kind}:${x.id}">${prev}<b>${esc(x.n)}</b><small>${own ? (on ? '使用中' : kind === 'decor' ? 'かざる' : '使う') : `${x.cost}コイン`}</small></button>`; }).join('')}</div></div>`;
+  $('#interior').innerHTML = `<div class="topbar"><button class="btn round" data-int="back" aria-label="戻る"><span class="ic mono">${ICON.back()}</span></button><h2>お店の内装</h2><span class="starcount"><span class="ic">${ICON.coin()}</span>${w}</span></div>
+    <div class="intwrap"><p class="uphint">自分の画面のお店を飾る。飾りは5つまで。</p>${row('壁紙', WALLS, 'wall')}${row('看板の色', SIGNS, 'sign')}${row('飾り', DECOR, 'decor')}</div>`;
+  show('interior');
+}
+$('#interior').addEventListener('click', e => {
+  const b = e.target.closest('[data-int]'); if (!b) return;
+  if (b.dataset.int === 'back'){ sfx('tap'); renderTitle(); return; }
+  const [kind, id] = b.dataset.int.split(':'), list = {wall:WALLS, sign:SIGNS, decor:DECOR}[kind], x = list.find(y => y.id === id), it = INT(), key = kind + ':' + id;
+  if (x.cost && !it.own.includes(key)){
+    if (WALLET.get() < x.cost){ sfx('nope'); toastMsg('コインが足りない'); return; }
+    WALLET.add(-x.cost); it.own.push(key); sfx('star'); toastMsg(`${x.n}を買った`);
+  } else sfx('tap');
+  if (kind === 'decor'){ if (it.decor.includes(id)) it.decor = it.decor.filter(d => d !== id); else { it.decor.push(id); if (it.decor.length > 5) it.decor.shift(); } }
+  else it[kind] = id;
+  LSJ.set('nk:int', it); themeKey = ''; applyInterior(); renderInterior(); checkAch();
+});
+
+/* ---------- 看板ペット ---------- */
+const PET = () => Object.assign({k:'', xp:0, own:[]}, LSJ.get('nk:pet', {}));
+const petLv = xp => Math.min(20, Math.floor(Math.sqrt(xp / 8)) + 1);
+const petNext = lv => lv >= 20 ? null : lv * lv * 8;
+function petHTML(small){
+  const p = PET(); if (!p.k) return '';
+  const lv = petLv(p.xp);
+  return `<div class="pet ${small ? 'small' : ''}" data-pet="1"><i>${animalFace(p.k, 'happy')}</i><span>Lv${lv}</span></div>`;
+}
+function renderPet(){
+  const p = PET(), w = WALLET.get(), lv = p.k ? petLv(p.xp) : 0, nx = petNext(lv);
+  $('#petscr').innerHTML = `<div class="topbar"><button class="btn round" data-pt="back" aria-label="戻る"><span class="ic mono">${ICON.back()}</span></button><h2>看板ペット</h2><span class="starcount"><span class="ic">${ICON.coin()}</span>${w}</span></div>
+    <div class="petwrap">${p.k ? `<div class="card petmain"><div class="petbig" data-pt="pat"><i>${animalFace(p.k, 'happy')}</i></div><div><b>${esc(ANIMALS[p.k].name)}　Lv${lv}</b>
+      <div class="petbar"><i style="width:${nx ? Math.min(100, p.xp / nx * 100) : 100}%"></i></div><small>${nx ? `次のレベルまで ${Math.max(0, nx - p.xp)}皿` : '最高レベル'}</small>
+      <small>効果：自分の財布に入るコイン +${lv}%</small><small>料理を出すと育つ。タップでなでる。</small></div></div>` : '<p class="uphint">最初の1匹は無料。料理を出すと育って、コインが少し増える。</p>'}
+      <div class="petgrid">${Object.keys(ANIMALS).map(k => { const own = p.own.includes(k), cost = p.own.length ? 500 : 0;
+        return `<button class="petcell ${p.k === k ? 'on' : ''}" data-pt="${k}"><i>${animalFace(k, 'happy')}</i><b>${esc(ANIMALS[k].name)}</b><small>${p.k === k ? 'いっしょ' : own ? 'かえる' : cost ? `${cost}コイン` : '無料'}</small></button>`; }).join('')}</div></div>`;
+  show('petscr');
+}
+$('#petscr').addEventListener('click', e => {
+  const b = e.target.closest('[data-pt]'); if (!b) return;
+  const v = b.dataset.pt, p = PET();
+  if (v === 'back'){ sfx('tap'); renderTitle(); return; }
+  if (v === 'pat'){ sfx('pop'); const h = elm('<b class="pethe">♥</b>'); b.append(h); setTimeout(() => h.remove(), 800); return; }
+  if (!p.own.includes(v)){
+    const cost = p.own.length ? 500 : 0;
+    if (WALLET.get() < cost){ sfx('nope'); toastMsg('コインが足りない'); return; }
+    WALLET.add(-cost); p.own.push(v); sfx('star');
+  } else sfx('tap');
+  p.k = v; LSJ.set('nk:pet', p); renderPet(); checkAch();
+});
+
+/* ---------- 称号・実績 ---------- */
+const ST2 = () => Object.assign({stages:0, served:0, big:0, chop:0, mix:0, wash:0, deco:0, minis:0, shops:[], multi:0, boss:0, course:0, team:0}, LSJ.get('nk:st2', {}));
+const ACH = [
+  {id:'s1', t:'見習いコック', d:'料理を1皿出す', v:s => s.served, n:1},
+  {id:'s50', t:'なかよしコック', d:'料理を50皿出す', v:s => s.served, n:50},
+  {id:'s200', t:'ベテランコック', d:'料理を200皿出す', v:s => s.served, n:200},
+  {id:'s500', t:'名人コック', d:'料理を500皿出す', v:s => s.served, n:500},
+  {id:'s1000', t:'伝説のコック', d:'料理を1000皿出す', v:s => s.served, n:1000},
+  {id:'g10', t:'がんばり屋', d:'ステージを10回クリア', v:s => s.stages, n:10},
+  {id:'g50', t:'ステージマスター', d:'ステージを50回クリア', v:s => s.stages, n:50},
+  {id:'b10', t:'大成功の達人', d:'大成功を10回', v:s => s.big, n:10},
+  {id:'c500', t:'連打名人', d:'500回切る', v:s => s.chop, n:500},
+  {id:'m200', t:'ぐるぐる名人', d:'200回混ぜる', v:s => s.mix, n:200},
+  {id:'w100', t:'お皿洗い名人', d:'100枚洗う', v:s => s.wash, n:100},
+  {id:'d100', t:'飾りの芸術家', d:'100回飾る', v:s => s.deco, n:100},
+  {id:'mg20', t:'ミニゲーム好き', d:'ミニゲームを20回', v:s => s.minis, n:20},
+  {id:'sh5', t:'食べ歩き', d:'5つのお店で遊ぶ', v:s => s.shops.length, n:5},
+  {id:'sh10', t:'全店制覇', d:'10のお店で遊ぶ', v:s => s.shops.length, n:10},
+  {id:'mt5', t:'なかよしチーム', d:'みんなで5回クリア', v:s => s.multi, n:5},
+  {id:'bs5', t:'団体さんおもてなし', d:'団体のお客を5回笑顔に', v:s => s.boss, n:5},
+  {id:'co5', t:'コースの達人', d:'コース料理を5回出しきる', v:s => s.course, n:5},
+  {id:'tm50', t:'息ぴったり', d:'協力ボーナスを50回', v:s => s.team, n:50},
+  {id:'bk50', t:'料理博士', d:'図鑑を50品', v:() => Object.keys(BOOK()).filter(k => !k.startsWith('boss:')).length, n:50},
+  {id:'bk150', t:'料理大博士', d:'図鑑を150品', v:() => Object.keys(BOOK()).filter(k => !k.startsWith('boss:')).length, n:150},
+  {id:'st50', t:'★コレクター', d:'★を50個', v:() => totalStars(), n:50},
+  {id:'st150', t:'★マスター', d:'★を150個', v:() => totalStars(), n:150},
+  {id:'pet5', t:'ペット大好き', d:'ペットをレベル5に', v:() => { const p = PET(); return p.k ? petLv(p.xp) : 0; }, n:5},
+  {id:'int5', t:'インテリア上手', d:'内装を5つ買う', v:() => INT().own.length, n:5},
+  {id:'up10', t:'道具マニア', d:'強化を合計10レベル', v:() => Object.values(UP()).reduce((a, b) => a + b, 0), n:10},
+  {id:'wear20', t:'おしゃれさん', d:'帽子と服を合わせて20種類解放', v:() => HATS.filter(h => h.need <= totalStars()).length + CLOTHES.filter(h => h.need <= totalStars()).length, n:20}
+];
+let lastAch = [];
+function checkAch(){
+  const got = LSJ.get('nk:ach', {}), s = ST2(), fresh = [];
+  ACH.forEach(a => { if (!got[a.id] && a.v(s) >= a.n){ got[a.id] = Date.now(); fresh.push(a); } });
+  if (fresh.length){ LSJ.set('nk:ach', got); fresh.forEach(a => banner(`称号「${a.t}」`, 'small ach')); }
+  return fresh;
+}
+const _recordResult5 = recordResult;
+recordResult = function(r){
+  const un = _recordResult5(r);
+  const s = ST2(), me = (r.stats || {})[PID] || {};
+  s.stages++; s.served += r.served; if (r.stars >= 3) s.big++;
+  s.chop += me.cut || 0; s.mix += me.mix || 0; s.wash += me.wash || 0; s.deco += me.deco || 0;
+  if (!s.shops.includes(r.shop)) s.shops.push(r.shop);
+  if ((r.crew || 1) >= 2) s.multi++;
+  s.boss += r.bossDone || 0; s.course += r.courseDone || 0; s.team += r.team || 0;
+  LSJ.set('nk:st2', s);
+  const p = PET(); if (p.k){ p.xp += r.served; LSJ.set('nk:pet', p); const lv = petLv(p.xp); if (lastGain && lv > 1){ const bonus = Math.round(lastGain.coins * lv / 100); WALLET.add(bonus); lastGain.coins += bonus; } }
+  lastAch = checkAch();
+  return un;
+};
+const _miniEnd5 = miniEnd;
+miniEnd = function(g, score){ const s = ST2(); s.minis++; LSJ.set('nk:st2', s); _miniEnd5(g, score); checkAch(); };
+function renderAch(){
+  const got = LSJ.get('nk:ach', {}), s = ST2();
+  $('#achscr').innerHTML = `<div class="topbar"><button class="btn round" data-ac="back" aria-label="戻る"><span class="ic mono">${ICON.back()}</span></button><h2>称号・実績</h2><span class="starcount">${Object.keys(got).length}/${ACH.length}</span></div>
+    <div class="achlist">${ACH.map(a => { const v = Math.min(a.n, a.v(s)), ok = !!got[a.id], on = ME.title === a.t;
+      return `<div class="ach ${ok ? 'ok' : ''} ${on ? 'on' : ''}"><div class="at"><b>${esc(a.t)}</b><small>${esc(a.d)}</small><div class="petbar"><i style="width:${v / a.n * 100}%"></i></div></div>
+        ${ok ? `<button class="btn sm ${on ? 'green' : ''}" data-ac="${a.id}">${on ? '使用中' : '称号にする'}</button>` : `<span class="prog">${v}/${a.n}</span>`}</div>`; }).join('')}</div>`;
+  show('achscr');
+}
+$('#achscr').addEventListener('click', e => {
+  const b = e.target.closest('[data-ac]'); if (!b) return; sfx('tap');
+  if (b.dataset.ac === 'back') return renderTitle();
+  const a = ACH.find(x => x.id === b.dataset.ac); ME.title = ME.title === a.t ? '' : a.t; saveMe(); renderAch();
+});
+
+/* ---------- タイトル・結果・HUD に表示 ---------- */
+const _renderTitle5 = renderTitle;
+renderTitle = function(){
+  _renderTitle5(); applyInterior();
+  const tb = $('#title .tbtns');
+  if (tb && !$('[data-x="int"]', tb)) tb.append(elm(`<button class="btn" data-x="int"><span class="ic">${DECOR[0].svg()}</span>内装</button>`), elm(`<button class="btn" data-x="pet"><span class="ic">${animalFace(PET().k || 'neko', 'happy')}</span>ペット</button>`), elm(`<button class="btn" data-x="ach"><span class="ic">${ICON.star()}</span>称号<small>${Object.keys(LSJ.get('nk:ach', {})).length}/${ACH.length}</small></button>`));
+  const me = $('#title .title-me'); if (me){ if (ME.title) $('b', me).insertAdjacentHTML('afterend', `<small class="mytitle">${esc(ME.title)}</small>`); me.insertAdjacentHTML('beforeend', petHTML()); }
+};
+$('#title').addEventListener('click', e => { const b = e.target.closest('[data-x="int"],[data-x="pet"],[data-x="ach"],[data-pet]'); if (!b) return; sfx('tap'); const x = b.dataset.x || 'pet'; if (x === 'int') renderInterior(); if (x === 'pet') renderPet(); if (x === 'ach') renderAch(); });
+const _showResult5 = showResult;
+showResult = function(){
+  _showResult5();
+  const g = $('#ov .gain'); if (g && lastAch.length && !$('.achp', g)) lastAch.forEach(a => g.insertAdjacentHTML('beforeend', `<span class="pill achp">称号「${esc(a.t)}」</span>`));
+};
+const _renderPlay5 = renderPlay;
+renderPlay = function(){ _renderPlay5(); const hud = $('#hud'); if (hud && PET().k && !$('.pet', hud)) hud.insertAdjacentHTML('afterbegin', petHTML(true)); };
+if (curScreen === 'title') renderTitle();
 
 </script>
 </body>
