@@ -2929,6 +2929,136 @@ SHOPS.push({id:'yoshoku', name:'洋食屋', cooker:'stove', cookName:'フライ�
     {id:'y_plate', name:'洋食プレート', comps:['patty', 'demi', 'ebi', 'gohan']}]});
 
 /* =====================================================================
+   メニュー追加（その9）：全部のお店に5品
+   ===================================================================== */
+const LETTUCE_W = `<path d="M10 34 c4 -3 7 3 11 0 c4 -3 7 3 11 0 c4 -3 7 3 11 0 c4 -3 7 3 11 0" fill="none" stroke="#5fb447" stroke-width="4" stroke-linecap="round"/>`;
+const TOMATO_R = `<rect x="16" y="29" width="32" height="4" rx="2" fill="#f0473f" ${LT}/>`;
+const CHEESE_S = `<path d="M12 34 h40 l-6 6 l-4 -3 l-6 5 l-5 -4 l-6 5 l-4 -4 z" fill="#ffd34d" ${LT}/>`;
+const EGG_S = `<ellipse cx="32" cy="33" rx="14" ry="3.6" fill="#fffdf6" ${LT}/><ellipse cx="32" cy="33" rx="5" ry="2.4" fill="#ffb02e"/>`;
+const BACON_S = `<path d="M12 33 c4 -3 7 3 10 0 c4 -3 7 3 10 0 c4 -3 7 3 10 0 c3 -2 6 1 8 0" fill="none" stroke="#b8573a" stroke-width="3.4" stroke-linecap="round"/>`;
+const chickenB = s => svg(`${shadow(32, 57, 24)}${burger(s).replace('fill="#8a4b2f"', 'fill="#e0a046"')}`);
+const plain = s => svg(`${shadow(32, 57, 24)}${burger(s)}`);
+
+/* パン屋 */
+D.hamcheesepan = () => bread('#e39a45', [['ham', 26, 34], ['cheese', 38, 34]]);
+D.baconeggpan = () => bread('#e39a45', [['bacon', 26, 34], ['egg', 38, 34]]);
+D.creamcrois = () => svg(`${shadow(32, 56, 26)}${plate()}<g transform="translate(3 3) scale(.9)">${inner(A.crois_ready)}</g>${tp.whip(32, 32)}`);
+D.tamacheesetoast = () => svg(`${shadow(32, 56, 26)}${plate()}${sandwich(['#ffd84a', '#ffd34d'])}`);
+D.chococreampan = () => bread('#8a5236', [['whip', 26, 32], ['choco', 38, 33]]);
+/* ラーメン屋 */
+D.r_misonori = () => ramen([['nori', 22, 29], ['nori', 30, 27], ['negi', 42, 31]], '#c98a3c');
+D.r_misotama = () => ramen([['egg', 26, 30], ['egg', 40, 30]], '#c98a3c');
+D.r_menmanegi = () => ramen([['menma', 24, 30], ['negi', 34, 31], ['menma', 42, 29]]);
+D.r_misowakamecorn = () => ramen([['wakame', 24, 30], ['corn', 34, 30], ['corn', 38, 32], ['wakame', 44, 31]], '#c98a3c');
+D.r_moyacorn = () => ramen([['moyashi', 26, 28], ['corn', 36, 31], ['corn', 40, 29], ['corn', 44, 32]]);
+/* すし屋 */
+D.takonegi = () => svg(`${shadow(32, 57, 26)}${geta()}<g transform="translate(-10 0) scale(.7) translate(10 16)">${nigiri('#e0485a', '#fff0f2')}</g><g transform="translate(14 0) scale(.7) translate(10 16)">${nigiri('#e0485a', '#fff0f2')}</g>${tp.negi(22, 30)}${tp.negi(46, 30)}`);
+D.maguroikuradon = () => donburi([['maguro', 26, 30], ['ikura', 38, 31], ['maguro', 44, 33]]);
+D.salmontamadon = () => donburi([['salmon', 26, 30], ['egg2', 36, 31], ['salmon', 44, 33]]);
+D.hotatenegi = () => gunkan((x, y) => tp.hotate(x, y) + tp.negi(x + 2, y - 2));
+D.uminosachidon = () => donburi([['ebi', 22, 30], ['hotate', 32, 29], ['ikura', 40, 31], ['ebi', 46, 33]]);
+/* ピザ屋 */
+D.z_corntsauce = () => pizza([['corn', 24, 36], ['corn', 32, 33], ['corn', 40, 37], ['corn', 30, 41], ['corn', 38, 42]]);
+D.z_hamtomato = () => pizza([['ham', 24, 36], ['tomato', 34, 34], ['ham', 40, 40], ['tomato', 28, 42]]);
+D.z_olivetomato = () => pizza([['olive', 24, 36], ['tomato', 32, 34], ['olive', 40, 38], ['tomato', 30, 42]]);
+D.z_hawaiicheese = () => pizza([['pine', 22, 37], ['ham', 32, 33], ['cheese', 40, 38], ['pine', 30, 42]]);
+D.z_kinokocorn = () => pizza([['kinoko', 24, 37], ['corn', 32, 33], ['kinoko', 40, 38], ['cheese', 32, 42]]);
+/* ケーキ屋 */
+D.cheesecookie = () => svg(`${shadow(32, 56, 26)}${plate()}${onPlate(A.cookie_ready, [[21, 48, .5], [43, 48, .5], [32, 43, .56]])}${tp.cheese(22, 37)}${tp.cheese(43, 37)}${tp.cheese(32, 31)}`);
+D.cheesekuri = () => svg(`${shadow(32, 56, 26)}${plate()}<g transform="translate(0 -2)">${cakeSlice('#fff3c8', '#ffe9a0', tp.kuri(30, 21) + tp.kuri(40, 18))}</g>`);
+D.matchacream = () => svg(`${shadow(32, 56, 26)}${plate()}<g transform="translate(0 -2)">${cakeSlice('#a8d07a', '#fff', tp.whip(28, 23) + tp.whip(40, 20))}</g>`);
+D.bananacookie = () => svg(`${shadow(32, 56, 26)}${plate()}${onPlate(A.cookie_ready, [[21, 48, .5], [43, 48, .5], [32, 43, .56]])}${tp.banana(22, 37)}${tp.banana(43, 37)}${tp.banana(32, 31)}`);
+D.ichigochococake = () => svg(`${shadow(32, 56, 26)}${plate()}<g transform="translate(0 -2)">${cakeSlice('#8a5236', '#fff', berry(30, 18) + tp.choco(42, 20))}</g>`);
+/* カレー屋 */
+D.c_corntama = () => curry([['corn', 36, 36], ['egg', 42, 37], ['corn', 46, 40]]);
+D.c_nasuhoren = () => curry([['nasu', 36, 36], ['horen', 44, 37], ['nasu', 40, 41]]);
+D.c_hamburgnasu = () => curry([['patty', 40, 37], ['nasu', 46, 41]]);
+D.c_ebihoren = () => curry([['ebi', 36, 36], ['horen', 44, 37], ['ebi', 42, 41]]);
+D.c_corncutlet = () => curry([['katsu', 40, 35], ['corn', 34, 41], ['corn', 46, 41]]);
+/* バーガー屋 */
+D.chickenveg = () => chickenB(LETTUCE_W + TOMATO_R);
+D.ebiveg = () => svg(`${shadow(32, 57, 24)}${burger(LETTUCE_W + TOMATO_R).replace('fill="#8a4b2f"', 'fill="#e8a05a"')}`);
+D.eggcheeseburger = () => plain(CHEESE_S + EGG_S);
+D.chickenonionset = () => svg(`${shadow(32, 56, 26)}${plate()}<g transform="translate(-4 2) scale(.7)">${inner(A.chicken_ready || A.chicken)}</g><g transform="translate(22 8) scale(.6)">${inner(A.onion_ready || A.onion)}</g>`);
+D.bltburger = () => svg(`${shadow(32, 57, 24)}${burger(LETTUCE_W + TOMATO_R + BACON_S).replace('<ellipse cx="32" cy="38" rx="22" ry="5.5" fill="#8a4b2f"', '<ellipse cx="32" cy="38" rx="22" ry="5.5" fill="#e58f3c"')}`);
+/* パンケーキ屋 */
+D.p_chocobanana = () => pancakes([['choco', 24, 28], ['banana', 32, 26], ['choco', 40, 28]]);
+D.p_ichigobutter = () => pancakes([['butter', 32, 26], ['berry', 22, 29], ['berry', 42, 29]]);
+D.p_honeycream = () => pancakes([['whip', 30, 26], ['honey', 40, 31]]);
+D.p_berryberry = () => pancakes([['berry', 24, 28], ['blue', 32, 26], ['berry', 40, 28], ['blue', 36, 31]]);
+D.p_momoichigo = () => pancakes([['momo', 24, 28], ['berry', 34, 26], ['momo', 42, 29]]);
+/* たこ焼き屋 */
+D.t_takoebi = () => takoyaki([['tako', 22, 31], ['ebi', 32, 29], ['tako', 42, 31]]);
+D.t_cornnegi = () => takoyaki([['corn', 22, 31], ['negi', 32, 29], ['corn', 42, 31]]);
+D.t_ikatenkasu = () => takoyaki([['ika', 24, 31], ['tenkasu', 34, 29], ['ika', 42, 31]]);
+D.t_ebicorn = () => takoyaki([['ebi', 24, 31], ['corn', 32, 29], ['ebi', 42, 31]]);
+D.t_takomochi = () => takoyaki([['tako', 24, 31], ['mochi', 34, 29], ['tako', 42, 31]]);
+/* ぎょうざ屋 */
+D.g_gyozaharumaki = () => svg(`${shadow(32, 56, 28)}${plate(28)}${gz(18, 46)}${gz(30, 46)}<g transform="translate(28 14) scale(.55)">${inner(A.harumaki_ready)}</g>`);
+D.g_kyabetsuchahan = () => chahan([['lettuce', 28, 34], ['egg2', 38, 36]]);
+D.g_moyaninisoup = () => svg(`${shadow(32, 57, 26)}<path d="M5 30 h54 c0 14 -12 24 -27 24 c-15 0 -27 -10 -27 -24z" fill="#fff" ${L}/><ellipse cx="32" cy="30" rx="27" ry="8.5" fill="#f3e2b8" ${L}/>${put([['moyashi', 26, 29], ['nira', 36, 30], ['moyashi', 44, 30]])}`);
+D.g_mabotofu = () => svg(`${shadow(32, 56, 26)}${plate()}<ellipse cx="32" cy="40" rx="18" ry="8" fill="#d9442b" ${L}/>${put([['tofu', 26, 38], ['tofu', 36, 37], ['tofu', 32, 42]])}`);
+D.g_ebiniratama = () => svg(`${shadow(32, 56, 26)}${plate()}<path d="M12 42 c-2 -8 6 -10 10 -8 c0 -6 8 -8 12 -4 c4 -5 12 -2 12 3 c6 0 8 8 2 10 c-6 4 -30 4 -36 -1z" fill="#ffd84a" ${L}/>${put([['ebi', 26, 36], ['nira', 34, 38], ['ebi', 40, 35]])}`);
+/* うどん・そば屋 */
+D.s_negi = () => menBowl([['negi', 22, 29], ['negi', 32, 31], ['negi', 42, 29]], true);
+D.u_wakamekitsune = () => menBowl([['age', 28, 29], ['wakame', 40, 30]]);
+D.s_tentanuki = () => menBowl([['ebiten', 28, 28], ['tenkasu', 42, 31]], true);
+D.us_tsukimigohan = () => donburi([['egg', 32, 30], ['negi', 22, 31], ['negi', 42, 32]]);
+D.u_okame = () => menBowl([['kamaboko', 24, 30], ['wakame', 34, 29], ['kamaboko', 44, 31]]);
+/* クレープ屋 */
+D.cr_cream = () => crepe([['whip', 26, 22], ['whip', 38, 21]]);
+D.cr_choco = () => crepe([['choco', 28, 22], ['choco', 38, 21]], '#8a5236');
+D.cr_custardchoco = () => crepe([['custard', 26, 22], ['choco', 36, 20], ['choco', 42, 24]], '#ffe9a0');
+D.cr_tunacheeselettuce = () => crepe([['tuna', 24, 22], ['cheese', 33, 20], ['lettuce', 42, 23]], '#e6f5d2');
+D.cr_mangobanana = () => crepe([['mango', 24, 22], ['banana', 33, 20], ['mango', 42, 23]]);
+/* 洋食屋 */
+D.y_ebicream = () => pastaPlate('#fff6d8', [['ebi', 26, 37], ['ebi', 38, 36]]);
+D.y_kinokotomato = () => pastaPlate('#e0473a', [['kinoko', 26, 37], ['kinoko', 38, 36]]);
+D.y_broccolidoria = () => gratin('#fff3c8', [['broccoli', 26, 38], ['broccoli', 38, 39]]);
+D.y_onyasaiburg = () => hambPlate('#6b3a22', [['broccoli', 40, 44], ['broccoli', 46, 41]]);
+D.y_baconnapolitan = () => pastaPlate('#e0473a', [['bacon', 26, 37], ['onion', 36, 36], ['bacon', 40, 39]]);
+
+addMenu('pan', [], [{id:'hamcheesepan', name:'ハムチーズパン', comps:['kiji', 'ham', 'cheese']}, {id:'baconeggpan', name:'ベーコンエッグパン', comps:['kiji', 'bacon', 'yudetama']},
+  {id:'creamcrois', name:'クリームクロワッサン', comps:['crois', 'cream']}, {id:'tamacheesetoast', name:'たまごチーズトースト', comps:['shokupan', 'yudetama', 'cheese']},
+  {id:'chococreampan', name:'チョコクリームパン', comps:['kiji', 'choco', 'cream']}]);
+addMenu('ramen', [], [{id:'r_misonori', name:'みそのりラーメン', comps:['men', 'miso', 'nori']}, {id:'r_misotama', name:'みそたまごラーメン', comps:['men', 'miso', 'yudetama']},
+  {id:'r_menmanegi', name:'メンマねぎラーメン', comps:['men', 'soup', 'menma', 'negi']}, {id:'r_misowakamecorn', name:'わかめコーンみそ', comps:['men', 'miso', 'wakame', 'corn']},
+  {id:'r_moyacorn', name:'もやしコーンラーメン', comps:['men', 'soup', 'moyashi', 'corn']}]);
+addMenu('sushi', [], [{id:'takonegi', name:'たこねぎにぎり', comps:['kome', 'tako', 'negi']}, {id:'maguroikuradon', name:'まぐろいくら丼', comps:['kome', 'maguro', 'ikura']},
+  {id:'salmontamadon', name:'サーモンたまご丼', comps:['kome', 'salmon', 'tamago']}, {id:'hotatenegi', name:'ほたてねぎ軍艦', comps:['nori', 'kome', 'hotate', 'negi']},
+  {id:'uminosachidon', name:'海の幸丼', comps:['kome', 'ebi', 'hotate', 'ikura']}]);
+addMenu('pizza', [], [{id:'z_corntsauce', name:'コーンピザ', comps:['pdough', 'tsauce', 'corn']}, {id:'z_hamtomato', name:'ハムトマトピザ', comps:['pdough', 'ham', 'tomato']},
+  {id:'z_olivetomato', name:'オリーブトマトピザ', comps:['pdough', 'olive', 'tomato']}, {id:'z_hawaiicheese', name:'ハワイアンチーズ', comps:['pdough', 'pine', 'ham', 'cheese']},
+  {id:'z_kinokocorn', name:'きのこコーンピザ', comps:['pdough', 'kinoko', 'corn', 'cheese']}]);
+addMenu('cake', [], [{id:'cheesecookie', name:'チーズクッキー', comps:['cookie', 'cheese']}, {id:'cheesekuri', name:'チーズくりケーキ', comps:['sponge', 'cheese', 'kuri']},
+  {id:'matchacream', name:'抹茶クリームケーキ', comps:['sponge', 'cream', 'matcha']}, {id:'bananacookie', name:'バナナクッキー', comps:['cookie', 'banana']},
+  {id:'ichigochococake', name:'いちごチョコケーキ', comps:['sponge', 'cream', 'ichigo', 'choco']}]);
+addMenu('curry', [], [{id:'c_corntama', name:'コーンたまごカレー', comps:['gohan', 'roux', 'corn', 'yudetama']}, {id:'c_nasuhoren', name:'なすほうれん草カレー', comps:['gohan', 'roux', 'nasu', 'horen']},
+  {id:'c_hamburgnasu', name:'ハンバーグなすカレー', comps:['gohan', 'roux', 'patty', 'nasu']}, {id:'c_ebihoren', name:'えびほうれん草カレー', comps:['gohan', 'roux', 'ebi', 'horen']},
+  {id:'c_corncutlet', name:'コーンカツカレー', comps:['gohan', 'roux', 'katsu', 'corn']}]);
+addMenu('burger', [], [{id:'chickenveg', name:'チキン野菜バーガー', comps:['bun', 'chicken', 'lettuce', 'tomato']}, {id:'ebiveg', name:'えび野菜バーガー', comps:['bun', 'ebi', 'lettuce', 'tomato']},
+  {id:'eggcheeseburger', name:'たまごチーズバーガー', comps:['bun', 'patty', 'yudetama', 'cheese']}, {id:'chickenonionset', name:'チキン＆オニオン', comps:['chicken', 'onion']},
+  {id:'bltburger', name:'BLTバーガー', comps:['bun', 'bacon', 'lettuce', 'tomato']}]);
+addMenu('pancake', [], [{id:'p_chocobanana', name:'チョコバナナ', comps:['pcdough', 'choco', 'banana']}, {id:'p_ichigobutter', name:'いちごバター', comps:['pcdough', 'butter', 'ichigo']},
+  {id:'p_honeycream', name:'ハニークリーム', comps:['pcdough', 'cream', 'honey']}, {id:'p_berryberry', name:'ベリーベリー', comps:['pcdough', 'blueberry', 'ichigo']},
+  {id:'p_momoichigo', name:'ももいちご', comps:['pcdough', 'momo', 'ichigo']}]);
+addMenu('tako', [], [{id:'t_takoebi', name:'たこえび焼き', comps:['tdough', 'tako', 'ebi']}, {id:'t_cornnegi', name:'コーンねぎ焼き', comps:['tdough', 'corn', 'negi']},
+  {id:'t_ikatenkasu', name:'いか天かす焼き', comps:['tdough', 'ika', 'tenkasu']}, {id:'t_ebicorn', name:'えびコーン焼き', comps:['tdough', 'ebi', 'corn']},
+  {id:'t_takomochi', name:'たこもち焼き', comps:['tdough', 'tako', 'mochi']}]);
+addMenu('gyoza', [], [{id:'g_gyozaharumaki', name:'ぎょうざ春巻きセット', comps:['gyoza', 'harumaki']}, {id:'g_kyabetsuchahan', name:'キャベツチャーハン', comps:['gohan', 'tokitama', 'kyabetsu']},
+  {id:'g_moyaninisoup', name:'もやしにらスープ', comps:['soup', 'moyashi', 'nira']}, {id:'g_mabotofu', name:'マーボー豆腐', comps:['tofu', 'tsauce']},
+  {id:'g_ebiniratama', name:'えびにら玉', comps:['ebi', 'nira', 'tokitama']}]);
+addMenu('udon', [], [{id:'s_negi', name:'ねぎそば', comps:['soba', 'dashi', 'negi']}, {id:'u_wakamekitsune', name:'わかめきつねうどん', comps:['udon', 'dashi', 'wakame', 'aburaage']},
+  {id:'s_tentanuki', name:'天たぬきそば', comps:['soba', 'dashi', 'ebiten', 'tenkasu']}, {id:'us_tsukimigohan', name:'月見ごはん', comps:['gohan', 'yudetama', 'negi']},
+  {id:'u_okame', name:'おかめうどん', comps:['udon', 'dashi', 'kamaboko', 'wakame']}]);
+addMenu('crepe', [], [{id:'cr_cream', name:'生クリーム', comps:['cdough', 'cream']}, {id:'cr_choco', name:'チョコ', comps:['cdough', 'choco']},
+  {id:'cr_custardchoco', name:'カスタードチョコ', comps:['cdough', 'custard', 'choco']}, {id:'cr_tunacheeselettuce', name:'ツナチーズレタス', comps:['cdough', 'tuna', 'cheese', 'lettuce']},
+  {id:'cr_mangobanana', name:'マンゴーバナナ', comps:['cdough', 'mango', 'banana']}]);
+addMenu('yoshoku', [], [{id:'y_ebicream', name:'えびクリームパスタ', comps:['pasta', 'white', 'ebi']}, {id:'y_kinokotomato', name:'きのこトマトパスタ', comps:['pasta', 'tsauce', 'kinoko']},
+  {id:'y_broccolidoria', name:'ブロッコリードリア', comps:['gohan', 'white', 'broccoli']}, {id:'y_onyasaiburg', name:'温野菜ハンバーグ', comps:['patty', 'demi', 'broccoli']},
+  {id:'y_baconnapolitan', name:'ベーコンナポリタン', comps:['pasta', 'ketchup', 'onion', 'bacon']}]);
+
+/* =====================================================================
    ゲームのしくみ（ホストの端末だけが進めます。ほかの端末は結果を表示します）
    ===================================================================== */
 const BURN = 9000;          // できあがりから こげるまで
