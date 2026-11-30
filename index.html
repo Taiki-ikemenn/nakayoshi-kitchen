@@ -1598,6 +1598,106 @@ body.s-reduce-motion #seasonBox b{display:none}
 .verbar{top:auto;bottom:calc(12px + env(safe-area-inset-bottom));max-width:94vw;white-space:nowrap}.verbar span{overflow:hidden;text-overflow:ellipsis}
 @media (max-width:500px){ .verbar{font-size:12px;padding-left:10px} }
 .admwrap .seg.sm{flex-wrap:wrap}
+.admload{font-size:11px;color:var(--sub);text-align:center;padding:2px 0}
+/* ---------- 絵のスタンプ ---------- */
+#stampMenu.stmenu2{display:flex;flex-direction:column;gap:6px;max-width:min(360px,92vw)}
+.stmenu2 .stw{display:flex;flex-wrap:wrap;gap:4px}.stmenu2 .stp{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.stmenu2 .stp button{padding:2px;border-radius:10px;background:#fff;border:1px solid var(--line)}.stmenu2 .stp i{display:block;width:100%;aspect-ratio:1}.stmenu2 .stp i svg{width:100%;height:100%}
+.stamp.pic .stpic{display:block;width:56px;height:56px}.stamp.pic .stpic svg{width:100%;height:100%}
+/* ---------- 写真のスタンプ・文字 ---------- */
+.phst{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:4px}.phst button{border:1px solid var(--line);background:var(--card2);border-radius:10px;padding:3px}.phst i{display:block;aspect-ratio:1}.phst i svg{width:100%;height:100%}
+.phtx{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.phtx input{flex:1;min-width:140px}
+.phcol{display:flex;gap:4px}.phcol button{width:26px;height:26px;border-radius:50%;background:var(--c);border:2px solid var(--line)}.phcol button.on{box-shadow:0 0 0 3px #4fa3ff}
+.seg.wrap{flex-wrap:wrap}.phsel{background:#eef6ff;border-radius:10px;padding:6px}
+#phf [data-phs]{cursor:grab}
+.trpick button.fav{box-shadow:inset 0 0 0 2px #ff9db0}
+/* ---------- お客さん図鑑 ---------- */
+.cuwrap{flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;padding:4px max(3vw,14px) 10px;align-content:start}
+.cuc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}
+.cuc > i{width:72px;height:72px;display:block}.cuc > i svg{width:100%;height:100%}.cuc.no{opacity:.6}.cuc .sil svg{filter:brightness(0) opacity(.25)}
+.cuc b{font-size:16px}.cuc small{font-size:11px;color:var(--sub)}.cuc .hearts em{font-style:normal;color:#e6dccd;font-size:14px}.cuc .hearts em.on{color:#ff5a7a}
+.cufav{display:flex;align-items:center;gap:6px;background:var(--card2);border-radius:10px;padding:3px 8px;font-size:11px;text-align:left}.cufav i{width:36px;height:36px;display:block}.cufav i svg{width:100%;height:100%}
+.cuhint{text-align:center;margin-bottom:12px}
+/* ---------- コインを送る ---------- */
+.cgbtn{background:#fff6e0}.cgbtn .ic svg{width:16px;height:16px}.cgamt{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+/* ---------- 本物のレシピ・お気に入り ---------- */
+.rcacts{margin-left:auto;display:flex;align-items:center;gap:6px}.rcfav{border:none;background:none;font-size:22px;color:#e2456f;line-height:1;padding:2px 4px}
+.rchead{display:flex;align-items:center;gap:8px}
+.realart{width:96px;height:96px;margin:0 auto}.realart svg{width:100%;height:100%}
+.realing{list-style:none;padding:0;display:flex;flex-direction:column;gap:3px}.realing li{display:flex;align-items:center;gap:6px;font-size:14px}.realing i{width:26px;height:26px;display:block;flex:none}.realing i svg{width:100%;height:100%}
+.realnote{margin-top:8px;font-size:12px;background:#fff6e0;border-radius:10px;padding:6px 10px;line-height:1.6}
+.realov .rcbox ol{line-height:1.8;font-size:14px;text-align:left}
+/* ---------- 引っこし・スペシャルな日・おみくじ ---------- */
+.mvcode{font-size:44px;font-weight:900;letter-spacing:.12em;text-align:center;margin:6px 0}.mvqr img{width:180px;height:180px;display:block;margin:6px auto}
+.bdpick{display:flex;gap:6px}.bdpick select{font-size:16px;border:1px solid var(--line);border-radius:8px;padding:4px 6px;background:#fff}
+.bdbar{background:linear-gradient(90deg,#ff9db0,#ffd34d,#4fa3ff);color:#fff;font-weight:900;text-align:center;border-radius:999px;padding:6px 14px;margin:0 auto 8px;max-width:640px;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:9500;overflow:hidden}.confetti i{position:absolute;top:-20px;width:10px;height:14px;border-radius:2px;animation:conf 3s ease-in forwards}
+@keyframes conf{to{transform:translateY(110vh) rotate(var(--r));opacity:.8}}
+.omibox{width:120px;height:120px;margin:10px auto}.omibox svg{width:100%;height:100%}.omibox.shake{animation:omis .25s 5}@keyframes omis{25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+.omires{text-align:center;border:3px solid var(--c);border-radius:18px;padding:10px;margin:8px auto;max-width:280px}.omires b{display:block;font-size:48px;color:var(--c);line-height:1.2}.omires p{margin:4px 0 0}
+.omidish{display:flex;align-items:center;gap:10px;justify-content:center}.omidish i{width:64px;height:64px;display:block}.omidish i svg{width:100%;height:100%}
+.tbtns .btn .dot{position:absolute;right:6px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--bad)}.tbtns .btn{position:relative}
+/* ---------- ふりがな ---------- */
+ruby{ruby-position:over}rt{font-size:.5em;font-weight:700;letter-spacing:0;opacity:.85}
+body.furi-on .btn,body.furi-on .lead,body.furi-on p,body.furi-on li{line-height:1.9}
+/* ---------- クイズ大会 ---------- */
+.quizov{position:fixed;inset:0;z-index:7000;background:rgba(43,37,32,.55);display:flex;align-items:center;justify-content:center;padding:12px}
+.qzcard{background:var(--card);border-radius:22px;padding:14px 16px;width:min(720px,100%);max-height:96vh;overflow-y:auto;display:flex;flex-direction:column;gap:8px;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.qzhead{display:flex;align-items:center;justify-content:space-between;font-weight:900;color:var(--sub)}
+.qzbar{height:8px;border-radius:4px;background:#eadfcf;overflow:hidden}.qzbar em{display:block;height:100%;background:#4cc38a;transition:width .2s linear}.qzbar em.r{background:#ffd34d}
+.qzq{margin:0;text-align:center;font-size:20px}.qzart{width:110px;height:110px;margin:0 auto}.qzart svg{width:100%;height:100%}
+.qzopts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qzo{position:relative;min-height:64px;border:2px solid var(--line);background:var(--card2);border-radius:16px;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px;font-size:15px}
+.qzo i{width:42px;height:42px;display:block}.qzo i svg{width:100%;height:100%}.qzo i.dish{width:84px;height:84px}.qzo b.big{font-size:18px}
+.qzo.mine{border-color:#4fa3ff;background:#eef6ff}.qzo.ok{border-color:#4cc38a;background:#e6f6ee}.qzo.ng{opacity:.55}
+.qzwho{position:absolute;right:4px;bottom:2px;display:flex}.qzwho i{width:24px;height:24px}
+.qzscore{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.qzscore span{display:inline-flex;align-items:center;gap:3px;font-weight:900;font-size:13px;background:var(--card2);border-radius:999px;padding:1px 8px 1px 2px;opacity:.6}.qzscore span.done{opacity:1;box-shadow:0 0 0 2px #4cc38a}
+.qzscore i{width:24px;height:24px;display:block}.qzscore i svg{width:100%;height:100%}
+.qzrank{display:flex;flex-direction:column;gap:6px}.qzr{display:flex;align-items:center;gap:10px;background:var(--card2);border-radius:14px;padding:6px 12px;font-size:16px}.qzr.top{background:#fff6e0;border:2px solid #ffd34d}.qzr.me{box-shadow:0 0 0 2px #4fa3ff}
+.qzr em{font-style:normal;font-weight:900;width:24px}.qzr i{width:40px;height:40px;display:block}.qzr i svg{width:100%;height:100%}.qzr b{flex:1}.qzr span{font-weight:900}
+.qzstart{display:inline-flex;align-items:center;gap:8px;border:2px solid #4fa3ff;background:#eef6ff;border-radius:999px;padding:5px 14px;font-weight:900;font-size:13px}.qzstart i{font-style:normal;font-size:11px;color:var(--sub)}
+@media (max-width:500px){ .qzopts{grid-template-columns:1fr} .qzo{min-height:52px} }
+/* ---------- まめちしき帳 ---------- */
+.mamelist{max-height:60vh;overflow-y:auto;display:flex;flex-direction:column;gap:6px;text-align:left}
+.mm{display:flex;gap:8px;align-items:flex-start;background:var(--card2);border-radius:12px;padding:6px 10px}.mm em{font-style:normal;font-weight:900;color:#e0913a;min-width:20px}.mm p{margin:0;flex:1;font-size:14px;line-height:1.6}.mm small{font-size:10px;color:var(--sub);white-space:nowrap}.mm.no{opacity:.5}
+.mamebtn{margin-left:8px}
+/* ---------- クリエイティブ：iPhone ---------- */
+.crtools .seg{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;max-width:100%;scrollbar-width:none}
+.crtools .seg button{flex:none;white-space:nowrap}
+@media (max-width:820px), (max-height:520px){
+  #createscr .topbar{flex-wrap:wrap;gap:6px;row-gap:4px}
+  #createscr .topbar h2{font-size:18px;flex:1;min-width:0}
+  #createscr .topbar .btn.sm{font-size:11px;padding:5px 9px;min-height:0}
+  #createscr .crwrap .btabs button{min-height:36px;padding:3px 10px}
+}
+@media (max-width:820px){
+  #createscr{overflow-x:hidden}
+  .crwrap{grid-template-columns:minmax(0,1fr);overflow-y:auto;align-content:start;gap:8px}
+  .crcol{min-height:0}
+  .crpick{height:280px}
+  .crwork{min-height:140px;max-height:300px}
+  .crplate{order:-1}
+  .crcanvas{flex:none;min-height:0;width:100%;aspect-ratio:400/260}
+  .crwrap .crcol.crplate{position:sticky;top:0;z-index:3}
+}
+@media (max-height:520px) and (min-width:600px){
+  .crwrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr);overflow-y:auto;align-items:start}
+  .crcol{height:auto;min-height:0}
+  .crpick{height:calc(100dvh - 86px)}
+  .crwork{max-height:calc(100dvh - 86px)}
+  .crcanvas{flex:none;min-height:0;width:100%;aspect-ratio:400/260}
+}
+@media (max-width:820px){
+  .crwrap{display:flex;flex-direction:column}
+  .crwrap > .crcol{flex:none}
+  #createscr .topbar h2{flex:1 0 auto}
+}
+@media (max-height:520px) and (min-width:600px){
+  .crcanvas{max-height:calc(100dvh - 200px)}
+}
+@media (max-width:820px){ .crwrap .crcol.crplate{position:static} }
+@media (max-height:520px) and (min-width:600px){ .crcanvas{max-height:calc(100dvh - 236px)} .crtools{gap:2px} .crtools .seg button{padding-top:3px;padding-bottom:3px} #createscr .crcol{padding:6px} }
+.cupv{font-weight:900;font-size:16px;text-align:center;color:#4a6a8a}.cupv b{font-size:22px;color:var(--ink)}
 
 </style>
 </head>
@@ -1637,6 +1737,7 @@ body.s-reduce-motion #seasonBox b{display:none}
 <section class="screen" id="rendascr"></section>
 <section class="screen" id="adminscr"></section>
 <section class="screen" id="notescr"></section>
+<section class="screen" id="custscr"></section>
 <!-- プレイ -->
 <section class="screen" id="play">
   <div class="hud" id="hud"></div>
@@ -3236,8 +3337,8 @@ const OPT = (st, k) => { const o = st && st.opt; return o && k in o ? o[k] : hos
    b＝基本の量。数を書いていない材料は はかり 100g */
 const MEAS_DEF = {
   /* 計量カップ */
-  soup:['cup', 200, 'ml'], tsauce:['cup', 80, 'ml'], miso:['cup', 150, 'ml'], cream:['cup', 100, 'ml'], kome:['cup', 180, 'cc'],
-  tokitama:['cup', 60, 'ml'], roux:['cup', 150, 'cc'], pcdough:['cup', 120, 'ml'], tdough:['cup', 200, 'ml'], sponge:['cup', 150, 'cc'],
+  soup:['cup', 200, 'ml'], tsauce:['cup', 80, 'ml'], miso:['cup', 150, 'ml'], cream:['cup', 100, 'ml'], kome:['scale', 150, 'g'],
+  tokitama:['cup', 60, 'ml'], roux:['cup', 150, 'ml'], pcdough:['cup', 120, 'ml'], tdough:['cup', 200, 'ml'], sponge:['cup', 150, 'ml'],
   /* 計量スプーン */
   honey:['spoon', 2, '大さじ'], jam:['spoon', 2, '大さじ'], butter:['spoon', 1, '大さじ'], katsuo:['spoon', 2, '大さじ'], tenkasu:['spoon', 3, '大さじ'],
   matcha:['spoon', 2, '小さじ'], ikura:['spoon', 2, '大さじ'], corn:['spoon', 3, '大さじ'], blueberry:['spoon', 3, '大さじ'], an:['spoon', 3, '大さじ'],
@@ -4208,7 +4309,7 @@ function myStations(st, pid){
 }
 
 /* 計る材料をしぼる：粉・液体・調味料（カップ・スプーン）と、めん・ごはん・生地・チーズなど量るのが自然なものだけ */
-const MEAS_KEEP = ['kiji', 'pdough', 'men', 'udon', 'soba', 'pasta', 'gohan', 'cheese', 'choco', 'mochi'];
+const MEAS_KEEP = ['kome', 'kiji', 'pdough', 'men', 'udon', 'soba', 'pasta', 'gohan', 'cheese', 'choco', 'mochi'];
 Object.entries(ING).forEach(([c, g]) => { if (g.meas && g.meas.k === 'scale' && !MEAS_KEEP.includes(c)) delete g.meas; });
 /* =====================================================================
    天気と時間帯・NPC（お手伝い）
@@ -4331,6 +4432,59 @@ tick = function(st, now){
   }
   if (st.deliv) for (const o of st.orders) if (o.state === 'wait' && !o.dv){ o.dv = 1 + (parseInt(String(o.id).replace(/\D/g, ''), 10) || 0) % 3; ch = true; }
   gWait.forEach(id => { const o = st.orders.find(x => x.id === id); if (o && o.state === 'left'){ fx(st, 'gleft', {p:o.guest, o:o.id}); ch = true; } });
+  return ch;
+};
+
+/* =====================================================================
+   エンジン追加：クイズ大会（部屋のみんなで早押し）
+   st.quiz = {qs:[...], i, ph:'q'|'r'|'end', until, ans:{pid:{c, ms}}, score:{pid:n}, done}
+   ===================================================================== */
+const QZ_N = 10, QZ_MS = 12000, QZ_REVEAL = 3200, QZ_END = 9000;
+const qzPick = (arr, n, not = []) => { const a = arr.filter(x => !not.includes(x)), out = []; while (out.length < n && a.length) out.push(a.splice(Math.floor(Math.random() * a.length), 1)[0]); return out; };
+const qzShuffle = a => { for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function qzMake(){
+  const dishes = SHOPS.flatMap(s => s.dishes.map(d => [s.id, d])), ings = Object.keys(ING).filter(c => typeof hasArt === 'undefined' || hasArt(c));
+  const out = [], kinds = ['dishIng', 'ingName', 'dishShop', 'dishArt'];
+  for (let i = 0; i < QZ_N; i++){
+    const k = kinds[i % kinds.length], [sid, d] = dishes[Math.floor(Math.random() * dishes.length)];
+    if (k === 'dishIng'){ const ok = d.comps[Math.floor(Math.random() * d.comps.length)]; const opts = qzShuffle([ok].concat(qzPick(ings, 3, d.comps))); out.push({k, d:d.id, s:sid, o:opts, a:opts.indexOf(ok)}); }
+    else if (k === 'ingName'){ const ok = ings[Math.floor(Math.random() * ings.length)], names = new Set([ING[ok].name]); const others = qzPick(ings, 12, [ok]).filter(x => { if (names.has(ING[x].name)) return false; names.add(ING[x].name); return true; }).slice(0, 3); const opts = qzShuffle([ok].concat(others)); out.push({k, c:ok, o:opts, a:opts.indexOf(ok)}); }
+    else if (k === 'dishShop'){ const opts = qzShuffle([sid].concat(qzPick(SHOPS.map(s => s.id), 3, [sid]))); out.push({k, d:d.id, s:sid, o:opts, a:opts.indexOf(sid)}); }
+    else { const others = qzPick(dishes.filter(([s2, x]) => x.name !== d.name), 3).map(([s2, x]) => s2 + ':' + x.id); const opts = qzShuffle([sid + ':' + d.id].concat(others)); out.push({k, d:d.id, s:sid, o:opts, a:opts.indexOf(sid + ':' + d.id)}); }
+  }
+  return out;
+}
+const qzPlayers = st => Object.keys(st.players).filter(id => !st.players[id].ghost);
+const _apply4 = apply;
+apply = function(st, a, pid){
+  if (a && a.t === 'qzStart'){
+    if (pid !== st.host || st.phase === 'play' || st.phase === 'intro' || (st.quiz && !st.quiz.done)) return {ok:false};
+    st.quiz = {qs:qzMake(), i:0, ph:'q', until:st.now + QZ_MS + 2500, start:st.now + 2500, ans:{}, score:{}, done:false, id:Date.now().toString(36)};
+    fx(st, 'qz', {k:'start'}); return {ok:true};
+  }
+  if (a && a.t === 'qzAns'){
+    const q = st.quiz; if (!q || q.done || q.ph !== 'q' || a.i !== q.i || st.now < q.start || !st.players[pid]) return {ok:false};
+    if (q.ans[pid]) return {ok:false};
+    const c = a.c | 0, ms = st.now - q.start, ok = c === q.qs[q.i].a;
+    q.ans[pid] = {c, ms, ok};
+    if (ok){ const first = !Object.entries(q.ans).some(([p, v]) => p !== pid && v.ok); q.score[pid] = (q.score[pid] || 0) + 10 + Math.max(0, Math.round((QZ_MS - ms) / QZ_MS * 10)) + (first ? 5 : 0); }
+    return {ok:true};
+  }
+  if (a && a.t === 'qzStop'){ if (pid !== st.host || !st.quiz) return {ok:false}; st.quiz.done = true; st.quiz.ph = 'end'; return {ok:true}; }
+  return _apply4(st, a, pid);
+};
+const _tick4 = tick;
+tick = function(st, now){
+  let ch = _tick4(st, now);
+  const q = st.quiz; if (!q || q.done) return ch;
+  const everyone = qzPlayers(st), all = everyone.length && everyone.every(id => q.ans[id]);
+  if (q.ph === 'q' && (now >= q.until || all && now >= q.start)){ q.ph = 'r'; q.until = now + QZ_REVEAL; ch = true; }
+  else if (q.ph === 'r' && now >= q.until){
+    if (q.i + 1 >= q.qs.length){ q.ph = 'end'; q.until = now + QZ_END; fx(st, 'qz', {k:'end', id:q.id}); }
+    else { q.i++; q.ph = 'q'; q.ans = {}; q.start = now + 1200; q.until = q.start + QZ_MS; }
+    ch = true;
+  }
+  else if (q.ph === 'end' && now >= q.until){ q.done = true; ch = true; }
   return ch;
 };
 
@@ -6669,7 +6823,8 @@ function cupSVG(c, mt){
     ${ticks.join('')}
     <rect class="band" x="17" y="${y(mt.v + tolC)}" width="70" height="${y(mt.v - tolC) - y(mt.v + tolC)}" fill="rgba(91,211,154,.35)"/>
     <path d="M17 ${y(mt.v)} h70" stroke="#e2456f" stroke-width="2" stroke-dasharray="4 3"/>
-    <text x="88" y="${y(mt.v) - 3}" font-size="8" fill="#e2456f" font-weight="900" text-anchor="end">${mt.v}${mt.u}</text></svg>`;
+    <text x="88" y="${y(mt.v) - 3}" font-size="8" fill="#e2456f" font-weight="900" text-anchor="end">${mt.v}${mt.u}</text>
+    <text x="52" y="12" font-size="7" fill="#4a6a8a" font-weight="900" text-anchor="middle">単位：${mt.u}</text></svg><div class="cupv"><b>0</b>${mt.u}</div>`;
 }
 function measBody(it){
   const mt = it.mt, g = ING[it.c];
@@ -6684,7 +6839,7 @@ function measShow(el, it){
   const v = MEASV[it.id] || 0, mt = it.mt;
   if (mt.k !== 'spoon' && NET.st){ const inR = Math.abs(v - mt.v) <= measTol(NET.st, mt, PID); el.classList.toggle('inrange', inR); const tm = $('.mbody .tapme', el); if (tm && MH && MH.id === it.id){ tm.hidden = false; tm.textContent = inR ? 'ここで離す' : v > mt.v ? '入れすぎ' : '長押しのまま'; } }
   if (mt.k === 'scale'){ const d = $('.dig b', el); if (d) d.textContent = Math.round(v); const i = $('.sc-bowl .it', el); if (i) i.style.transform = `scale(${.5 + Math.min(1, v / mt.v) * .55})`; }
-  if (mt.k === 'cup'){ const q = $('.lq', el); if (q){ const h = Math.min(CUP_MAX, v) / CUP_MAX * 108; q.setAttribute('y', 128 - h); q.setAttribute('height', h); } }
+  if (mt.k === 'cup'){ const cv = $('.cupv b', el); if (cv) cv.textContent = Math.round(v); const q = $('.lq', el); if (q){ const h = Math.min(CUP_MAX, v) / CUP_MAX * 108; q.setAttribute('y', 128 - h); q.setAttribute('height', h); } }
   if (mt.k === 'spoon'){ const b = $('.cnt b', el); if (b) b.textContent = Math.round(v); }
 }
 function measRes(el, t, cls){ const r = $('.mres', el); if (!r) return; r.textContent = t; r.className = 'mres on ' + (cls || ''); clearTimeout(r._t); r._t = setTimeout(() => { r.className = 'mres'; }, 900); }
@@ -8221,7 +8376,7 @@ $('#rank').addEventListener('click', e => {
 /* =====================================================================
    バージョンと再読み込み（タイトルのメニューの下）
    ===================================================================== */
-const APP_VER = '3.30.0';
+const APP_VER = '3.31.0';
 function hardReload(){
   sfx('tap');
   /* 古い保存を使わず、いちばん新しいものを読みこむ */
@@ -8454,7 +8609,7 @@ const MAME = ['トマトは野菜として食べるけれど、植物の分け�
   'メロンパンには、メロンが入っていないことが多い。', 'クレープはフランスのおかし。', 'うどんは小麦粉、そばはそば粉で作る。', '年越しそばには「細く長く元気に」という願いがこめられている。', 'おもちは、もち米をむして、ついて作る。',
   '料理の前には、石けんで手をしっかり洗おう。', '包丁を使うときは、おさえる手を「ねこの手」にする。', '熱いなべは、なべつかみを使って持とう。', 'はちみつは、赤ちゃん（1さい未満）には食べさせない。', 'ほうれん草は、ゆでるとかさがぐっと減る。',
   'かぼちゃは、ハロウィンのランタンにも使われる。', 'もやしは、豆を暗いところで育てて作る。'];
-const mame = () => MAME[Math.floor(Math.random() * MAME.length)];
+const mame = () => { const t = MAME[Math.floor(Math.random() * MAME.length)], v = LSJ.get('nk:mameSeen', {}) || {}; if (!v[t]){ v[t] = Date.now(); LSJ.set('nk:mameSeen', v); } return t; };
 const _showIntro18 = showIntro;
 showIntro = function(){ _showIntro18(); const cd = $('#ov #cd'); if (cd) cd.insertAdjacentHTML('beforebegin', `<div class="mame"><b>まめちしき</b>${esc(mame())}</div>`); };
 const _showResult18b = showResult;
@@ -8740,6 +8895,15 @@ const HELP = [
   ['お客さんとして注文', 'みんなのお店で「見る」か「幽霊で手伝う」で入ると、プレイ中に「お客さんとして注文」ボタンが出る。食べたい料理を選ぶと、そのお店にお客として注文が入る。料理が届くとコインがもらえる（1人1つずつ）。'],
   ['デリバリーモード', '部屋のモードで「デリバリー」をONにすると、料理をお客へドラッグしたときに配達に出る。配達の人は2人（3人以上で遊ぶと3人）で、上のバーで配達中のようすが見える。距離（1〜3km）が遠いほど時間がかかる。配達の人がみんな出かけていると、帰ってくるまで待つ。'],
   ['アップデートのログ', 'タイトルのいちばん下の「アップデートのログ」で、今までに新しくなったことを全部見られる。新しくなったときは、はじめに1回だけお知らせが出る。'],
+  ['お知らせ', 'タイトルの「お知らせ」で、届いたお知らせ（写真つきもある）を全部見られる。まだ見ていない数が赤い丸で出る。'],
+  ['コインを送りあう', '「いつものメンバー」で、一緒に遊んだ人の横の「送る」からコインをプレゼントできる（1日1000コインまで）。'],
+  ['絵のスタンプ', 'ひとことのボタンに、ハート・星・顔などの絵のスタンプが19こ。部屋のみんなに出る。'],
+  ['お客さん図鑑', '料理を渡した動物のお客が図鑑に入る。渡すほど仲良しレベルが上がって、コインのプレゼント。好きな料理もわかる。'],
+  ['おみくじ', '1日1回。大吉〜末吉と今日のラッキー料理、コインがもらえる。'],
+  ['クイズ大会', '部屋の画面でホストが「クイズ大会をはじめる」。料理と材料のクイズ10問を、みんなで早押し。速く正解するほど点が高い。点の半分（最大150）がコインに。'],
+  ['本物のレシピとお気に入り', 'レシピ一覧の「おうちで作る」で、おうちで作れる2人分のレシピ（材料の量と作り方）。♡でお気に入りにすると「お気に入り」タブに集まる。'],
+  ['まめちしき帳', '見たことがある まめちしきが全部たまる。タイトルの まめちしき の「まめちしき帳」から見られる。'],
+  ['設定：ことば・スペシャルな日・引っこし', '設定のいちばん下。漢字にふりがな（またはひらがなだけ）、たんじょう日（その日はお祝い仕様とプレゼント）、データの引っこし（6けたのコードかQRでほかの端末へ）。'],
   ['毎日のごほうび', 'ログインボーナス（7日目に★1）、今日のミッション（3つ、全部で★1）、スタンプ（1日1回、7つでおまけ）、プレイ時間ボーナス（15分ごとにコイン、1時間ごとにガチャ無料券）、帰ってきたらごほうび（いない間もお店がかせぐ）。'],
   ['集める', '図鑑（作った料理）、称号（いろいろな記録）、アルバム（飾った料理・大成功・記念撮影・作った料理）、成績グラフ（コイン・笑顔・ステージ数）。'],
   ['作る', 'オリジナルメニュー（材料を選んでお店に出す）、クリエイティブ（どの材料でも自由に作って盛りつけ、レシピが自動でできる。作業台でできた物を2つ以上選んで「組み合わせる」と新しい料理になる。レシピにある組み合わせならその料理に。どの材料も100通り以上の組み合わせがあって、「組み合わせ図鑑」で集められる。新しい組み合わせは+5コイン、レシピの料理は+20コイン）、レシピ一覧（全部の料理の作り方）、記念撮影。'],
@@ -9120,7 +9284,7 @@ $('#rendascr').addEventListener('click', e => { if (e.target.closest('[data-rd="
 document.addEventListener('keydown', e => { if (curScreen === 'rendascr' && RD && (e.key === ' ' || e.key === 'Enter') && !e.repeat){ e.preventDefault(); rdTap(null, null); } });
 
 /* ---------- アップデートのログ ---------- */
-const CHANGELOG = [["3.30.0", "2026-11-30", "お知らせに写真（選ぶ・はりつけ）、運営の画面に遊んでいる人を全員表示、カスタム（コード）をパスキーで、新しいバージョンのお知らせ"], ["3.29.0", "2026-11-30", "連打チャレンジ（切ってコインをかせぐ）、みんなのお店でお客さんとして注文、運営・公式マークと運営の画面、アップデートのログ、デリバリーモード"], ["3.28.0", "2026-11-30", "お客の速さ設定、キーボードがすぐ閉じるバグ修正"], ["3.27.0", "2026-11-30", "メニュー130品追加、クリエイティブの組み合わせ"], ["3.26.0", "2026-11-30", "ヘルプとコインラッシュ"], ["3.25.0", "2026-11-30", "レシピ一覧・記念撮影・クリエイティブ（自由に料理を作る）"], ["3.24.0", "2026-11-30", "スクリーンタイム・おやすみタイマー・帰ってきたらごほうび・豆知識・季節の飾りつけ"], ["3.23.0", "2026-11-30", "見ているときも自分のコインが2倍で増える"], ["3.22.0", "2026-11-30", "プレイ時間ボーナス（15分ごとにコイン、1時間ごとにガチャ無料券）"], ["3.21.0", "2026-11-30", "タイトルにバージョンと再読み込みボタン"], ["3.20.2", "2026-11-30", "iPadでミニゲーム一覧の星が大きく出るのを修正"], ["3.20.1", "2026-11-30", "みんなのお店に出てこないのを修正（軽い公開リストに分ける・通信の準備を待つ）"], ["3.20.0", "2026-11-30", "ミニゲーム100こ（ジャンル・検索）、ランキングを見やすく"], ["3.19.0", "2026-11-30", "コインのお店（アクセサリー・持ち物・エフェクト）、ガチャ（エプロンの柄・売る・トレード）"], ["3.18.0", "2026-11-30", "設定画面（50項目）"], ["3.17.2", "2026-11-30", "カード番号を4けたに"], ["3.17.1", "2026-11-30", "ミッションの表示バグ修正、部屋の係選びの見切れ修正、お釣りをキリのいい数に、レジで端末のキーボードを使えるように"], ["3.17.0", "2026-11-30", "計る係を短く（計る材料をしぼる・計る台3つ・同じ材料はまとめて）"], ["3.16.1", "2026-11-30", "iPadで計量スプーン・渡す係が見切れるのを修正"], ["3.16.0", "2026-11-30", "オリジナルメニュー・料理アルバム・練習モード・ログインボーナス・成績グラフ"], ["3.15.0", "2026-11-30", "今日のミッション・今週のランキング・いつものメンバー（招待）・対戦"], ["3.14.0", "2026-11-30", "NPCにおまかせ・お客のリクエスト・天気と時間帯・予約のお客"], ["3.13.0", "2026-11-30", "計る係をやさしく、レジのお釣りを数字入力に"], ["3.12.0", "2026-11-30", "お店カレンダーをゲーム内に追加"], ["3.11.0", "2026-11-30", "全13店にメニューを5品ずつ追加（計65品）"], ["3.10.0", "2026-11-30", "洋食屋を追加（25品）"], ["3.9.0", "2026-11-29", "クレープ屋を追加（25品）"], ["3.8.0", "2026-11-29", "うどん・そば屋を追加（25品）"], ["3.7.0", "2026-11-29", "計る係・レジ係を追加（全9係）"], ["3.6.0", "2026-11-29", "ひとりプレイの観戦・幽霊で手伝う、自由メッセージ"], ["3.5.0", "2026-11-29", "団体を3人組に、団体なしモード、ミニゲームでも★"], ["3.4.0", "2026-11-29", "メニュー追加（ステージごとに3品ずつ）、看板メニュー、内装、看板ペット、称号・実績"], ["3.3.0", "2026-11-29", "団体のお客、コース料理、協力ボーナス、観戦・応援モード"], ["3.2.0", "2026-11-29", "モード（ゆっくり・1人ずつ・待ち時間なし）"], ["3.1.0", "2026-11-29", "帽子150種類・服150種類、ランキングの不具合修正（サーバーから読む）と10秒ごとの更新"], ["3.0.0", "2026-11-29", "強化は自分で買ったものが効く、強化14種類、ミニゲーム13種類、ミニゲームごとのランキング"], ["2.12.0", "2026-11-26", "メニュー30品追加、ミニゲーム追加（料理さがし）"], ["2.11.0", "2026-11-26", "メニュー30品・新材料10種、ミニゲーム追加（材料おぼえ・注文おぼえ）"], ["2.10.0", "2026-11-26", "メニュー30品追加、ミニゲーム追加（なぞり飾り・焼き加減ストップ）"], ["2.9.0", "2026-11-25", "メニュー30品追加、ミニゲーム追加（お皿洗い・材料キャッチ）"], ["2.8.0", "2026-11-25", "○時○分までに終わる人数、あと約○分の表示"], ["2.7.0", "2026-11-25", "お客5人モード、ミニゲーム（連打・ぐるぐる・料理クイズ）"], ["2.6.0", "2026-11-25", "お店の強化、料理図鑑、結果のハイライト、スタンプカード、季節のイベント"], ["2.5.0", "2026-11-25", "全部のお店にメニュー追加（30品）、新しい材料5つ"], ["2.4.0", "2026-11-25", "全部のお店にメニュー追加（30品）"], ["2.3.0", "2026-11-25", "全部のお店にメニュー追加（31品）"], ["2.2.0", "2026-11-24", "新しいお店6つ（ラーメン・ピザ・カレー・パンケーキ・たこ焼き・ぎょうざ）、全部のお店のメニューを7つに"], ["2.1.0", "2026-11-24", "お店が3日ごとに交代"], ["2.0.1", "2026-11-24", "夜・祭り・雪のお店をなくす"], ["2.0.0", "2026-11-24", "混ぜる係・洗う係・飾る係を追加（ぐるぐる・ゴシゴシ・なぞる）、係の自動わりあて、ステージで係が増える、ホストが係をON/OFF"], ["1.9.0", "2026-11-24", "遊び方ページ"], ["1.8.0", "2026-11-24", "通信待ちの表示、ホスト交代のお知らせ"], ["1.7.0", "2026-11-24", "今週のチャレンジ（達成で★3）"], ["1.6.0", "2026-11-24", "難しさ（やさしい・ふつう）、ガイドのON/OFF、結果に一人ひとりの活躍"], ["1.5.0", "2026-11-23", "はじめての人向けガイド（次にやることを指でさす）"], ["1.4.0", "2026-11-23", "仲間にひとこと（ありがとう・ナイス・急いで・手伝って・待って・了解）"], ["1.3.0", "2026-11-23", "急ぎのお客、ラッシュ、連続ボーナス、ステージごとの最高記録"], ["1.2.0", "2026-11-23", "iPhone表示修正、お客を増量、切る・焼くの仕事量を均等に、パン生地に切る工程"], ["1.1.0", "2026-11-23", "大人も楽しめる見た目に、ドラッグ・連打・長押しの操作に"], ["1.0.0", "2026-11-23", "はじめての公開"]];
+const CHANGELOG = [["3.31.0", "2026-11-30", "管理者パネル（名前を変更・すぐ開く）、お知らせのメニュー、コインを送りあう、絵のスタンプ、お客さん図鑑、写真にスタンプ・文字・フレーム、本物のレシピ、お気に入りメニュー、データの引っこし、ふりがなモード、スペシャルな日、おみくじ、クイズ大会、まめちしき帳"], ["3.30.0", "2026-11-30", "お知らせに写真（選ぶ・はりつけ）、管理者パネルに遊んでいる人を全員表示、カスタム（コード）をパスキーで、新しいバージョンのお知らせ"], ["3.29.0", "2026-11-30", "連打チャレンジ（切ってコインをかせぐ）、みんなのお店でお客さんとして注文、運営・公式マークと管理者パネル、アップデートのログ、デリバリーモード"], ["3.28.0", "2026-11-30", "お客の速さ設定、キーボードがすぐ閉じるバグ修正"], ["3.27.0", "2026-11-30", "メニュー130品追加、クリエイティブの組み合わせ"], ["3.26.0", "2026-11-30", "ヘルプとコインラッシュ"], ["3.25.0", "2026-11-30", "レシピ一覧・記念撮影・クリエイティブ（自由に料理を作る）"], ["3.24.0", "2026-11-30", "スクリーンタイム・おやすみタイマー・帰ってきたらごほうび・豆知識・季節の飾りつけ"], ["3.23.0", "2026-11-30", "見ているときも自分のコインが2倍で増える"], ["3.22.0", "2026-11-30", "プレイ時間ボーナス（15分ごとにコイン、1時間ごとにガチャ無料券）"], ["3.21.0", "2026-11-30", "タイトルにバージョンと再読み込みボタン"], ["3.20.2", "2026-11-30", "iPadでミニゲーム一覧の星が大きく出るのを修正"], ["3.20.1", "2026-11-30", "みんなのお店に出てこないのを修正（軽い公開リストに分ける・通信の準備を待つ）"], ["3.20.0", "2026-11-30", "ミニゲーム100こ（ジャンル・検索）、ランキングを見やすく"], ["3.19.0", "2026-11-30", "コインのお店（アクセサリー・持ち物・エフェクト）、ガチャ（エプロンの柄・売る・トレード）"], ["3.18.0", "2026-11-30", "設定画面（50項目）"], ["3.17.2", "2026-11-30", "カード番号を4けたに"], ["3.17.1", "2026-11-30", "ミッションの表示バグ修正、部屋の係選びの見切れ修正、お釣りをキリのいい数に、レジで端末のキーボードを使えるように"], ["3.17.0", "2026-11-30", "計る係を短く（計る材料をしぼる・計る台3つ・同じ材料はまとめて）"], ["3.16.1", "2026-11-30", "iPadで計量スプーン・渡す係が見切れるのを修正"], ["3.16.0", "2026-11-30", "オリジナルメニュー・料理アルバム・練習モード・ログインボーナス・成績グラフ"], ["3.15.0", "2026-11-30", "今日のミッション・今週のランキング・いつものメンバー（招待）・対戦"], ["3.14.0", "2026-11-30", "NPCにおまかせ・お客のリクエスト・天気と時間帯・予約のお客"], ["3.13.0", "2026-11-30", "計る係をやさしく、レジのお釣りを数字入力に"], ["3.12.0", "2026-11-30", "お店カレンダーをゲーム内に追加"], ["3.11.0", "2026-11-30", "全13店にメニューを5品ずつ追加（計65品）"], ["3.10.0", "2026-11-30", "洋食屋を追加（25品）"], ["3.9.0", "2026-11-29", "クレープ屋を追加（25品）"], ["3.8.0", "2026-11-29", "うどん・そば屋を追加（25品）"], ["3.7.0", "2026-11-29", "計る係・レジ係を追加（全9係）"], ["3.6.0", "2026-11-29", "ひとりプレイの観戦・幽霊で手伝う、自由メッセージ"], ["3.5.0", "2026-11-29", "団体を3人組に、団体なしモード、ミニゲームでも★"], ["3.4.0", "2026-11-29", "メニュー追加（ステージごとに3品ずつ）、看板メニュー、内装、看板ペット、称号・実績"], ["3.3.0", "2026-11-29", "団体のお客、コース料理、協力ボーナス、観戦・応援モード"], ["3.2.0", "2026-11-29", "モード（ゆっくり・1人ずつ・待ち時間なし）"], ["3.1.0", "2026-11-29", "帽子150種類・服150種類、ランキングの不具合修正（サーバーから読む）と10秒ごとの更新"], ["3.0.0", "2026-11-29", "強化は自分で買ったものが効く、強化14種類、ミニゲーム13種類、ミニゲームごとのランキング"], ["2.12.0", "2026-11-26", "メニュー30品追加、ミニゲーム追加（料理さがし）"], ["2.11.0", "2026-11-26", "メニュー30品・新材料10種、ミニゲーム追加（材料おぼえ・注文おぼえ）"], ["2.10.0", "2026-11-26", "メニュー30品追加、ミニゲーム追加（なぞり飾り・焼き加減ストップ）"], ["2.9.0", "2026-11-25", "メニュー30品追加、ミニゲーム追加（お皿洗い・材料キャッチ）"], ["2.8.0", "2026-11-25", "○時○分までに終わる人数、あと約○分の表示"], ["2.7.0", "2026-11-25", "お客5人モード、ミニゲーム（連打・ぐるぐる・料理クイズ）"], ["2.6.0", "2026-11-25", "お店の強化、料理図鑑、結果のハイライト、スタンプカード、季節のイベント"], ["2.5.0", "2026-11-25", "全部のお店にメニュー追加（30品）、新しい材料5つ"], ["2.4.0", "2026-11-25", "全部のお店にメニュー追加（30品）"], ["2.3.0", "2026-11-25", "全部のお店にメニュー追加（31品）"], ["2.2.0", "2026-11-24", "新しいお店6つ（ラーメン・ピザ・カレー・パンケーキ・たこ焼き・ぎょうざ）、全部のお店のメニューを7つに"], ["2.1.0", "2026-11-24", "お店が3日ごとに交代"], ["2.0.1", "2026-11-24", "夜・祭り・雪のお店をなくす"], ["2.0.0", "2026-11-24", "混ぜる係・洗う係・飾る係を追加（ぐるぐる・ゴシゴシ・なぞる）、係の自動わりあて、ステージで係が増える、ホストが係をON/OFF"], ["1.9.0", "2026-11-24", "遊び方ページ"], ["1.8.0", "2026-11-24", "通信待ちの表示、ホスト交代のお知らせ"], ["1.7.0", "2026-11-24", "今週のチャレンジ（達成で★3）"], ["1.6.0", "2026-11-24", "難しさ（やさしい・ふつう）、ガイドのON/OFF、結果に一人ひとりの活躍"], ["1.5.0", "2026-11-23", "はじめての人向けガイド（次にやることを指でさす）"], ["1.4.0", "2026-11-23", "仲間にひとこと（ありがとう・ナイス・急いで・手伝って・待って・了解）"], ["1.3.0", "2026-11-23", "急ぎのお客、ラッシュ、連続ボーナス、ステージごとの最高記録"], ["1.2.0", "2026-11-23", "iPhone表示修正、お客を増量、切る・焼くの仕事量を均等に、パン生地に切る工程"], ["1.1.0", "2026-11-23", "大人も楽しめる見た目に、ドラッグ・連打・長押しの操作に"], ["1.0.0", "2026-11-23", "はじめての公開"]];
 function renderLog(){
   const o = overlay(`<h3>アップデートのログ</h3><div class="lead small">いまのバージョン v${APP_VER}</div><div class="uplog">${CHANGELOG.map(([v, d, t], i) => `<div class="upl ${i === 0 ? 'new' : ''}"><div class="uplh"><b>v${esc(v)}</b><small>${esc(d.replace(/-/g, '/'))}</small>${i === 0 ? '<em>最新</em>' : ''}</div><ul>${t.split(/[、，,]/).map(x => x.trim()).filter(Boolean).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div><div class="ov-btns"><button class="btn green" data-ul="x">閉じる</button></div>`, 'logov');
   o.onclick = e => { if (e.target.closest('[data-ul]')){ sfx('tap'); closeOv(); } };
@@ -9149,9 +9313,9 @@ $('#title').addEventListener('click', e => { const b = e.target.closest('[data-x
 if (curScreen === 'title') renderTitle();
 
 /* =====================================================================
-   運営・公式マーク と 運営の画面
+   運営・公式マーク と 管理者パネル
    - ニックネーム「おれ」の人には「運営・公式」マーク
-   - 運営の画面は、最初に決める暗証番号がないと開けない
+   - 管理者パネルは、最初に決める暗証番号がないと開けない
    - 操作は Firestore の nakayoshiAdmin/{PID}（全員あては _all）に書き、各端末が読んで反映する
    - 「その他」は決まったコマンドだけ（好きなプログラムは動かせない）
    ===================================================================== */
@@ -9174,7 +9338,7 @@ new MutationObserver(ms => {
 }).observe(document.body, {childList:true, subtree:true, characterData:true});
 offiScan(document.body);
 
-/* ---------- みんなの名簿（運営の画面の一覧に使う） ---------- */
+/* ---------- みんなの名簿（管理者パネルの一覧に使う） ---------- */
 function userBeat(){
   if (!window.FBX) return;
   FBX.setDoc(FBX.doc(FBX.db, 'nakayoshiUsers', PID), {name:ME.name || '', coins:WALLET.get(), stars:totalStars(), last:Date.now(), ver:APP_VER}, {merge:true}).catch(() => {});
@@ -9240,14 +9404,21 @@ banShow();
 /* ---------- 暗証番号 ---------- */
 async function sha(s){ const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('nk-admin:' + s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
 async function admGate(){
-  if (!isOffi(ME.name)){ toastMsg('運営だけが使える'); return; }
+  if (!isOffi(ME.name)){ toastMsg('管理者だけが使える'); return; }
+  /* この端末で前に開けていれば、待たずにすぐ開く（裏で暗証番号の設定が変わっていないか確かめる） */
+  const saved0 = LSJ.get('nk:admOK', '');
+  if (saved0 && LSJ.get('nk:admCfgH', '') === saved0){
+    ADM.ok = true; ADM.cfg = LSJ.get('nk:admCfg', {}) || {}; renderAdmin();
+    whenFB().then(() => FBX.getDoc(FBX.doc(FBX.db, 'nakayoshiAdmin', '_cfg'))).then(s => { const c = s.exists() ? s.data() : {}; ADM.cfg = c; LSJ.set('nk:admCfg', c); if (c.h !== saved0){ ADM.ok = false; LSJ.set('nk:admCfgH', ''); if (curScreen === 'adminscr'){ renderTitle(); toastMsg('暗証番号が変わったので、もう一度入れて'); } } }).catch(() => {});
+    return;
+  }
   try { await whenFB(); } catch(e){ toastMsg('インターネットにつながっていない'); return; }
   let cfg = {}; try { const s = await FBX.getDoc(FBX.doc(FBX.db, 'nakayoshiAdmin', '_cfg')); cfg = s.exists() ? s.data() : {}; } catch(e){}
   const saved = LSJ.get('nk:admOK', '');
-  ADM.cfg = cfg;
+  ADM.cfg = cfg; LSJ.set('nk:admCfg', cfg); if (cfg.h) LSJ.set('nk:admCfgH', cfg.h);
   if (cfg.h && saved === cfg.h){ ADM.ok = true; renderAdmin(); return; }
   const setup = !cfg.h;
-  const o = overlay(`<h3>${OFFI_TAG} 運営の画面</h3><div class="lead small">${setup ? 'はじめに暗証番号を決める（4〜12けたの数字）。この番号を知っている人だけが運営の操作をできる。' : '暗証番号を入れる'}</div>
+  const o = overlay(`<h3>${OFFI_TAG} 管理者パネル</h3><div class="lead small">${setup ? 'はじめに暗証番号を決める（4〜12けたの数字）。この番号を知っている人だけが運営の操作をできる。' : '暗証番号を入れる'}</div>
     <input id="admPin" class="rkq admpin" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="暗証番号">${setup ? '<input id="admPin2" class="rkq admpin" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="もう一度">' : ''}
     <div class="ov-btns"><button class="btn" data-ag="x">やめる</button><button class="btn green" data-ag="ok">${setup ? '決める' : '開く'}</button></div>`);
   setTimeout(() => { const i = $('#admPin'); if (i) i.focus(); }, 50);
@@ -9257,31 +9428,35 @@ async function admGate(){
     const h = await sha(p);
     if (setup){ if (p !== ($('#admPin2').value || '').trim()){ toastMsg('2つがちがう'); return; } await FBX.setDoc(FBX.doc(FBX.db, 'nakayoshiAdmin', '_cfg'), {h, at:Date.now()}); }
     else if (h !== cfg.h){ sfx('nope'); toastMsg('暗証番号がちがう'); return; }
-    LSJ.set('nk:admOK', h); ADM.ok = true; closeOv(); renderAdmin();
+    LSJ.set('nk:admOK', h); LSJ.set('nk:admCfgH', h); if (setup){ ADM.cfg = {h}; LSJ.set('nk:admCfg', ADM.cfg); } ADM.ok = true; closeOv(); renderAdmin();
   };
   o.onclick = e => { const b = e.target.closest('[data-ag]'); if (!b) return; sfx('tap'); if (b.dataset.ag === 'x') closeOv(); else go(); };
   o.onkeydown = e => { if (e.key === 'Enter'){ e.preventDefault(); go(); } };
 }
 
-/* ---------- 運営の画面 ---------- */
+/* ---------- 管理者パネル ---------- */
 async function admLoad(){
+  ADM.loading = true; try { await whenFB(); } catch(e){ ADM.loading = false; toastMsg('インターネットにつながっていない'); return; }
   try {
     const [us, ad] = await Promise.all([FBX.getDocsFromServer(FBX.query(FBX.collection(FBX.db, 'nakayoshiUsers'), FBX.orderBy('last', 'desc'), FBX.limit(300))), FBX.getDocsFromServer(FBX.collection(FBX.db, 'nakayoshiAdmin'))]);
     const ban = {}; ad.forEach(x => { if (x.data().ban) ban[x.id] = x.data().banMsg || ''; });
     ADM.users = []; us.forEach(x => ADM.users.push(Object.assign({id:x.id, ban:x.id in ban, banMsg:ban[x.id] || ''}, x.data())));
+    admListOnly();
     await admMoreUsers(ban);
+    admListOnly(); LSJ.set('nk:admUsers', ADM.users.slice(0, 400));
   } catch(e){ toastMsg('読みこめなかった'); }
+  ADM.loading = false; admListOnly();
 }
 const agoTxt = t => { const m = Math.round((Date.now() - (t || 0)) / 60000); return m < 2 ? 'いま' : m < 60 ? `${m}分前` : m < 1440 ? `${Math.round(m / 60)}時間前` : `${Math.round(m / 1440)}日前`; };
 async function renderAdmin(reload = true){
   if (!ADM.ok) return admGate();
-  if (reload){ $('#adminscr').innerHTML = '<div class="loading">読みこみ中</div>'; show('adminscr'); await admLoad(); }
+  if (reload){ if (!ADM.users.length) ADM.users = LSJ.get('nk:admUsers', []) || []; admLoad(); }
   const u = ADM.sel && ADM.users.find(x => x.id === ADM.sel);
   const list = ADM.users.filter(x => !ADM.q || String(x.name || '').includes(ADM.q) || x.id.includes(ADM.q));
-  $('#adminscr').innerHTML = `<div class="topbar"><button class="btn round" data-ad="back" aria-label="戻る"><span class="ic mono">${ICON.back()}</span></button><h2>運営の画面</h2>${OFFI_TAG}<button class="btn sm" data-ad="reload">更新</button></div>
+  $('#adminscr').innerHTML = `<div class="topbar"><button class="btn round" data-ad="back" aria-label="戻る"><span class="ic mono">${ICON.back()}</span></button><h2>管理者パネル</h2>${OFFI_TAG}<button class="btn sm" data-ad="reload">更新</button></div>
     <div class="admwrap">
       <div class="admcol"><div class="seg sm"><button data-adt="users" class="${ADM.tab === 'users' ? 'on' : ''}">ユーザー ${ADM.users.length}</button><button data-adt="all" class="${ADM.tab === 'all' ? 'on' : ''}">全員に送る</button><button data-adt="cmd" class="${ADM.tab === 'cmd' ? 'on' : ''}">コマンド一覧</button><button data-adt="code" class="${ADM.tab === 'code' ? 'on' : ''}">カスタム（コード）</button></div>
-        ${ADM.tab === 'users' ? `<input class="rkq" id="admq" placeholder="名前・IDでさがす" value="${esc(ADM.q)}"><div class="admlist">${list.map(x => `<button class="admu ${x.id === ADM.sel ? 'on' : ''} ${x.ban ? 'ban' : ''}" data-adu="${x.id}"><b>${esc(x.name || '（名前なし）')}</b>${x.id === PID ? '<em>自分</em>' : ''}${x.ban ? '<em class="bn">停止中</em>' : ''}${x.old ? '<em class="old">古いバージョン</em>' : ''}<small>${x.old ? `${esc(x.from)}・` : `${x.coins || 0}コイン・★${x.stars || 0}・`}${agoTxt(x.last)}</small></button>`).join('') || '<div class="loading">いない</div>'}</div>`
+        ${ADM.tab === 'users' ? `<input class="rkq" id="admq" placeholder="名前・IDでさがす" value="${esc(ADM.q)}"><div class="admlist">${(ADM.loading ? '<div class="admload">最新を読みこみ中…</div>' : '') + admUserRows()}</div>`
         : ADM.tab === 'all' ? `<div class="admbox"><h4>全員にお知らせ</h4><textarea id="admAllMsg" maxlength="300" placeholder="お知らせの内容（写真をはりつけてもOK）"></textarea>${admImgZone('all')}<button class="btn green" data-ad="allnotice">全員に送る</button>
             <h4>全員にコインのプレゼント</h4><div class="admrow"><input id="admAllGift" type="text" inputmode="numeric" placeholder="コイン"><button class="btn green" data-ad="allgift">全員に送る</button></div></div>`
         : ADM.tab === 'code' ? codeTab()
@@ -9327,11 +9502,22 @@ $('#adminscr').addEventListener('click', async e => {
 const _renderTitle24 = renderTitle;
 renderTitle = function(){
   _renderTitle24();
-  const vb = $('#title .verline'); if (vb && isOffi(ME.name) && !$('[data-x="admin"]', vb)) vb.append(elm(`<button class="btn sm admbtn" data-x="admin">運営の画面</button>`));
+  const vb = $('#title .verline'); if (vb && isOffi(ME.name) && !$('[data-x="admin"]', vb)) vb.append(elm(`<button class="btn sm admbtn" data-x="admin">管理者パネル</button>`));
   userBeat();
 };
 $('#title').addEventListener('click', e => { if (e.target.closest('[data-x="admin"]')){ sfx('tap'); admGate(); } });
 if (curScreen === 'title') renderTitle();
+
+/* 一覧だけ書きかえる（入力中の文字を消さないように） */
+function admUserRows(){
+  const list = ADM.users.filter(x => !ADM.q || String(x.name || '').includes(ADM.q) || x.id.includes(ADM.q));
+  return list.map(x => `<button class="admu ${x.id === ADM.sel ? 'on' : ''} ${x.ban ? 'ban' : ''}" data-adu="${x.id}"><b>${esc(x.name || '（名前なし）')}</b>${x.id === PID ? '<em>自分</em>' : ''}${x.ban ? '<em class="bn">停止中</em>' : ''}${x.old ? '<em class="old">古いバージョン</em>' : ''}<small>${x.old ? `${esc(x.from)}・` : `${x.coins || 0}コイン・★${x.stars || 0}・`}${agoTxt(x.last)}</small></button>`).join('') || `<div class="loading">${ADM.loading ? '読みこみ中' : 'いない'}</div>`;
+}
+function admListOnly(){
+  if (curScreen !== 'adminscr') return;
+  const l = $('#adminscr .admlist'); if (l) l.innerHTML = (ADM.loading ? '<div class="admload">最新を読みこみ中…</div>' : '') + admUserRows();
+  const t = $('#adminscr [data-adt="users"]'); if (t) t.textContent = `ユーザー ${ADM.users.length}`;
+}
 
 /* =====================================================================
    みんなのお店でお客として注文 ／ デリバリーモードの画面
@@ -9410,7 +9596,7 @@ handleFx = function(st){
 };
 
 /* =====================================================================
-   運営の画面の追加
+   管理者パネルの追加
    - お知らせに写真（選ぶ・はりつけ）
    - 遊んでいる人を全員一覧に（名簿＋ランキング＋部屋から集める）
    - pat の柄の一覧
@@ -9464,13 +9650,14 @@ $('#adminscr').addEventListener('paste', e => {
 async function admMoreUsers(ban){
   const have = new Set(ADM.users.map(u => u.id)), more = {};
   const add = (id, name, last, from) => { if (!id || have.has(id)) return; const m = more[id]; if (!m || (last || 0) > m.last) more[id] = {id, name:name || '', last:last || 0, from, old:true, ban:id in ban, banMsg:ban[id] || ''}; };
-  /* ランキング（ミニゲーム・週間） */
-  if (FBX.collectionGroup) try { const s = await FBX.getDocsFromServer(FBX.query(FBX.collectionGroup(FBX.db, 's'), FBX.limit(3000))); s.forEach(x => { const d = x.data(); add(x.id, d.name, d.at, 'ランキング'); }); } catch(e){}
-  /* 部屋（いま・さいきん遊んだ部屋の人） */
-  try { const s = await FBX.getDocsFromServer(FBX.query(FBX.collection(FBX.db, ROOT), FBX.orderBy('upd', 'desc'), FBX.limit(60)));
-    s.forEach(x => { const d = x.data(); let st = null; try { st = JSON.parse(d.s); } catch(e){} if (st && st.players) Object.entries(st.players).forEach(([id, p]) => add(id, p.name, d.upd, '部屋')); }); } catch(e){}
-  /* いつものメンバー・みんなのお店 */
-  try { const s = await FBX.getDocsFromServer(FBX.collection(FBX.db, 'nakayoshiPub')); s.forEach(x => { const d = x.data(); add(d.host, d.hn, d.upd, 'みんなのお店'); }); } catch(e){}
+  /* ランキング・部屋・みんなのお店を同時に読む（少しずつ） */
+  const [rk, rm, pb] = await Promise.all([
+    FBX.collectionGroup ? FBX.getDocsFromServer(FBX.query(FBX.collectionGroup(FBX.db, 's'), FBX.limit(600))).catch(() => null) : null,
+    FBX.getDocsFromServer(FBX.query(FBX.collection(FBX.db, ROOT), FBX.orderBy('upd', 'desc'), FBX.limit(20))).catch(() => null),
+    FBX.getDocsFromServer(FBX.collection(FBX.db, 'nakayoshiPub')).catch(() => null)]);
+  if (rk) rk.forEach(x => { const d = x.data(); add(x.id, d.name, d.at, 'ランキング'); });
+  if (rm) rm.forEach(x => { const d = x.data(); let st = null; try { st = JSON.parse(d.s); } catch(e){} if (st && st.players) Object.entries(st.players).forEach(([id, p]) => add(id, p.name, d.upd, '部屋')); });
+  if (pb) pb.forEach(x => { const d = x.data(); add(d.host, d.hn, d.upd, 'みんなのお店'); });
   ADM.users = ADM.users.concat(Object.values(more).sort((a, b) => b.last - a.last));
 }
 
@@ -9580,7 +9767,7 @@ function sandboxRun(code, ms = 15000){
   });
 }
 
-/* ---------- 運営の画面：カスタム（コード） ---------- */
+/* ---------- 管理者パネル：カスタム（コード） ---------- */
 const CODE_EX = [['コインを100ふやす', 'await api.addCoins(100);\napi.log(await api.coins());'], ['お知らせを出す', "await api.notice('こんにちは！運営です');"], ['ようすを見る', 'api.log(await api.info());'],
   ['★を5つ', 'await api.addStars(5);'], ['データのキー一覧', 'api.log(await api.keys());']];
 function codeTab(){
@@ -9684,6 +9871,534 @@ renderTitle = function(){
   noteBadge(); verBar();
 };
 $('#title').addEventListener('click', e => { if (e.target.closest('[data-x="notes"]')){ sfx('tap'); renderNotes(); } });
+if (curScreen === 'title') renderTitle();
+
+/* =====================================================================
+   絵のスタンプ ／ 写真にスタンプ・文字・フレーム ／ お客さん図鑑 ／ コインを送りあう
+   ===================================================================== */
+/* ---------- 絵（スタンプと写真で使う） ---------- */
+const FACE = (body) => svg(`<circle cx="32" cy="33" r="24" fill="#ffd34d" ${L}/>${body}`);
+const PICS = {
+  heart:{n:'ハート', a:() => svg(`<path d="M32 54 C10 40 6 26 14 18 c7 -7 15 -3 18 4 c3 -7 11 -11 18 -4 c8 8 4 22 -18 36z" fill="#ff5a7a" ${L}/>${hl(22, 24, 4, 3)}`)},
+  star:{n:'星', a:() => svg(`<path d="M32 8 l7 15 l16 2 l-12 11 l3 16 l-14 -8 l-14 8 l3 -16 l-12 -11 l16 -2z" fill="#ffd34d" ${L}/>`)},
+  laugh:{n:'わらう', a:() => FACE(`<path d="M20 28 q4 -5 8 0 M36 28 q4 -5 8 0" fill="none" stroke="#4a3428" stroke-width="3" stroke-linecap="round"/><path d="M20 38 h24 c0 9 -6 13 -12 13 c-6 0 -12 -4 -12 -13z" fill="#e8413a" ${LT}/>`)},
+  cry:{n:'なく', a:() => FACE(`<path d="M20 28 q4 3 8 0 M36 28 q4 3 8 0" fill="none" stroke="#4a3428" stroke-width="3" stroke-linecap="round"/><path d="M26 46 q6 -5 12 0" fill="none" stroke="#4a3428" stroke-width="3" stroke-linecap="round"/><path d="M22 31 c-2 6 -3 10 0 12 c3 -2 2 -6 0 -12z M42 31 c-2 6 -3 10 0 12 c3 -2 2 -6 0 -12z" fill="#4fa3ff"/>`)},
+  wow:{n:'びっくり', a:() => FACE(`<circle cx="24" cy="28" r="3.5" fill="#4a3428"/><circle cx="40" cy="28" r="3.5" fill="#4a3428"/><ellipse cx="32" cy="43" rx="5" ry="7" fill="#4a3428"/>`)},
+  angry:{n:'ぷんぷん', a:() => FACE(`<path d="M18 24 l9 4 M46 24 l-9 4" stroke="#4a3428" stroke-width="3" stroke-linecap="round"/><circle cx="25" cy="31" r="3" fill="#4a3428"/><circle cx="39" cy="31" r="3" fill="#4a3428"/><path d="M25 46 q7 -5 14 0" fill="none" stroke="#4a3428" stroke-width="3" stroke-linecap="round"/><path d="M48 10 l4 4 l4 -4 M52 14 v6" stroke="#e8413a" stroke-width="3" stroke-linecap="round" fill="none"/>`)},
+  sleepy:{n:'ねむい', a:() => FACE(`<path d="M20 30 h8 M36 30 h8" stroke="#4a3428" stroke-width="3" stroke-linecap="round"/><ellipse cx="32" cy="43" rx="4" ry="3" fill="#4a3428"/><text x="46" y="16" font-size="12" font-weight="900" fill="#4fa3ff">Zz</text>`)},
+  love:{n:'すき', a:() => FACE(`<path d="M24 31 c-6 -4 -5 -9 -2 -9 c2 0 2 2 2 2 c0 0 0 -2 2 -2 c3 0 4 5 -2 9z M40 31 c-6 -4 -5 -9 -2 -9 c2 0 2 2 2 2 c0 0 0 -2 2 -2 c3 0 4 5 -2 9z" fill="#ff5a7a"/><path d="M25 42 q7 6 14 0" fill="none" stroke="#4a3428" stroke-width="3" stroke-linecap="round"/>`)},
+  good:{n:'いいね', a:() => svg(`<path d="M14 30 h10 v24 h-10z" fill="#ffd34d" ${L}/><path d="M24 30 l8 -16 c3 -4 8 -2 7 3 l-2 9 h12 c4 0 6 4 5 7 l-4 15 c-1 3 -3 4 -6 4 h-20z" fill="#ffd34d" ${L}/>`)},
+  clap:{n:'はくしゅ', a:() => svg(`<path d="M18 46 l14 -30 c2 -3 6 -1 5 2 l-6 14 l12 -14 c2 -3 6 0 4 3 l-12 16 l12 -10 c3 -2 6 1 3 4 l-14 14 c-6 6 -14 6 -18 1z" fill="#ffd9a8" ${L}/><path d="M48 12 l3 -5 M54 18 l5 -2 M44 8 l0 -5" stroke="#e0913a" stroke-width="3" stroke-linecap="round"/>`)},
+  yum:{n:'おいしい', a:() => svg(`<circle cx="32" cy="34" r="22" fill="#fff" ${L}/><circle cx="32" cy="34" r="15" fill="#fff6e0" ${LT}/><path d="M8 12 v14 M5 12 v8 M11 12 v8 M8 26 v28 M56 12 c-6 4 -6 14 0 16 v26" fill="none" stroke="#4a3428" stroke-width="3" stroke-linecap="round"/><text x="32" y="39" font-size="10" font-weight="900" text-anchor="middle" fill="#e2456f">おいしい</text>`)},
+  fire:{n:'もえる', a:() => svg(`<path d="M32 56 c-14 0 -20 -10 -16 -22 c2 -6 6 -8 6 -14 c4 4 6 8 6 12 c2 -8 6 -16 14 -24 c0 10 10 16 10 30 c0 12 -8 18 -20 18z" fill="#ff8a3d" ${L}/><path d="M32 54 c-6 0 -9 -5 -7 -10 c1 -3 4 -5 6 -10 c3 4 9 8 9 13 c0 5 -3 7 -8 7z" fill="#ffd34d"/>`)},
+  note:{n:'おんぷ', a:() => svg(`<path d="M24 46 v-30 l24 -6 v30" fill="none" stroke="#4a3428" stroke-width="4" stroke-linejoin="round"/><ellipse cx="19" cy="47" rx="7" ry="5" fill="#4fa3ff" ${L}/><ellipse cx="43" cy="41" rx="7" ry="5" fill="#4fa3ff" ${L}/>`)},
+  crown:{n:'おうかん', a:() => svg(`<path d="M10 46 l-2 -26 l13 12 l11 -18 l11 18 l13 -12 l-2 26z" fill="#ffd34d" ${L}/><rect x="10" y="46" width="44" height="8" rx="2" fill="#e0a020" ${L}/><circle cx="32" cy="36" r="4" fill="#e2456f"/>`)},
+  sparkle:{n:'キラキラ', a:() => svg(`<path d="M30 6 l5 17 l17 5 l-17 5 l-5 17 l-5 -17 l-17 -5 l17 -5z" fill="#ffe14a" ${L}/><path d="M50 40 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 l6 -2z" fill="#ff9db0" ${LT}/>`)},
+  q:{n:'はてな', a:() => svg(`<circle cx="32" cy="32" r="24" fill="#4fa3ff" ${L}/><text x="32" y="44" font-size="34" font-weight="900" text-anchor="middle" fill="#fff">?</text>`)},
+  ex:{n:'びっくりマーク', a:() => svg(`<circle cx="32" cy="32" r="24" fill="#e8413a" ${L}/><text x="32" y="45" font-size="36" font-weight="900" text-anchor="middle" fill="#fff">!</text>`)},
+  ok:{n:'OK', a:() => svg(`<circle cx="32" cy="32" r="24" fill="#4cc38a" ${L}/><text x="32" y="41" font-size="22" font-weight="900" text-anchor="middle" fill="#fff">OK</text>`)},
+  thanks:{n:'ありがとう', a:() => svg(`<rect x="4" y="16" width="56" height="32" rx="12" fill="#ff9db0" ${L}/><text x="32" y="37" font-size="11" font-weight="900" text-anchor="middle" fill="#fff">ありがとう</text>`)}
+};
+/* スタンプに絵を足す（同じ STAMPS に入れるので、部屋のみんなが同じ物を使える） */
+Object.entries(PICS).forEach(([k, p]) => { STAMPS['p_' + k] = {t:p.n, c:'#2b2520', pic:k}; });
+stampMenu = function(btn){
+  let m = $('#stampMenu'); if (m){ m.remove(); return; }
+  m = document.createElement('div'); m.id = 'stampMenu'; m.className = 'stmenu2';
+  const words = Object.entries(STAMPS).filter(([k, s]) => !k.startsWith('cheer_') && !s.pic), pics = Object.entries(STAMPS).filter(([, s]) => s.pic);
+  m.innerHTML = `<div class="stw">${words.map(([k, s]) => `<button data-stamp="${k}" style="--sc:${s.c}">${esc(s.t)}</button>`).join('')}</div><div class="stp">${pics.map(([k, s]) => `<button data-stamp="${k}" aria-label="${esc(s.t)}"><i>${PICS[s.pic].a()}</i></button>`).join('')}</div>`;
+  const r = btn.getBoundingClientRect(); m.style.top = (r.bottom + 8) + 'px'; m.style.right = Math.max(8, innerWidth - r.right) + 'px';
+  document.body.append(m);
+  m.addEventListener('click', ev => { const b = ev.target.closest('[data-stamp]'); if (!b) return; sfx('pop'); send({t:'stamp', k:b.dataset.stamp}); m.remove(); });
+  setTimeout(() => { const off = ev => { if (!m.contains(ev.target)){ m.remove(); document.removeEventListener('pointerdown', off, true); } }; document.addEventListener('pointerdown', off, true); }, 0);
+};
+const _showStamp27 = showStamp;
+showStamp = function(f){
+  const s = STAMPS[f.k]; if (!s || !s.pic || f.m) return _showStamp27(f);
+  const p = NET.st && NET.st.players[f.p];
+  let box = $('#stampBox'); if (!box){ box = document.createElement('div'); box.id = 'stampBox'; document.body.append(box); }
+  const e = document.createElement('div'); e.className = 'stamp pic';
+  e.innerHTML = `<i>${p ? pArt(p, 'happy') : ''}</i><span><small>${esc(p ? p.name : '')}</small><b class="stpic">${PICS[s.pic].a()}</b></span>`;
+  box.append(e); while (box.children.length > 4) box.firstElementChild.remove();
+  setTimeout(() => e.remove(), 2600);
+};
+
+/* ---------- 写真にスタンプ・文字・フレーム ---------- */
+const PH_FR = [
+  {id:'none', n:'なし', s:''},
+  {id:'white', n:'白わく', s:'<rect x="5" y="5" width="390" height="290" rx="14" fill="none" stroke="#fff" stroke-width="10"/>'},
+  {id:'heart', n:'ハート', s:[...Array(14)].map((_, i) => { const x = i < 7 ? 20 + i * 60 : 20 + (i - 7) * 60, y = i < 7 ? 14 : 286; return `<path transform="translate(${x} ${y}) scale(.45) translate(-32 -32)" d="M32 54 C10 40 6 26 14 18 c7 -7 15 -3 18 4 c3 -7 11 -11 18 -4 c8 8 4 22 -18 36z" fill="#ff5a7a"/>`; }).join('')},
+  {id:'star', n:'星', s:[...Array(12)].map((_, i) => { const x = i < 6 ? 30 + i * 68 : 30 + (i - 6) * 68, y = i < 6 ? 16 : 284; return `<path transform="translate(${x} ${y}) scale(.4) translate(-32 -32)" d="M32 8 l7 15 l16 2 l-12 11 l3 16 l-14 -8 l-14 8 l3 -16 l-12 -11 l16 -2z" fill="#ffd34d" stroke="#e0a020" stroke-width="3"/>`; }).join('')},
+  {id:'film', n:'フィルム', s:'<rect x="0" y="0" width="400" height="22" fill="#2b2520"/><rect x="0" y="278" width="400" height="22" fill="#2b2520"/>' + [...Array(20)].map((_, i) => `<rect x="${6 + i * 20}" y="6" width="10" height="10" rx="2" fill="#fff"/><rect x="${6 + i * 20}" y="284" width="10" height="10" rx="2" fill="#fff"/>`).join('')},
+  {id:'gold', n:'金わく', s:'<rect x="6" y="6" width="388" height="288" rx="10" fill="none" stroke="#e0a020" stroke-width="12"/><rect x="16" y="16" width="368" height="268" rx="6" fill="none" stroke="#ffe59a" stroke-width="3"/>'},
+  {id:'dot', n:'水玉', s:[...Array(30)].map((_, i) => `<circle cx="${(i * 47) % 400}" cy="${i % 2 ? 8 : 292}" r="7" fill="${['#4fa3ff', '#4cc38a', '#ff9db0', '#ffd34d'][i % 4]}"/>`).join('')}
+];
+const TX_COL = ['#2b2520', '#ffffff', '#e2456f', '#4fa3ff', '#4cc38a', '#e0913a'];
+PH.st = PH.st || []; PH.tx = PH.tx || []; PH.fr = PH.fr || 'none';
+const _photoSVG27 = photoSVG;
+photoSVG = function(p, me = ME){
+  const base = _photoSVG27(p, me), fr = PH_FR.find(f => f.id === p.fr) || PH_FR[0];
+  const sel = p === PH ? PH.sel : null;
+  const add = (p.st || []).map((s, i) => `<g data-phs="st:${i}" transform="translate(${s.x} ${s.y}) scale(${s.s}) translate(-32 -32)">${PICS[s.k] ? svgInner(PICS[s.k].a()) : ''}${sel === 'st:' + i ? '<rect x="2" y="2" width="60" height="60" rx="8" fill="none" stroke="#4fa3ff" stroke-width="3" stroke-dasharray="6 4"/>' : ''}</g>`).join('')
+    + (p.tx || []).map((t, i) => `<g data-phs="tx:${i}" transform="translate(${t.x} ${t.y}) scale(${t.s})"><text text-anchor="middle" font-size="26" font-weight="900" font-family="sans-serif" fill="${t.c}" stroke="${t.c === '#ffffff' ? '#2b2520' : '#fff'}" stroke-width="5" paint-order="stroke">${esc(t.t)}</text>${sel === 'tx:' + i ? `<rect x="${-t.t.length * 14 - 6}" y="-28" width="${t.t.length * 28 + 12}" height="38" rx="8" fill="none" stroke="#4fa3ff" stroke-width="3" stroke-dasharray="6 4"/>` : ''}</g>`).join('');
+  return base.replace(/<\/svg>\s*$/, `${add}${fr.s}</svg>`);
+};
+const _renderPhoto27 = renderPhoto;
+renderPhoto = function(){
+  _renderPhoto27();
+  const o = $('#photoscr .phopts'); if (!o) return;
+  const sel = PH.sel;
+  o.insertAdjacentHTML('beforeend', `<div><small>スタンプ（タップで写真にのせる。写真の上でドラッグして動かす）</small><div class="phst">${Object.entries(PICS).map(([k, p]) => `<button data-phpic="${k}" aria-label="${esc(p.n)}"><i>${p.a()}</i></button>`).join('')}</div></div>
+    <div><small>文字</small><div class="phtx"><input id="phtxt" class="rkq" maxlength="14" placeholder="のせる文字" value="${esc(PH.txd || '')}"><div class="phcol">${TX_COL.map((c, i) => `<button data-phcol="${c}" class="${(PH.txc || TX_COL[0]) === c ? 'on' : ''}" style="--c:${c}" aria-label="色${i + 1}"></button>`).join('')}</div><button class="btn sm green" data-phadd="tx">文字をのせる</button></div></div>
+    <div><small>フレーム</small><div class="seg sm wrap">${PH_FR.map(f => `<button data-phfr="${f.id}" class="${PH.fr === f.id ? 'on' : ''}">${f.n}</button>`).join('')}</div></div>
+    ${sel ? `<div class="phsel"><small>選んでいる${sel.startsWith('st') ? 'スタンプ' : '文字'}</small><div class="seg sm"><button data-phop="big">大きく</button><button data-phop="small">小さく</button><button data-phop="front">前へ</button><button data-phop="del">消す</button><button data-phop="none">選ぶのをやめる</button></div></div>` : ''}`);
+};
+const phItem = sel => { if (!sel) return null; const [t, i] = sel.split(':'); return (t === 'st' ? PH.st : PH.tx)[+i] || null; };
+$('#photoscr').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.phpic){ PH.st.push({k:b.dataset.phpic, x:200 + (Math.random() * 120 - 60), y:110 + Math.random() * 60, s:1.1}); PH.sel = 'st:' + (PH.st.length - 1); }
+  if (b.dataset.phcol) PH.txc = b.dataset.phcol;
+  if (b.dataset.phadd){ const t = ($('#phtxt').value || PH.txd || '').trim(); PH.txd = ''; if (!t){ toastMsg('文字を入れて'); e.stopImmediatePropagation(); return; } PH.tx.push({t, x:200, y:60 + PH.tx.length * 34 % 180, s:1, c:PH.txc || TX_COL[0]}); PH.sel = 'tx:' + (PH.tx.length - 1); }
+  if (b.dataset.phfr) PH.fr = b.dataset.phfr;
+  if (b.dataset.phop){ const it = phItem(PH.sel), k = b.dataset.phop;
+    if (k === 'big' && it) it.s = Math.min(4, it.s * 1.2); if (k === 'small' && it) it.s = Math.max(.4, it.s / 1.2);
+    if (k === 'del' && it){ const [t, i] = PH.sel.split(':'); (t === 'st' ? PH.st : PH.tx).splice(+i, 1); PH.sel = null; }
+    if (k === 'front' && it){ const [t, i] = PH.sel.split(':'), l = t === 'st' ? PH.st : PH.tx; l.push(l.splice(+i, 1)[0]); PH.sel = t + ':' + (l.length - 1); }
+    if (k === 'none') PH.sel = null; }
+}, true);
+let PHD = null;
+const phPt = e => { const s = $('#phf svg'); if (!s) return [0, 0]; const r = s.getBoundingClientRect(); return [(e.clientX - r.left) * 400 / r.width, (e.clientY - r.top) * 300 / r.height]; };
+$('#photoscr').addEventListener('pointerdown', e => {
+  const g = e.target.closest('#phf [data-phs]'); if (!g) return; e.preventDefault();
+  const sel = g.dataset.phs, it = phItem(sel); if (!it) return; const p = phPt(e);
+  PHD = {sel, dx:it.x - p[0], dy:it.y - p[1], moved:false};
+  if (PH.sel !== sel){ PH.sel = sel; $('#phf').innerHTML = photoSVG(PH); }
+});
+window.addEventListener('pointermove', e => { if (!PHD || curScreen !== 'photoscr') return; const it = phItem(PHD.sel); if (!it) return; const p = phPt(e); it.x = Math.max(0, Math.min(400, p[0] + PHD.dx)); it.y = Math.max(0, Math.min(300, p[1] + PHD.dy)); PHD.moved = true; $('#phf').innerHTML = photoSVG(PH); });
+window.addEventListener('pointerup', () => { if (PHD){ const y = $('#photoscr .phopts') ? $('#photoscr .phopts').scrollTop : 0; PHD = null; renderPhoto(); const o = $('#photoscr .phopts'); if (o) o.scrollTop = y; } });
+
+/* ---------- お客さん図鑑 ---------- */
+const CUST_LV = [1, 5, 15, 30, 60, 100, 200];
+const CUST = () => LSJ.get('nk:cust', {});
+const custLv = n => CUST_LV.filter(x => n >= x).length;
+function custServed(animal, dish){
+  if (!ANIMALS[animal]) return;
+  const all = CUST(), c = all[animal] || {n:0, first:Date.now(), d:{}}; const before = custLv(c.n);
+  c.n++; c.d[dish] = (c.d[dish] || 0) + 1; all[animal] = c; LSJ.set('nk:cust', all);
+  const lv = custLv(c.n);
+  if (lv > before){ const gift = lv * 50; WALLET.add(gift); setTimeout(() => { sfx('star'); banner(lv === 1 ? `${ANIMALS[animal].name}が図鑑に入った` : `${ANIMALS[animal].name}と仲良しレベル${lv}　+${gift}コイン`, 'small'); }, 600); }
+}
+const _handleFx27 = handleFx;
+handleFx = function(st){
+  const me = st.players && st.players[PID];
+  if (me && !me.watch) for (const f of st.fx || []){
+    if (f.id <= lastFx || f.type !== 'serve') continue;
+    const o = st.orders.find(x => x.id === f.o); if (o) custServed(o.animal, o.dish);
+  }
+  _handleFx27(st);
+};
+function renderCust(){
+  const all = CUST(), met = ANIMAL_KEYS.filter(k => all[k]).length;
+  $('#custscr').innerHTML = `<div class="topbar"><button class="btn round" data-cu="back" aria-label="戻る"><span class="ic mono">${ICON.back()}</span></button><h2>お客さん図鑑</h2><span class="starcount">${met} / ${ANIMAL_KEYS.length}</span></div>
+    <div class="cuwrap">${ANIMAL_KEYS.map(k => { const c = all[k], a = ANIMALS[k];
+      if (!c) return `<div class="cuc no"><i class="sil">${animalFace(k, 'normal')}</i><b>？？？</b><small>まだ来ていない</small></div>`;
+      const lv = custLv(c.n), next = CUST_LV[lv], fav = Object.entries(c.d || {}).sort((x, y) => y[1] - x[1])[0], fd = fav && anyDish(fav[0]);
+      return `<div class="cuc"><i>${animalFace(k, lv >= 3 ? 'happy' : 'normal')}</i><b>${esc(a.name)}</b><span class="hearts">${CUST_LV.map((x, i) => `<em class="${i < lv ? 'on' : ''}">♥</em>`).join('')}</span>
+        <small>料理を渡した ${c.n}回${next ? `・つぎまで ${next - c.n}回` : '・いちばんの仲良し'}</small>${fd ? `<div class="cufav"><i>${dishArt(fav[0])}</i><span>好きな料理<br><b>${esc(fd.name)}</b></span></div>` : ''}</div>`; }).join('')}</div>
+    <div class="lead small cuhint">料理を渡すほど仲良しになって、レベルが上がるとコインのプレゼントがもらえる</div>`;
+  show('custscr');
+}
+$('#custscr').addEventListener('click', e => { if (e.target.closest('[data-cu="back"]')){ sfx('tap'); renderTitle(); } });
+
+/* ---------- コインを送りあう（いつものメンバーへ） ---------- */
+const GIFT_ROOT = 'nakayoshiGift', GIFT_MAX = 1000;
+const giftToday = () => { const g = LSJ.get('nk:giftSent', {d:'', n:0}); return g.d === dayKey() ? g.n : 0; };
+const _showFriends27 = showFriends;
+showFriends = function(){
+  _showFriends27();
+  $$('#ov [data-frdel]').forEach(b => { const id = b.dataset.frdel, row = b.closest('.frrow') || b.parentElement; if (row && !$('[data-cg]', row)) b.before(elm(`<button class="btn sm cgbtn" data-cg="${id}"><span class="ic">${ICON.coin()}</span>送る</button>`)); });
+};
+function coinGiftPick(id){
+  const fr = (LSJ.get('nk:friends', {}) || {})[id] || {}, left = GIFT_MAX - giftToday();
+  const o = overlay(`<h3>${esc(fr.name || '')}にコインを送る</h3><div class="lead small">いま ${WALLET.get()}コイン・今日はあと ${left}コインまで送れる</div>
+    <div class="cgamt">${[10, 50, 100, 300].map(n => `<button class="btn" data-cga="${n}" ${n > left || n > WALLET.get() ? 'disabled' : ''}>${n}</button>`).join('')}</div>
+    <div class="admrow"><input id="cgin" type="text" inputmode="numeric" placeholder="自分で入れる"><button class="btn green" data-cga="c">送る</button></div>
+    <div class="ov-btns"><button class="btn" data-cga="x">やめる</button></div>`);
+  o.onclick = async e => { const b = e.target.closest('[data-cga]'); if (!b) return; sfx('tap'); const k = b.dataset.cga;
+    if (k === 'x'){ closeOv(); showFriends(); return; }
+    const n = k === 'c' ? Math.round(+($('#cgin').value || '').replace(/\D/g, '')) : +k;
+    if (!(n > 0)) return toastMsg('数字を入れて'); if (n > WALLET.get()) return toastMsg('コインが足りない'); if (n > GIFT_MAX - giftToday()) return toastMsg(`今日はあと${GIFT_MAX - giftToday()}コインまで`);
+    try { await whenFB(); } catch(err){ return toastMsg('インターネットにつながっていない'); }
+    WALLET.add(-n); LSJ.set('nk:giftSent', {d:dayKey(), n:giftToday() + n});
+    try { await FBX.setDoc(FBX.doc(FBX.db, GIFT_ROOT, id, 'in', PID + '-' + Date.now().toString(36)), {from:ME.name || '', fromPid:PID, n, at:Date.now()}); sfx('star'); toastMsg(`${n}コイン送った`); closeOv(); showFriends(); }
+    catch(err){ WALLET.add(n); LSJ.set('nk:giftSent', {d:dayKey(), n:Math.max(0, giftToday() - n)}); toastMsg('送れなかった'); }
+  };
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-cg]'); if (!b) return; e.stopPropagation(); sfx('tap'); coinGiftPick(b.dataset.cg); }, true);
+whenFB().then(() => FBX.onSnapshot(FBX.collection(FBX.db, GIFT_ROOT, PID, 'in'), snap => {
+  const done = new Set(LSJ.get('nk:giftGot', []));
+  snap.forEach(x => {
+    if (done.has(x.id)) return; done.add(x.id); const d = x.data() || {}, n = Math.max(0, Math.min(GIFT_MAX, Math.round(+d.n || 0))); if (!n) return;
+    WALLET.add(n); sfx('star'); banner(`${String(d.from || 'だれか').slice(0, 8)}から${n}コイン届いた`, 'small');
+    FBX.deleteDoc(FBX.doc(FBX.db, GIFT_ROOT, PID, 'in', x.id)).catch(() => {});
+  });
+  LSJ.set('nk:giftGot', [...done].slice(-300));
+}, () => {})).catch(() => {});
+
+$('#photoscr').addEventListener('input', e => { if (e.target.id === 'phtxt') PH.txd = e.target.value; });
+
+/* =====================================================================
+   本物のレシピ（おうちで作る・2人分） ／ お気に入りメニュー
+   ===================================================================== */
+/* 材料：[2人分の量, 下ごしらえ] */
+const REAL = {
+  kiji:['ロールパン（市販）2こ', '横に切りこみを入れる'], shokupan:['食パン（8枚切り）4まい', ''], crois:['クロワッサン（市販）2こ', '横に切りこみを入れる'], melon:['メロンパン（市販）2こ', ''], bun:['バーガー用バンズ 2こ', '横半分に切って、フライパンで切り口を軽く焼く'],
+  ham:['ハム 4まい', ''], bacon:['ベーコン 4まい', 'フライパンでカリッと焼く'], sausage:['ウインナー 4本', 'フライパンでころがしながら焼く'], chashu:['チャーシュー（市販）4まい', ''], salami:['サラミ 12まい', ''],
+  patty:['合いびき肉 200g・塩こしょう 少し', 'よくこねて2つに分け、丸く平らにして両面を中までしっかり焼く'], chicken:['とりもも肉 200g', 'ひと口に切って塩こしょうをし、中までしっかり焼く'], katsu:['とんかつ（市販）2まい', '食べやすく切る'],
+  lettuce:['レタス 2まい', '洗って水気をふき、ちぎる'], tomato:['トマト 1こ', '洗ってうすく切る'], kyuri:['きゅうり 1本', '細長く切る'], negi:['ねぎ 10cm', '小口切りにする'], moyashi:['もやし 1/2ふくろ', 'さっとゆでる'],
+  piman:['ピーマン 1こ', '種をとって輪切りにする'], kinoko:['しめじ 1/2パック', '石づきをとってほぐす'], corn:['コーン（缶）大さじ4', '汁気を切る'], ninjin:['にんじん 1/2本', '皮をむいていちょう切りにする'], jaga:['じゃがいも 1こ', '皮をむいてひと口に切る'],
+  potato:['じゃがいも 2こ', '細長く切って水にさらし、水気をふいて揚げるか、レンジで加熱してからトースターで焼く'], kyabetsu:['キャベツ 2まい', '細く切る'], nasu:['なす 1本', '輪切りにして油で焼く'], onion:['たまねぎ 1/2こ', 'うす切りにして、しんなりするまで炒める'],
+  horen:['ほうれん草 1/2わ', 'ゆでて水にとり、しぼって切る'], nira:['にら 1/2わ', '3cmに切る'], kabocha:['かぼちゃ 1/8こ', '種をとってひと口に切り、レンジで3分加熱する'], broccoli:['ブロッコリー 1/2こ', '小さく分けてゆでる'], olive:['オリーブ（輪切り）8こ', ''], menma:['メンマ（市販）大さじ2', ''],
+  maguro:['まぐろ（刺身用）100g', 'うすく切る'], salmon:['サーモン（刺身用）100g', 'うすく切る'], ebi:['むきえび 8尾', '背わたをとって、色が変わるまでゆでる'], ikura:['いくら 大さじ2', ''], tako:['ゆでだこ 80g', 'ひと口に切る'], hotate:['ほたて（刺身用）4こ', '半分に切る'], ika:['いか（刺身用）80g', '細く切る'],
+  tuna:['ツナ（缶）1かん', '油を切ってマヨネーズ大さじ1とまぜる'], katsuo:['かつお節 1パック', ''], nori:['焼きのり 2まい', ''], wakame:['乾燥わかめ 小さじ2', '水でもどす'], kamaboko:['かまぼこ 4まい', ''], ebiten:['えび天（市販）2本', 'トースターで温める'], tenkasu:['天かす 大さじ4', ''],
+  yudetama:['たまご 2こ', '沸とうしたお湯で10分ゆでて殻をむき、切る'], tamago:['たまご 2こ・砂糖 小さじ2', 'まぜて、たまご焼きにして切る'], tokitama:['たまご 2こ', '溶いておく'],
+  cheese:['ピザ用チーズ 40g', ''], butter:['バター 10g', ''], milk:['牛乳 200ml', ''], cream:['生クリーム 100ml・砂糖 大さじ1', 'ボウルを氷水にあてて、角が立つまで泡立てる'], custard:['カスタードクリーム（市販）100g', ''],
+  ichigo:['いちご 6こ', '洗ってへたをとり、半分に切る'], banana:['バナナ 1本', '輪切りにする'], blueberry:['ブルーベリー 20つぶ', '洗う'], kiwi:['キウイ 1こ', '皮をむいて輪切りにする'], momo:['もも（缶）4切れ', '食べやすく切る'], mango:['マンゴー（冷凍）80g', '解凍して切る'], pine:['パイナップル（缶）2まい', '小さく切る'], kuri:['くりの甘露煮 4こ', '半分に切る'],
+  choco:['板チョコ 1/2まい', 'きざむ'], an:['あんこ（市販）80g', ''], jam:['いちごジャム 大さじ2', ''], honey:['はちみつ 大さじ2', ''], ice:['バニラアイス 2すくい', ''], matcha:['抹茶 小さじ1', 'お湯少しでといておく'], mochi:['切りもち 2こ', '焼くか、ゆでてやわらかくする'],
+  kome:['ごはん 300g・すし酢 大さじ2', 'あたたかいごはんにすし酢をまぜて冷ます'], gohan:['ごはん 300g', ''], men:['中華麺 2玉', ''], udon:['ゆでうどん 2玉', ''], soba:['ゆでそば 2玉', ''], pasta:['スパゲッティ 200g', ''],
+  soup:['ラーメンスープ（しょうゆ・市販）2袋', ''], miso:['ラーメンスープ（みそ・市販）2袋', ''], dashi:['めんつゆ（3倍）大さじ4・水 500ml', ''], roux:['カレールー 2かけ・水 300ml', ''], tsauce:['トマトソース（市販）大さじ4', ''], ketchup:['ケチャップ 大さじ3', ''],
+  demi:['デミグラスソース（缶）1/2かん', ''], white:['ホワイトソース（缶）1/2かん', ''], pdough:['ピザ生地（市販）2まい', ''], pcdough:['ホットケーキミックス 150g・たまご 1こ・牛乳 100ml', 'まぜて生地を作る'], tdough:['たこ焼き粉 100g・たまご 1こ・水 300ml', 'まぜて生地を作る'],
+  cdough:['ホットケーキミックス 50g・たまご 1こ・牛乳 150ml', 'まぜて、うすくのばして焼く'], sponge:['スポンジケーキ（市販）1こ', '横半分に切る'], cookie:['クッキー（市販）6まい', ''], gyoza:['ぎょうざ（冷凍）12こ', '袋の作り方どおり焼く'], harumaki:['春巻き（冷凍）4本', '袋の作り方どおり焼く'],
+  tofu:['とうふ 1/2丁', 'ひと口に切る'], aburaage:['いなり用味つけ油あげ 2まい', '']
+};
+const realOf = c => REAL[c] || (CRX[c] ? [CRX[c].name + ' 少し', ''] : [(ING[c] ? ING[c].name : c) + ' 少し', '']);
+/* お店ごとの作り方 */
+function realSteps(shopId, d){
+  const cs = d.comps, has = c => cs.includes(c), nm = c => realOf(c)[0].split(/[（ 0-9・]/)[0], tops = cs.filter(c => !['kiji', 'shokupan', 'crois', 'melon', 'bun', 'men', 'soup', 'miso', 'kome', 'nori', 'pdough', 'tsauce', 'sponge', 'cookie', 'gohan', 'roux', 'pcdough', 'tdough', 'udon', 'soba', 'dashi', 'cdough', 'pasta', 'ketchup', 'demi', 'white', 'tokitama'].includes(c)).map(nm).join('・');
+  const S = [];
+  if (shopId === 'pan'){ if (has('shokupan')){ S.push('食パンに具をのせる（はさむときは、もう1まいでふたをする）。'); if (has('cheese')) S.push('トースターでチーズがとけるまで3分くらい焼く。'); S.push('食べやすく切る。'); } else S.push(`パンの切りこみに${tops || '具'}をはさむ。`, has('cheese') ? 'トースターでチーズがとけるまで焼く。' : 'お皿にのせて完成。'); }
+  else if (shopId === 'ramen'){ S.push('なべにお湯をわかし、スープの袋の作り方どおりにスープを作って、どんぶりに入れる。', '別のなべで麺を袋の時間どおりにゆでて、お湯を切る。', `麺をどんぶりに入れて、${tops || '具'}をのせる。`); }
+  else if (shopId === 'sushi'){
+    if (/巻/.test(d.name)) S.push('まきすにのりをのせ、すしめしをうすく広げる（奥を2cmあける）。', `${tops || '具'}を手前にならべて、くるっと巻く。`, '包丁をぬれぶきんでふきながら、6つに切る。');
+    else if (/軍艦/.test(d.name)) S.push('すしめしを小さく丸める。', 'のりを3cmはばに切ってまわりに巻く。', `上に${tops || '具'}をのせる。`);
+    else if (/丼/.test(d.name)) S.push('どんぶりにすしめしを入れる。', `${tops || '具'}をきれいにならべる。`, 'しょうゆを少しかけて食べる。');
+    else S.push('手を水でぬらして、すしめしを小さくにぎる（10こ）。', `${tops || '具'}をのせて、軽くにぎる。`);
+  }
+  else if (shopId === 'pizza'){ S.push('ピザ生地にトマトソースをぬる（ないときはケチャップでもOK）。', `${tops || '具'}をのせる。`, `${has('cheese') ? '' : 'チーズを少しのせて、'}トースター（オーブン220℃）で8〜10分、チーズがとけるまで焼く。`); }
+  else if (shopId === 'cake'){
+    if (has('sponge')) S.push('スポンジに泡立てたクリームをぬる。', `${tops || 'くだもの'}をのせて、もう1まいのスポンジを重ねる。`, '上にもクリームをぬって、飾りをのせる。冷蔵庫で30分冷やす。');
+    else S.push(`クッキーの上に${tops || 'クリーム'}をのせる。`, 'お皿にならべて完成。');
+  }
+  else if (shopId === 'curry'){ S.push(`なべに油を少し入れて、${tops || '具'}を炒める。`, '水を入れて、ふたをして10分くらい煮る。', '火を止めてカレールーを入れてとかし、弱火で5分煮る。', 'ごはんをお皿によそって、カレーをかける。'); }
+  else if (shopId === 'burger'){
+    if (!has('bun')) S.push(`${tops || '具'}を用意して、お皿にもりつける。`);
+    else S.push(`バンズの下に${has('lettuce') ? 'レタス、' : ''}焼いた${has('patty') ? 'パティ' : has('chicken') ? 'チキン' : has('ebi') ? 'えび' : has('katsu') ? 'カツ' : has('sausage') ? 'ウインナー' : '具'}をのせる。`, `${cs.filter(c => ['cheese', 'tomato', 'yudetama', 'bacon', 'onion', 'kinoko', 'pine'].includes(c)).map(nm).join('・') || 'ケチャップ'}をのせて、上のバンズでふたをする。`);
+  }
+  else if (shopId === 'pancake'){ S.push('フライパンを弱火で温めて、油をうすくひく。', '生地の1/4を丸く流して、ぷつぷつ穴があいたら裏返し、2分焼く（4まい）。', `重ねて、${tops || 'バター'}をのせる。`); }
+  else if (shopId === 'tako'){ S.push('たこ焼き器をあたためて、油をぬる。', `生地を流して、${tops || '具'}を1こずつ入れる。`, 'まわりが焼けたら竹ぐしでくるっと回して、丸く焼く。', 'ソース・マヨネーズ・青のりをかける。'); }
+  else if (shopId === 'gyoza'){
+    if (has('gohan') && has('tokitama')) S.push('フライパンに油を入れて、溶きたまごを入れてすぐにごはんを入れる。', `${tops || '具'}を入れて、ごはんがパラパラになるまで炒める。`, '塩こしょう・しょうゆ少しで味をつける。');
+    else if (has('soup')) S.push('なべに水400mlと中華スープの素小さじ2を入れて温める。', `${tops || '具'}を入れて、ひと煮立ちさせる。`, has('tokitama') ? '溶きたまごをまわし入れて、ふわっとしたら火を止める。' : '器によそって完成。');
+    else if (has('tsauce')) S.push(`フライパンで${tops || '具'}を炒める。`, 'トマトソースとしょうゆ少しを入れて、からめる。', has('gohan') ? 'ごはんにのせる。' : 'お皿にもりつける。');
+    else S.push(`フライパンに油を入れて${tops || '具'}を炒める（ぎょうざ・春巻きは袋の作り方どおり焼く）。`, '塩こしょう・しょうゆで味をつけて、お皿にもりつける。');
+  }
+  else if (shopId === 'udon'){
+    if (has('gohan')) S.push('どんぶりにごはんを入れる。', `${tops || '具'}をのせ、めんつゆを少しかける。`);
+    else if (has('nori') && !has('dashi')) S.push('めんをゆでて冷水でしめ、ざるにもる。', `${tops || 'のり'}をのせ、めんつゆ（水でうすめる）につけて食べる。`);
+    else S.push('なべに水とめんつゆを入れて温め、つゆを作る。', 'めんをさっとゆでて、どんぶりに入れる。', `つゆをかけて、${tops || '具'}をのせる。`);
+  }
+  else if (shopId === 'crepe'){ S.push('フライパンを弱火で温めて油をうすくひき、生地をうすく丸く広げて両面を焼く（2まい）。', `冷ました生地に${tops || 'クリーム'}をのせる。`, '三角にくるっと包む。'); }
+  else if (shopId === 'yoshoku'){
+    if (has('pasta')) S.push('たっぷりのお湯に塩を入れて、スパゲッティを袋の時間どおりにゆでる。', `フライパンで${tops || '具'}を炒め、${has('white') ? 'ホワイトソース' : has('ketchup') ? 'ケチャップ' : has('demi') ? 'デミグラスソース' : 'トマトソース'}を入れる。`, 'ゆでたスパゲッティを入れて、からめる。');
+    else if (has('tokitama')) S.push(`フライパンで${tops || '具'}を炒め、ごはんとケチャップを入れてチキンライスを作る。`, 'お皿にもる。', 'フライパンでたまごをうすく焼いて、ごはんにかぶせる。', `上に${has('demi') ? 'デミグラスソース' : 'ケチャップ'}をかける。`);
+    else if (has('white')) S.push(`耐熱皿に${has('gohan') ? 'ごはんを入れ、' : ''}${tops || '具'}をのせる。`, 'ホワイトソースをかけ、チーズをのせる。', 'トースター（オーブン220℃）で10分、こげ目がつくまで焼く。');
+    else if (has('patty')) S.push('パティを焼く（中までしっかり火を通す）。', `${has('demi') ? 'デミグラスソースを入れて5分煮る。' : 'ソースをかける。'}`, `お皿にもりつけて、${tops || 'つけあわせ'}をそえる。`);
+    else S.push(`フライパンで${tops || '具'}を炒める。`, '塩こしょうで味をつけて、お皿にもりつける。');
+  }
+  else S.push(`${tops || '材料'}を用意して、お皿にもりつける。`);
+  return S;
+}
+function showReal(id){
+  const d = anyDish(id); if (!d) return; const shop = SHOPS.find(s => s.dishes.some(x => x.id === id)), sid = shop ? shop.id : (d.comps.includes('sponge') ? 'cake' : 'pan');
+  const prep = d.comps.map(c => [c, realOf(c)]).filter(([, r]) => r[1]);
+  const steps = prep.map(([c, r]) => `${ING[c] ? ING[c].name : c}：${r[1]}。`).concat(realSteps(sid, d));
+  const o = overlay(`<h3>${esc(d.name)}</h3><div class="lead small">おうちで作るレシピ（2人分）</div><div class="realart">${dishArt(id)}</div>
+    <div class="rcbox"><h4>材料</h4><ul class="realing">${d.comps.map(c => `<li><i>${A[ING[c].raw] ? A[ING[c].raw]() : ''}</i>${esc(realOf(c)[0])}</li>`).join('')}</ul>
+    <h4>作り方</h4><ol>${steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
+    <div class="realnote">包丁・火・オーブン・トースターを使うときは、おうちの人といっしょに。肉や魚は、中までしっかり火を通す（刺身用のものはそのまま）。アレルギーのある材料は使わない。</div></div>
+    <div class="ov-btns"><button class="btn" data-rf="${id}">${FAV()[id] ? '♥ お気に入り' : '♡ お気に入りにする'}</button><button class="btn green" data-rl="x">閉じる</button></div>`, 'realov');
+  o.onclick = e => { const b = e.target.closest('[data-rl],[data-rf]'); if (!b) return; sfx('tap'); if (b.dataset.rf){ favToggle(b.dataset.rf); b.textContent = FAV()[id] ? '♥ お気に入り' : '♡ お気に入りにする'; return; } closeOv(); };
+}
+
+/* ---------- お気に入り ---------- */
+const FAV = () => LSJ.get('nk:fav', {});
+function favToggle(id){ const f = FAV(); if (f[id]) delete f[id]; else f[id] = Date.now(); LSJ.set('nk:fav', f); sfx(f[id] ? 'star' : 'tap'); toastMsg(f[id] ? 'お気に入りにした' : 'お気に入りからはずした'); }
+const _rcDishes28 = rcDishes;
+rcDishes = function(){
+  if (rcShop === 'fav' && !rcQ.trim()){ const f = FAV(); return Object.keys(f).sort((a, b) => f[b] - f[a]).map(id => { const d = anyDish(id); if (!d) return null; return [SHOPS.find(s => s.dishes.includes(d)) || null, d]; }).filter(Boolean); }
+  return _rcDishes28();
+};
+const _renderRecipes28 = renderRecipes;
+renderRecipes = function(){
+  _renderRecipes28();
+  const tabs = $('#recipescr .gtabs'); if (tabs && !$('[data-rcs="fav"]', tabs)) tabs.prepend(elm(`<button data-rcs="fav" class="${rcShop === 'fav' && !rcQ ? 'on' : ''}">♥ お気に入り ${Object.keys(FAV()).length}</button>`));
+};
+const _rcList28 = rcList;
+rcList = function(){
+  _rcList28();
+  const list = rcDishes().slice(0, 120), f = FAV();
+  $$('#rcl .rccard').forEach((c, i) => { const it = list[i]; if (!it) return; const id = it[1].id, h = $('.rchead', c); if (!h || $('.rcfav', h)) return;
+    h.append(elm(`<span class="rcacts"><button class="rcfav ${f[id] ? 'on' : ''}" data-fav="${id}" aria-label="お気に入り">${f[id] ? '♥' : '♡'}</button><button class="btn sm" data-real="${id}">おうちで作る</button></span>`)); });
+  if (rcShop === 'fav' && !list.length && !rcQ) $('#rcl').innerHTML = '<div class="loading">♡を押した料理がここに出る</div>';
+};
+$('#recipescr').addEventListener('click', e => {
+  const b = e.target.closest('[data-fav],[data-real]'); if (!b) return; e.stopPropagation();
+  if (b.dataset.real){ sfx('tap'); showReal(b.dataset.real); return; }
+  favToggle(b.dataset.fav); const on = !!FAV()[b.dataset.fav]; b.classList.toggle('on', on); b.textContent = on ? '♥' : '♡';
+  const t = $('#recipescr [data-rcs="fav"]'); if (t) t.textContent = `♥ お気に入り ${Object.keys(FAV()).length}`;
+}, true);
+/* 記念撮影の料理えらびでも、お気に入りを先に */
+const _renderPhoto28 = renderPhoto;
+renderPhoto = function(){
+  _renderPhoto28();
+  const box = $('#photoscr .trpick.small'), f = FAV(); if (!box) return;
+  [...box.children].filter(b => f[b.dataset.phd]).reverse().forEach(b => { b.classList.add('fav'); box.prepend(b); });
+};
+
+/* =====================================================================
+   データの引っこし ／ スペシャルな日（たんじょう日） ／ おみくじ ／ 設定に追加
+   ===================================================================== */
+/* ---------- データの引っこし ---------- */
+const MOVE_ROOT = 'nakayoshiMove', MOVE_SKIP = ['nk:admOK', 'nk:admDone', 'nk:admSince', 'nk:banned', 'nk:admPk', 'nk:giftGot'];
+function moveData(withId){
+  const d = {}; Object.keys(localStorage).filter(k => k.startsWith('nk:') && !MOVE_SKIP.includes(k) && (withId || k !== 'nk:pid')).forEach(k => { d[k] = localStorage.getItem(k); });
+  return JSON.stringify(d);
+}
+async function moveSend(){
+  try { await whenFB(); } catch(e){ return toastMsg('インターネットにつながっていない'); }
+  const ok = await ask('この端末のデータ（コイン・★・着せ替え・記録など）を、ほかの端末にうつすコードを作る？', '作る'); if (!ok) return;
+  const same = await ask('ほかの端末でも「同じ人」として遊ぶ？（ランキングなども同じになる。この端末はもう使わないときに）', '同じ人にする', '別の人にする');
+  const s = moveData(same), code = String(Math.floor(100000 + Math.random() * 900000)), parts = [];
+  for (let i = 0; i < s.length; i += 700000) parts.push(s.slice(i, i + 700000));
+  try { for (let i = 0; i < parts.length; i++) await FBX.setDoc(FBX.doc(FBX.db, MOVE_ROOT, `${code}-${i}`), {d:parts[i], i, n:parts.length, at:Date.now()}); }
+  catch(e){ return toastMsg('作れなかった'); }
+  const url = location.origin + location.pathname + '#move=' + code;
+  const o = overlay(`<h3>引っこしコード</h3><div class="mvcode">${code.replace(/(\d{3})/, '$1 ')}</div><div class="lead small">新しい端末で「設定 → データの引っこし → 受け取る」にこのコードを入れる。QRコードを読みこんでもOK。30分で使えなくなる。</div><div class="mvqr" id="mvqr"></div><div class="ov-btns"><button class="btn green" data-mv="x">閉じる</button></div>`);
+  qrFor ? qrFor(url).then(u => { const q = $('#mvqr'); if (q && u) q.innerHTML = `<img src="${u}" alt="QRコード">`; }).catch(() => {}) : 0;
+  o.onclick = e => { if (e.target.closest('[data-mv]')){ sfx('tap'); closeOv(); } };
+}
+async function moveGet(code0){
+  const o = overlay(`<h3>データを受け取る</h3><div class="lead small">前の端末で作った6けたのコードを入れる。<b>この端末のデータは上書きされる。</b></div><input id="mvin" class="rkq admpin" type="text" inputmode="numeric" maxlength="7" placeholder="000000" value="${esc(code0 || '')}"><div class="ov-btns"><button class="btn" data-mg="x">やめる</button><button class="btn green" data-mg="ok">受け取る</button></div>`);
+  o.onclick = async e => { const b = e.target.closest('[data-mg]'); if (!b) return; sfx('tap'); if (b.dataset.mg === 'x'){ closeOv(); return; }
+    const code = ($('#mvin').value || '').replace(/\D/g, ''); if (code.length !== 6) return toastMsg('6けたで入れて');
+    try { await whenFB(); } catch(err){ return toastMsg('インターネットにつながっていない'); }
+    let s = '', n = 1, at = 0;
+    try { for (let i = 0; i < n; i++){ const x = await FBX.getDoc(FBX.doc(FBX.db, MOVE_ROOT, `${code}-${i}`)); if (!x.exists()) throw new Error('none'); const v = x.data(); n = v.n; at = v.at; s += v.d; } }
+    catch(err){ return toastMsg('コードが見つからない'); }
+    if (Date.now() - at > 30 * 60e3) return toastMsg('コードの期限が切れている');
+    let d; try { d = JSON.parse(s); } catch(err){ return toastMsg('読みこめなかった'); }
+    if (!(await ask('この端末のデータを、受け取ったデータに入れかえる？', '入れかえる'))) return;
+    Object.keys(localStorage).filter(k => k.startsWith('nk:') && !MOVE_SKIP.includes(k) && (d['nk:pid'] || k !== 'nk:pid')).forEach(k => localStorage.removeItem(k));
+    Object.entries(d).forEach(([k, v]) => { if (k.startsWith('nk:') && !MOVE_SKIP.includes(k)) localStorage.setItem(k, v); });
+    for (let i = 0; i < n; i++) FBX.deleteDoc(FBX.doc(FBX.db, MOVE_ROOT, `${code}-${i}`)).catch(() => {});
+    toastMsg('引っこし完了。再読み込みする'); setTimeout(() => { location.hash = ''; hardReload(); }, 1200);
+  };
+}
+if (/#move=(\d{6})/.test(location.hash)) setTimeout(() => moveGet(location.hash.match(/#move=(\d{6})/)[1]), 1500);
+
+/* ---------- スペシャルな日（たんじょう日） ---------- */
+const BDAY = () => LSJ.get('nk:bday', null);
+const isBday = (t = Date.now()) => { const b = BDAY(), d = new Date(t); return !!(b && b.m === d.getMonth() + 1 && b.d === d.getDate()); };
+const BDAY_EV = {id:'bday', name:'おたんじょうび', from:[0, 0], to:[0, 0], color:'#e2456f', dishes:[{id:'ev_bdcake', name:'バースデーケーキ', comps:['sponge', 'cream', 'ichigo']}, {id:'ev_bdparfait', name:'おいわいパフェ', comps:['ice', 'cream', 'ichigo']}]};
+EVENTS.push(BDAY_EV); EVENT_DISHES.push(...BDAY_EV.dishes);
+D.ev_bdcake = () => svg(`${shadow(32, 57, 24)}<ellipse cx="32" cy="48" rx="24" ry="7" fill="#e9eef5" ${L}/><path d="M12 30 v14 c0 4 40 4 40 0 v-14z" fill="#fff6f0" ${L}/><ellipse cx="32" cy="30" rx="20" ry="6" fill="#fff" ${L}/><path d="M12 36 c6 4 12 -2 20 2 c8 4 14 -2 20 -2" fill="none" stroke="#ff9db0" stroke-width="3"/>${[22, 32, 42].map(x => `<rect x="${x - 1.5}" y="16" width="3" height="12" fill="#4fa3ff"/><path d="M${x} 10 c3 3 2 6 0 6 c-2 0 -3 -3 0 -6z" fill="#ffb02e"/>`).join('')}${tp.berry(26, 30)}${tp.berry(38, 30)}`);
+D.ev_bdparfait = () => svg(`${shadow(32, 57, 16)}<path d="M20 22 h24 l-4 24 h-16z" fill="rgba(220,238,250,.8)" ${L}/><path d="M21 28 h22 l-1 6 h-20z" fill="#ff9db0"/><path d="M22 36 h20 l-1 6 h-18z" fill="#fffdf6"/><rect x="28" y="46" width="8" height="6" fill="#fff" ${LT}/><circle cx="32" cy="18" r="7" fill="#fffdf6" ${L}/>${tp.berry(32, 12)}`);
+const _eventAt29 = eventAt;
+eventAt = function(t = Date.now()){ return isBday(t) ? BDAY_EV : _eventAt29(t); };
+function bdayTitle(){
+  if (!isBday()) return;
+  const t = $('#title'); if (t && !$('.bdbar', t)){ const b = BDAY(); t.prepend(elm(`<div class="bdbar"><span>${esc(b.who || ME.name || '')}　おたんじょうび おめでとう</span></div>`)); }
+  const y = new Date().getFullYear(); if (LSJ.get('nk:bdayGift', 0) !== y){ LSJ.set('nk:bdayGift', y); WALLET.add(500); setTimeout(() => { sfx('clear'); confetti(); banner('おたんじょうびプレゼント +500コイン', 'small'); }, 800); }
+  else if (!window._bdConf){ window._bdConf = 1; setTimeout(confetti, 600); }
+}
+function confetti(){
+  const box = elm('<div class="confetti"></div>'); document.body.append(box);
+  for (let i = 0; i < 60; i++){ const p = document.createElement('i'); p.style.left = Math.random() * 100 + 'vw'; p.style.background = ['#ff5a7a', '#ffd34d', '#4fa3ff', '#4cc38a', '#b07cf0'][i % 5]; p.style.animationDelay = Math.random() * 1.2 + 's'; p.style.setProperty('--r', (Math.random() * 720 - 360) + 'deg'); box.append(p); }
+  setTimeout(() => box.remove(), 4200);
+}
+
+/* ---------- おみくじ（1日1回） ---------- */
+const OMI = [['大吉', 300, '#e2456f', 'なにをやってもうまくいく日'], ['中吉', 150, '#e0913a', 'みんなと遊ぶといいことがある'], ['小吉', 80, '#4cc38a', 'ゆっくりていねいに作ろう'], ['吉', 100, '#4fa3ff', 'あたらしい料理にちょうせん'], ['末吉', 50, '#8a7a6a', 'あとからいいことがやってくる']];
+const OMI_W = [8, 20, 25, 30, 17];
+function omikuji(){
+  const today = dayKey(), got = LSJ.get('nk:omikuji', null);
+  if (got && got.d === today) return omiShow(got, false);
+  const o = overlay(`<h3>今日のおみくじ</h3><div class="omibox" id="omibox"><div class="omistick">${OMI_SVG()}</div></div><div class="lead small">タップして引く</div><div class="ov-btns"><button class="btn big green" data-om="go">おみくじを引く</button></div>`, 'omiov');
+  o.onclick = e => { const b = e.target.closest('[data-om]'); if (!b) return;
+    if (b.dataset.om === 'x'){ sfx('tap'); closeOv(); return; }
+    b.disabled = true; sfx('tap'); $('#omibox').classList.add('shake');
+    setTimeout(() => {
+      let r = Math.random() * OMI_W.reduce((a, b2) => a + b2, 0), i = 0; while (r >= OMI_W[i]){ r -= OMI_W[i]; i++; }
+      const all = ALL_DISHES(), dish = all[Math.floor(Math.random() * all.length)], v = {d:today, i, dish, coins:OMI[i][1]};
+      LSJ.set('nk:omikuji', v); WALLET.add(v.coins); omiShow(v, true);
+    }, 1300);
+  };
+}
+const OMI_SVG = () => svg(`<path d="M18 10 h28 l4 46 h-36z" fill="#e8413a" ${L}/><rect x="22" y="18" width="20" height="30" rx="2" fill="#fff" ${LT}/><text x="32" y="38" font-size="12" font-weight="900" text-anchor="middle" fill="#e8413a">みくじ</text>`);
+function omiShow(v, fresh){
+  const [t, c, col, msg] = OMI[v.i], d = anyDish(v.dish);
+  if (fresh){ sfx(v.i === 0 ? 'clear' : 'star'); if (v.i === 0) confetti(); }
+  const o = overlay(`<h3>今日のおみくじ</h3><div class="omires" style="--c:${col}"><b>${t}</b><p>${esc(msg)}</p></div>${d ? `<div class="omidish"><i>${dishArt(v.dish)}</i><span>今日のラッキー料理<br><b>${esc(d.name)}</b></span></div>` : ''}
+    <div class="lead">${fresh ? `+${c}コイン` : 'また明日引ける'}</div><div class="ov-btns"><button class="btn green" data-om="x">OK</button></div>`, 'omiov');
+  o.onclick = e => { if (e.target.closest('[data-om]')){ sfx('tap'); closeOv(); renderTitle(); } };
+}
+
+/* ---------- 設定に追加：ことば・スペシャルな日・データの引っこし ---------- */
+const _renderSettings29 = renderSettings;
+renderSettings = function(){
+  _renderSettings29();
+  const w = $('#setscr .setwrap'), last = w && w.lastElementChild; if (!w) return;
+  const b = BDAY() || {}, fu = LSJ.get('nk:furi', 'off');
+  const sec = elm(`<div><div class="setgroup"><h4>ことば</h4><div class="setrow"><span>漢字の読み方</span><div class="seg sm">${[['off', 'そのまま'], ['ruby', 'ふりがな'], ['hira', 'ひらがなだけ']].map(([k, t]) => `<button data-furi="${k}" class="${fu === k ? 'on' : ''}">${t}</button>`).join('')}</div></div></div>
+    <div class="setgroup"><h4>スペシャルな日</h4><div class="setrow"><span>たんじょう日</span><div class="bdpick"><select id="bdm"><option value="">月</option>${Array.from({length:12}, (_, i) => `<option value="${i + 1}" ${b.m === i + 1 ? 'selected' : ''}>${i + 1}月</option>`).join('')}</select><select id="bdd"><option value="">日</option>${Array.from({length:31}, (_, i) => `<option value="${i + 1}" ${b.d === i + 1 ? 'selected' : ''}>${i + 1}日</option>`).join('')}</select></div></div>
+      <div class="setrow"><span>お祝いする名前</span><input id="bdwho" class="rkq" maxlength="8" placeholder="${esc(ME.name || '')}" value="${esc(b.who || '')}"></div><div class="setrow"><small>その日はお店がお祝い仕様になって、バースデーケーキが出る。プレゼントも。</small><button class="btn sm green" data-bd="save">決める</button></div></div>
+    <div class="setgroup"><h4>データの引っこし</h4><div class="setrow"><span>コイン・★・着せ替え・記録などを、ほかの端末にうつす</span><div class="seg sm"><button data-mvb="send">送る（コードを作る）</button><button data-mvb="get">受け取る</button></div></div></div></div>`);
+  [...sec.children].forEach(c => w.insertBefore(c, last));
+};
+$('#setscr').addEventListener('click', e => {
+  const b = e.target.closest('[data-furi],[data-bd],[data-mvb]'); if (!b) return; e.stopPropagation(); sfx('tap');
+  if (b.dataset.furi){ LSJ.set('nk:furi', b.dataset.furi); $$('#setscr [data-furi]').forEach(x => x.classList.toggle('on', x === b)); furiApply(); return; }
+  if (b.dataset.bd){ const m = +$('#bdm').value, d = +$('#bdd').value, who = ($('#bdwho').value || '').trim().slice(0, 8);
+    if (!m || !d){ LSJ.set('nk:bday', null); toastMsg('たんじょう日を消した'); return; } LSJ.set('nk:bday', {m, d, who}); toastMsg(`${m}月${d}日にした`); return; }
+  if (b.dataset.mvb === 'send') moveSend(); else if (b.dataset.mvb === 'get') moveGet();
+}, true);
+
+/* ---------- タイトル ---------- */
+const _renderTitle29 = renderTitle;
+renderTitle = function(){
+  _renderTitle29();
+  const tb = $('#title .tbtns');
+  if (tb && !$('[data-x="omikuji"]', tb)){ const got = (LSJ.get('nk:omikuji', null) || {}).d === dayKey(); tb.append(elm(`<button class="btn" data-x="omikuji"><span class="ic">${OMI_SVG()}</span>おみくじ${got ? '' : '<em class="dot"></em>'}</button>`)); }
+  if (tb && !$('[data-x="cust"]', tb)) tb.append(elm(`<button class="btn" data-x="cust"><span class="ic">${animalFace('neko', 'happy')}</span>お客さん図鑑</button>`));
+  bdayTitle();
+};
+$('#title').addEventListener('click', e => { const b = e.target.closest('[data-x="omikuji"],[data-x="cust"]'); if (!b) return; sfx('tap'); if (b.dataset.x === 'omikuji') omikuji(); else renderCust(); });
+if (curScreen === 'title') renderTitle();
+
+/* =====================================================================
+   ふりがな・ひらがなモード ／ クイズ大会の画面 ／ まめちしき帳
+   ===================================================================== */
+/* ---------- ふりがな ---------- */
+const FURI = {"w":{"紹介":["紹介|しょうかい"],"短く":["短|みじか","く"],"緑":["緑|みどり"],"人分":["人分|にんぶん"],"変更":["変更|へんこう"],"部屋":["部屋|へや"],"画面":["画面|がめん"],"日":["日|にち"],"料理":["料理|りょうり"],"出す":["出|だ","す"],"育つ":["育|そだ","つ"],"米":["米|こめ"],"遊べ":["遊|あそ","べ"],"塩":["塩|しお"],"少し":["少|すこ","し"],"味を":["味|あじ","を"],"今日は":["今日|こんにち","は"],"止める":["止|や","める"],"音符":["音符|おんぷ"],"合わ":["合|あ","わ"],"時間":["時間|じかん"],"釣り":["釣|つ","り"],"店":["店|みせ"],"材料":["材料|ざいりょう"],"係":["係|かかり"],"暗証番号":["暗証番号|あんしょうばんごう"],"変わ":["変|か","わ"],"作る":["作|つく","る"],"名簿":["名簿|めいぼ"],"数":["数|かず"],"達人":["達人|たつじん"],"帽":["帽|ぼう"],"食べて":["食|た","べて"],"選ん":["選|えら","ん"],"加熱":["加熱|かねつ"],"焼く":["焼|や","く"],"今週":["今週|こんしゅう"],"待ち":["待|ま","ち"],"自動":["自動|じどう"],"炒め":["炒|いた","め"],"引く":["引|ひ","く"],"季節":["季節|きせつ"],"知らせ":["知|し","らせ"],"次の":["次|つぎ","の"],"進む":["進|すす","む"],"同じ":["同|おな","じ"],"柄":["柄|がら"],"出た":["出|で","た"],"売っ":["売|う","っ"],"参加者":["参加者|さんかしゃ"],"順番":["順番|じゅんばん"],"品目":["品目|ひんもく"],"売る":["売|う","る"],"了解":["了解|りょうかい"],"大い":["大|おお","い"],"団体":["団体|だんたい"],"客":["客|きゃく"],"砂糖":["砂糖|さとう"],"写真":["写真|しゃしん"],"消す":["消|け","す"],"増え":["増|ふ","え"],"最初":["最初|さいしょ"],"作り方":["作|つく","り","方|かた"],"出る":["出|で","る"],"味":["味|あじ"],"玉":["玉|たま"],"任せ":["任|まか","せ"],"係を":["係|かか","を"],"閉じ":["閉|と","じ"],"赤ちゃん":["赤|あか","ちゃん"],"豆腐":["豆腐|とうふ"],"軍艦":["軍艦|ぐんかん"],"角":["角|かく"],"立つ":["立|た","つ"],"泡立て":["泡立|あわだ","て"],"服":["服|ふく"],"形":["形|かたち"],"待た":["待|ま","た"],"開く":["開|ひら","く"],"使う":["使|つか","う"],"白い":["白|しろ","い"],"水玉":["水玉|みずたま"],"色":["色|いろ"],"割増し":["割増|わりま","し"],"合言葉":["合言葉|あいことば"],"大さ":["大|たい","さ"],"小さ":["小|ちい","さ"],"年":["年|ねん"],"皿洗い":["皿洗|さらあら","い"],"仲良し":["仲良|なかよ","し"],"屋":["屋|や"],"皿":["皿|さら"],"全部":["全部|ぜんぶ"],"勝ち":["勝|か","ち"],"天":["天|てん"],"焼き":["焼|や","き"],"丼":["丼|どんぶり"],"生地":["生地|きじ"],"枚":["枚|まい"],"洗う":["洗|あら","う"],"細長く":["細長|ほそなが","く"],"切っ":["切|き","っ"],"水":["水|みず"],"何で":["何|なん","で"],"計る":["計|はか","る"],"端末":["端末|たんまつ"],"仲間":["仲間|なかま"],"送る":["送|おく","る"],"一緒に":["一緒|いっしょ","に"],"遊んだ":["遊|あそ","んだ"],"人":["人|にん"],"中":["中|なか"],"並ぶ":["並|なら","ぶ"],"名前":["名前|なまえ"],"光る":["光|ひか","る"],"少なく":["少|すく","なく"],"最新":["最新|さいしん"],"再読":["再読|さいどく"],"込み":["込|こ","み"],"末吉":["末吉|すえきち"],"今日":["今日|きょう"],"終わ":["終|お","わ"],"目安":["目安|めやす"],"速さ":["速|はや","さ"],"反映":["反映|はんえい"],"麺":["麺|めん"],"切る":["切|き","る"],"看板":["看板|かんばん"],"決定":["決定|けってい"],"大成功":["大成功|だいせいこう"],"記念":["記念|きねん"],"残る":["残|のこ","る"],"新しく":["新|あたら","しく"],"番号":["番号|ばんごう"],"板":["板|いた"],"連打":["連打|れんだ"],"汁":["汁|しる"],"小さく":["小|ちー","さく"],"抹茶":["抹茶|まっちゃ"],"練習":["練習|れんしゅう"],"大きい":["大|おお","きい"],"新しい":["新|あたら","しい"],"計ら":["計|はか","ら"],"円":["円|えん"],"設定":["設定|せってい"],"煮":["煮|に"],"立ち":["立|た","ち"],"観戦":["観戦|かんせん"],"早い":["早|はや","い"],"本体":["本体|ほんたい"],"相手":["相手|あいて"],"開始":["開始|かいし"],"入れ":["入|い","れ"],"甘い":["甘|あま","い"],"人気":["人気|にんき"],"皮":["皮|かわ"],"切り":["切|き","り"],"予約":["予約|よやく"],"人数":["人数|にんずう"],"出て":["出|で","て"],"正解":["正解|せいかい"],"送り":["送|おく","り"],"口":["口|くち"],"回":["回|かい"],"出し":["出|だ","し"],"左右":["左右|さゆう"],"反対":["反対|はんたい"],"図鑑":["図鑑|ずかん"],"配達":["配達|はいたつ"],"納豆":["納豆|なっとう"],"秒":["秒|びょう"],"受け取る":["受|う","け","取|と","る"],"週間":["週間|しゅうかん"],"上が":["上|あ","が"],"待て":["待|ま","て"],"短い":["短|みじか","い"],"手":["手|て"],"焼け":["焼|や","け"],"注文":["注文|ちゅうもん"],"箱":["箱|はこ"],"笑顔":["笑顔|えがお"],"昼":["昼|ひる"],"動か":["動|うご","か"],"多い":["多|おお","い"],"見ら":["見|み","ら"],"戻す":["戻|もど","す"],"絵":["絵|え"],"追加":["追加|ついか"],"使わ":["使|つか","わ"],"変え":["変|か","え"],"約":["約|やく"],"草":["草|くさ"],"抜き":["抜|ぬ","き"],"少ない":["少|すく","ない"],"返し":["返|かえ","し"],"出せ":["出|だ","せ"],"値":["値|あたい"],"野菜":["野菜|やさい"],"通信":["通信|つうしん"],"待っ":["待|ま","っ"],"各端末":["各端末|かくたんまつ"],"確か":["確|たし","か"],"引っ":["引|ひ","っ"],"前":["前|まえ"],"署名":["署名|しょめい"],"以外":["以外|いがい"],"花びら":["花|はな","びら"],"混ぜ":["混|ま","ぜ"],"入力":["入力|にゅうりょく"],"穴":["穴|あな"],"裏返し":["裏返|うらかえ","し"],"合い":["合|あ","い"],"肉":["肉|にく"],"遊ぶ":["遊|あそ","ぶ"],"育っ":["育|そだ","っ"],"丸か":["丸|まる","か"],"入っ":["入|いっ","っ"],"魚":["魚|さかな"],"同時に":["同時|どうじ","に"],"読む":["読|よ","む"],"見つ":["見|み","つ"],"強化":["強化|きょうか"],"確認":["確認|かくにん"],"今か":["今|いま","か"],"届い":["届|とど","い"],"汁気":["汁気|しるけ"],"全員":["全員|ぜんいん"],"基本":["基本|きほん"],"量":["量|りょう"],"説明":["説明|せつめい"],"時に":["時|とき","に"],"結果":["結果|けっか"],"包丁":["包丁|ほうちょう"],"火":["火|ひ"],"包み":["包|つつ","み"],"紙":["紙|かみ"],"状態":["状態|じょうたい"],"古い":["古|ふる","い"],"保存":["保存|ほぞん"],"買っ":["買|か","っ"],"解放":["解放|かいほう"],"伝説":["伝説|でんせつ"],"黒い":["黒|くろ","い"],"協力":["協力|きょうりょく"],"合計":["合計|ごうけい"],"自由":["自由|じゆう"],"切れ":["切|き","れ"],"今まで":["今|いま","まで"],"足す":["足|た","す"],"飾り":["飾|かざ","り"],"加減":["加減|かげん"],"小銭":["小銭|こぜに"],"数え":["数|かぞ","え"],"計っ":["計|はか","っ"],"杯":["杯|はい"],"作っ":["作|つく","っ"],"運営":["運営|うんえい"],"月見":["月見|つきみ"],"上":["上|うえ"],"指":["指|ゆび"],"回す":["回|まわ","す"],"演出":["演出|えんしゅつ"],"多す":["多|おお","す"],"白":["白|しろ"],"計り":["計|はか","り"],"方":["方|ほう"],"招待":["招待|しょうたい"],"星":["星|ほし"],"耐熱":["耐熱|たいねつ"],"復元":["復元|ふくげん"],"祝い":["祝|いわ","い"],"酵母":["酵母|こうぼ"],"来店":["来店|らいてん"],"二重":["二重|にじゅう"],"来な":["来|こ","な"],"作成中":["作成中|さくせいちゅう"],"無料券":["無料券|むりょうけん"],"自分":["自分|じぶん"],"横":["横|よこ"],"半分":["半分|はんぶん"],"刺身用":["刺身用|さしみよう"],"数字":["数字|すうじ"],"見て":["見|み","て"],"会計":["会計|かいけい"],"顔":["顔|かお"],"涙":["涙|なみだ"],"気に入り":["気|き","に","入|い","り"],"音":["音|おと"],"絵本":["絵本|えほん"],"見た目":["見|み","た","目|め"],"木目":["木目|もくめ"],"春巻":["春巻|はるまき"],"停止":["停止|ていし"],"理由":["理由|りゆう"],"集め":["集|あつ","め"],"飾る":["飾|かざ","る"],"称号":["称号|しょうごう"],"中心":["中心|ちゅうしん"],"沸":["沸|ふつ"],"湯":["湯|ゆ"],"終了":["終了|しゅうりょう"],"空い":["空|あ","い"],"分":["分|ふん"],"組み合わせ":["組|く","み","合|あ","わせ"],"元に":["元|もと","に"],"持っ":["持|も","っ"],"動物":["動物|どうぶつ"],"名人":["名人|めいじん"],"達成":["達成|たっせい"],"動い":["動|うご","い"],"足":["足|あし"],"吉":["吉|きち"],"間":["間|かん"],"急ぎ":["急|いそ","ぎ"],"竹":["竹|たけ"],"回し":["回|まわ","し"],"戻っ":["戻|もど","っ"],"遊び":["遊|あそ","び"],"型":["型|かた"],"読":["読|どく"],"力":["力|ちから"],"分前":["分前|ふんまえ"],"輪切り":["輪切|わぎ","り"],"油":["油|あぶら"],"市販":["市販|しはん"],"参加":["参加|さんか"],"来る":["来|く","る"],"作":["作|さく"],"続け":["続|つづ","け"],"道具":["道具|どうぐ"],"速く":["速|はや","く"],"場":["場|ば"],"作り":["作|つく","り"],"長押":["長押|なげし"],"用":["用|よう"],"絵文字":["絵文字|えもじ"],"日目":["日目|にちめ"],"見る":["見|み","る"],"作業":["作業|さぎょう"],"入る":["入|い","る"],"着い":["着|つ","い"],"見た":["見|み","た"],"幽霊":["幽霊|ゆうれい"],"手伝っ":["手伝|てつだ","っ"],"木":["木|き"],"何問":["何問|なんもん"],"描き":["描|えが","き"],"直す":["直|なお","す"],"満杯":["満杯|まんぱい"],"雑煮":["雑煮|ぞうに"],"願い":["願|ねが","い"],"好き":["好|す","き"],"預か":["預|あず","か"],"並び":["並|なら","び"],"溶":["溶|よう"],"土台":["土台|どだい"],"信じ":["信|しん","じ"],"何時":["何時|なんじ"],"青い":["青|あお","い"],"波":["波|なみ"],"更新":["更新|こうしん"],"金":["金|きん"],"高い":["高|たか","い"],"食べた":["食|た","べた"],"氷水":["氷水|こうりみず"],"払い方":["払|はら","い","方|かた"],"今":["今|いま"],"倍":["倍|ばい"],"一覧":["一覧|いちらん"],"作業台":["作業台|さぎょうだい"],"増やす":["増|ふ","やす"],"大会":["大会|たいかい"],"風船":["風船|ふうせん"],"小さい":["小|ちー","さい"],"遊んで":["遊|あそ","んで"],"尾":["尾|お"],"放置":["放置|ほうち"],"焦げ":["焦|こ","げ"],"交換":["交換|こうかん"],"絞り":["絞|しぼ","り"],"袋":["袋|ふくろ"],"圏外":["圏外|けんがい"],"大博":["大博|たいはく"],"士":["士|さむらい"],"大き":["大|おお","き"],"時間切れ":["時間切|じかんぎ","れ"],"別に":["別|べつ","に"],"置く":["置|お","く"],"後":["後|のち"],"誰も":["誰|だれ","も"],"選ば":["選|えら","ば"],"選ぶ":["選|えら","ぶ"],"人以上":["人以上|ひといじょう"],"使え":["使|つか","え"],"共通":["共通|きょうつう"],"内容":["内容|ないよう"],"夕方":["夕方|ゆうがた"],"未満":["未満|みまん"],"器":["器|うつわ"],"神経衰弱":["神経衰弱|しんけいすいじゃく"],"王":["王|おう"],"三角":["三角|さんかく"],"包む":["包|つつ","む"],"買う":["買|か","う"],"新":["新|しん"],"目標":["目標|もくひょう"],"離す":["離|はな","す"],"検索中":["検索中|けんさくちゅう"],"取り出し":["取|と","り","出|だ","し"],"粉":["粉|こな"],"液体":["液体|えきたい"],"調味料":["調味料|ちょうみりょう"],"最高":["最高|さいこう"],"連続":["連続|れんぞく"],"畑":["畑|はたけ"],"記録":["記録|きろく"],"中に":["中|なか","に"],"覚え":["覚|おぼ","え"],"減る":["減|へ","る"],"夜空":["夜空|よぞら"],"遊":["遊|ゆう"],"届き":["届|とど","き"],"天丼":["天丼|てんどん"],"帰っ":["帰|かえ","っ"],"豆知識":["豆知識|まめちしき"],"白玉":["白玉|しろだま"],"紫":["紫|むらさき"],"盛り":["盛|も","り"],"匹":["匹|ひき"],"無料":["無料|むりょう"],"何":["何|なに"],"対応":["対応|たいおう"],"着せ":["着|き","せ"],"替え":["替|か","え"],"載る":["載|の","る"],"天ぷら":["天|てん","ぷら"],"簡単":["簡単|かんたん"],"大人":["大人|おとな"],"順に":["順|じゅん","に"],"読み込み":["読|よ","み","込|こ","み"],"途中":["途中|とちゅう"],"何人":["何人|なんにん"],"来ま":["来|き","ま"],"何枚":["何枚|なんまい"],"周":["周|しゅう"],"当て":["当|あ","て"],"負け":["負|ま","け"],"種類":["種類|しゅるい"],"対戦":["対戦|たいせん"],"印":["印|いん"],"長く":["長|なが","く"],"待つ":["待|ま","つ"],"公式":["公式|こうしき"],"登録":["登録|とうろく"],"動く":["動|うご","く"],"朝":["朝|あさ"],"座標":["座標|ざひょう"],"生":["生|なま"],"入力中":["入力中|にゅうりょくちゅう"],"文字":["文字|もじ"],"消さ":["消|け","さ"],"多め":["多|おお","め"],"始まり":["始|はじ","まり"],"効果":["効果|こうか"],"今い":["今|いま","い"],"方を":["方|ほう","を"],"出や":["出|で","や"],"別の":["別|べつ","の"],"暗い":["暗|くら","い"],"大きく":["大|おお","きく"],"左手":["左手|ひだりて"],"吹き出し":["吹|ふ","き","出|だ","し"],"上の":["上|うえ","の"],"中の":["中|なか","の"],"見え":["見|み","え"],"煮て":["煮|に","て"],"使って":["使|つか","って"],"位":["位|くらい"],"来た":["来|き","た"],"生まれ":["生|う","まれ"],"算":["算|さん"],"残す":["残|のこ","す"],"出か":["出|で","か"],"完成":["完成|かんせい"],"差し引き":["差|さ","し","引|ひ","き"],"通り":["通|とう","り"],"以上":["以上|いじょう"],"夜":["夜|よる"],"下":["下|した"],"組":["組|くみ"],"天気":["天気|てんき"],"時間帯":["時間帯|じかんたい"],"渡す":["渡|わた","す"],"花束":["花束|はなたば"],"蝶":["蝶|ちょう"],"向き":["向|む","き"],"済み":["済|す","み"],"変化":["変化|へんか"],"捨て":["捨|す","て"],"向け":["向|む","け"],"背景":["背景|はいけい"],"表示し":["表示|ひょうじ","し"],"時計":["時計|とけい"],"点":["点|てん"],"食べ":["食|た","べ"],"麦わら":["麦|むぎ","わら"],"帽子":["帽子|ぼうし"],"青":["青|あお"],"月曜":["月曜|げつよう"],"複数":["複数|ふくすう"],"可":["可|か"],"始ま":["始|はじ","ま"],"本物":["本物|ほんもの"],"桁":["桁|けた"],"黄色い":["黄色|きいろ","い"],"指さ":["指|さ","さ"],"管理者":["管理者|かんりしゃ"],"鉄火":["鉄火|てっか"],"延長":["延長|えんちょう"],"焼い":["焼|や","い"],"回目":["回目|かいめ"],"巻き":["巻|ま","き"],"耳":["耳|みみ"],"左":["左|ひだり"],"短す":["短|みじか","す"],"最少":["最少|さいしょう"],"内装":["内装|ないそう"],"実績":["実績|じっせき"],"計算":["計算|けいさん"],"棚":["棚|たな"],"模様":["模様|もよう"],"検索":["検索|けんさく"],"水気":["水気|みずけ"],"揚げ":["揚|あ","げ"],"受け持つ":["受|う","け","持|も","つ"],"申し":["申|もう","し"],"重ね":["重|おも","ね"],"場所":["場所|ばしょ"],"花火":["花火|はなび"],"物":["物|もの"],"引き分け":["引|ひ","き","分|わ","け"],"最速":["最速|さいそく"],"一皿":["一皿|ひとさら"],"大豆":["大豆|だいず"],"作ら":["作|つく","ら"],"鬼":["鬼|おに"],"上に":["上|うえ","に"],"完了":["完了|かんりょう"],"温め":["温|あたた","め"],"赤":["赤|あか"],"以内":["以内|いない"],"風":["風|かぜ"],"好み":["好|この","み"],"財布":["財布|さいふ"],"交代":["交代|こうたい"],"小":["小|しょう"],"旗":["旗|はた"],"必要":["必要|ひつよう"],"丸く":["丸|まる","く"],"平ら":["平|たい","ら"],"両面":["両面|りょうめん"],"流れ":["流|なが","れ"],"裏で":["裏|うら","で"],"少な":["少|すく","な"],"細く":["細|こま","く"],"元気":["元気|げんき"],"夏":["夏|なつ"],"海":["海|うみ"],"首":["首|くび"],"伝え":["伝|つた","え"],"日前":["日前|にちまえ"],"出ま":["出|で","ま"],"戻し":["戻|もど","し"],"回数":["回数|かいすう"],"釜玉":["釜玉|かまたま"],"一言":["一言|ひとこと"],"送れ":["送|おく","れ"],"未":["未|ひつじ"],"肌":["肌|はだ"],"遊ぼ":["遊|あそ","ぼ"],"楽":["楽|らく"],"正確":["正確|せいかく"],"止め":["止|と","め"],"読み":["読|よ","み"],"送っ":["送|おく","っ"],"開い":["開|ひら","い"],"届く":["届|とど","く"],"牛乳":["牛乳|ぎゅうにゅう"],"固め":["固|かた","め"],"食":["食|しょく"],"何個":["何個|なんこ"],"止めら":["止|や","めら"],"現金":["現金|げんきん"],"待機":["待機|たいき"],"小口":["小口|こぐち"],"明日":["明日|あした"],"引け":["引|ひ","け"],"日本":["日本|にっぽん"],"計量":["計量|けいりょう"],"種":["種|たね"],"恵方":["恵方|えほう"],"品":["品|ひん"],"操作":["操作|そうさ"],"分け":["分|わ","け"],"残り":["残|のこ","り"],"中身":["中身|なかみ"],"明るい":["明|あか","るい"],"仕分け":["仕分|しわ","け"],"距離":["距離|きょり"],"冷ま":["冷|さ","ま"],"青空":["青空|あおぞら"],"読み取り":["読|よ","み","取|と","り"],"書き":["書|か","き"],"冷蔵庫":["冷蔵庫|れいぞうこ"],"具":["具|ぐ"],"手伝う":["手伝|てつだ","う"],"王冠":["王冠|おうかん"],"大満足":["大満足|だいまんぞく"],"払っ":["払|はら","っ"],"弱火":["弱火|よわび"],"決め":["決|き","め"],"開け":["開|ひら","け"],"週":["週|しゅう"],"飾っ":["飾|かざ","っ"],"下に":["下|した","に"],"先に":["先|さき","に"],"渡し":["渡|わた","し"],"帯":["帯|おび"],"注ぐ":["注|そそ","ぐ"],"呼ぶ":["呼|よ","ぶ"],"乾燥":["乾燥|かんそう"],"付け":["付|つ","け"],"雨":["雨|あめ"],"答え":["答|こた","え"],"毎日":["毎日|まいにち"],"最近":["最近|さいきん"],"表示":["表示|ひょうじ"],"紺":["紺|こん"],"強い":["強|つよ","い"],"効く":["効|き","く"],"洋食":["洋食|ようしょく"],"節":["節|ふし"],"見方":["見方|みかた"],"前か":["前|ぜん","か"],"決ま":["決|き","ま"],"丸":["丸|まる"],"描く":["描|えが","く"],"順":["順|じゅん"],"見に":["見|み","に"],"来ら":["来|こ","ら"],"注文中":["注文中|ちゅうもんちゅう"],"見や":["見|み","や"],"札":["札|さつ"],"硬貨":["硬貨|こうか"],"開催中":["開催中|かいさいちゅう"],"起動":["起動|きどう"],"待ち時間":["待|ま","ち","時間|じかん"],"完成品":["完成品|かんせいひん"],"記念撮影":["記念撮影|きねんさつえい"],"花":["花|はな"],"成績":["成績|せいせき"],"済":["済|すみ"],"取り出す":["取|と","り","出|だ","す"],"大行":["大行|たいこう"],"列":["列|れつ"],"登場":["登場|とうじょう"],"正月":["正月|しょうがつ"],"板チョコ":["板|いた","チョコ"],"小麦粉":["小麦粉|こむぎこ"],"目":["目|め"],"公開":["公開|こうかい"],"届か":["届|とど","か"],"持ち物":["持|も","ち","物|もの"],"時間前":["時間前|じかんまえ"],"晴れ":["晴|は","れ"],"何周":["何周|なんしゅう"],"使":["使|し"],"高さ":["高|たか","さ"],"人中":["人中|にんちゅう"],"重く":["重|おも","く"],"間に合わ":["間|ま","に","合|あ","わ"],"並べ":["並|なら","べ"],"文":["文|ぶん"],"欄":["欄|らん"],"押し":["押|お","し"],"足り":["足|た","り"],"時":["時|とき"],"問":["問|とん"],"振動":["振動|しんどう"],"二人":["二人|ふたり"],"丁":["丁|ちょう"],"単位":["単位|たんい"],"重ねる":["重|かさ","ねる"],"暗く":["暗|くら","く"],"次":["次|つぎ"],"土":["土|つち"],"進め":["進|すす","め"],"実行":["実行|じっこう"],"流し":["流|なが","し"],"順位":["順位|じゅんい"],"仕様":["仕様|しよう"],"甘露":["甘露|かんろ"],"大福":["大福|だいふく"],"返事":["返事|へんじ"],"記憶":["記憶|きおく"],"中華":["中華|ちゅうか"],"難しさ":["難|むつか","しさ"],"黒":["黒|くろ"],"残ら":["残|のこ","ら"],"呼べ":["呼|よ","べ"],"目盛り":["目盛|めも","り"],"塩焼":["塩焼|しおやき"],"実":["実|み"],"奥":["奥|おく"],"戻る":["戻|もど","る"],"消え":["消|き","え"],"設定画面":["設定画面|せっていがめん"],"博士":["博士|はかせ"],"帰ら":["帰|かえ","ら"],"切り口":["切|き","り","口|くち"],"軽く":["軽|かる","く"],"煮つ":["煮|に","つ"],"作成":["作成|さくせい"],"煮込み":["煮込|にこ","み"],"酢":["酢|す"],"手本":["手本|てほん"],"何も":["何|なに","も"],"歩き":["歩|ある","き"],"胸":["胸|むね"],"下の":["下|した","の"],"読んで":["読|よ","んで"],"両方":["両方|りょうほう"],"仕上げ":["仕上|しあ","げ"],"大きさ":["大|おお","きさ"],"本人":["本人|ほんにん"],"作れ":["作|つく","れ"],"画像":["画像|がぞう"],"停止中":["停止中|ていしちゅう"],"来て":["来|き","て"],"鉄板":["鉄板|てっぱん"],"長い":["長|なが","い"],"熱い":["熱|あつ","い"],"最大":["最大|さいだい"],"対":["対|つい"],"巻く":["巻|ま","く"],"引き継ぎ":["引|ひ","き","継|つ","ぎ"],"所":["所|ところ"],"椅子":["椅子|いす"],"秒後":["秒後|びょうご"],"用意す":["用意|ようい","す"],"電卓":["電卓|でんたく"],"呼ん":["呼|よ","ん"],"見":["見|けん"],"光っ":["光|ひか","っ"],"進み":["進|すす","み"],"書い":["書|か","い"],"雪":["雪|ゆき"],"通す":["通|とう","す"],"選択":["選択|せんたく"],"出発":["出発|しゅっぱつ"],"落ちる":["落|お","ちる"],"速い":["速|はや","い"],"一度":["一度|いちど"],"買え":["買|か","え"],"回そ":["回|まわ","そ"],"仕事量":["仕事量|しごとりょう"],"広く":["広|ひろ","く"],"受け持ち":["受|う","け","持|も","ち"],"起動し":["起動|きどう","し"],"準備":["準備|じゅんび"],"受け":["受|う","け"],"個":["個|こ"],"幸":["幸|さち"],"一回":["一回|いっかい"],"年越し":["年越|としこ","し"],"一":["一|いち"],"位置":["位置|いち"],"例":["例|れい"],"外し":["外|はず","し"],"壁紙":["壁紙|かべがみ"],"先":["先|さき"],"知って":["知|し","って"],"空き":["空|あ","き"],"大活躍":["大活躍|だいかつやく"],"動き":["動|うご","き"],"減ら":["減|へ","ら"],"海鮮":["海鮮|かいせん"],"期間":["期間|きかん"],"一人":["一人|ひとり"],"殻":["殻|から"],"引き":["引|ひ","き"],"切れ目":["切|き","れ","目|め"],"飛び":["飛|と","び"],"散り":["散|ち","り"],"進行":["進行|しんこう"],"夏野菜":["夏野菜|なつやさい"],"返す":["返|かえ","す"],"足し":["足|た","し"],"不要":["不要|ふよう"],"用意し":["用意|ようい","し"],"具合":["具合|ぐあい"],"作ろ":["作|つく","ろ"],"早押し":["早押|はやお","し"],"定食":["定食|ていしょく"],"回り":["回|まわ","り"],"貯金箱":["貯金箱|ちょきんばこ"],"台":["台|だい"],"強火":["強火|つよび"],"書きこみ":["書|か","きこみ"],"出さ":["出|だ","さ"],"効果音":["効果音|こうかおん"],"線":["線|せん"],"残っ":["残|のこ","っ"],"択":["択|たく"],"泡立て器":["泡立|あわた","て","器|き"],"最後":["最後|さいご"],"強く":["強|つよ","く"],"煮る":["煮|に","る"],"左右交互":["左右交互|さゆうこうご"],"上で":["上|うえ","で"],"盛る":["盛|も","る"],"素":["素|もと"],"担当":["担当|たんとう"],"上手":["上手|じょうず"],"何回":["何回|なんかい"],"押せ":["押|お","せ"],"天津飯":["天津飯|てんしんはん"],"丸い":["丸|まる","い"],"安い":["安|やす","い"],"応援":["応援|おうえん"],"海藻":["海藻|かいそう"],"反応":["反応|はんのう"],"取る":["取|と","る"],"軽い":["軽|かる","い"],"串":["串|くし"],"取っ":["取|と","っ"],"使い方":["使|つか","い","方|かた"],"正しい":["正|ただ","しい"],"多く":["多|おお","く"],"息":["息|いき"],"石":["石|いし"],"洗":["洗|せん"],"直接":["直接|ちょくせつ"],"分く":["分|わ","く"],"冷凍":["冷凍|れいとう"],"目玉焼":["目玉焼|めだまやき"],"甘く":["甘|あま","く"],"飾れ":["飾|かざ","れ"],"日間":["日間|にちかん"],"違い":["違|ちが","い"],"発見":["発見|はっけん"],"芽":["芽|め"],"毒":["毒|どく"],"豆":["豆|まめ"],"育て":["育|そだ","て"],"未発見":["未発見|みはっけん"],"鍋":["鍋|なべ"],"節分":["節分|せつぶん"],"注い":["注|そそ","い"],"日連":["日連|にちれん"],"続":["続|ぞく"],"汚れ":["汚|よご","れ"],"準備中":["準備中|じゅんびちゅう"],"本":["本|ほん"],"引い":["引|ひ","い"],"花畑":["花畑|はなはた"],"氷":["氷|こおり"],"読み方":["読|よ","み","方|かた"],"冷やす":["冷|ひ","やす"],"日付":["日付|ひづけ"],"招き":["招|まね","き"],"計れ":["計|はか","れ"],"端数":["端数|はすう"],"後の":["後|のち","の"],"試す":["試|ため","す"],"小吉":["小吉|しょうきち"],"洗え":["洗|あら","え"],"漢字":["漢字|かんじ"],"合は":["合|あ","は"],"壁":["壁|かべ"],"放っ":["放|ほうっ","っ"],"押す":["押|お","す"],"選べ":["選|えら","べ"],"合図":["合図|あいず"],"探せ":["探|さが","せ"],"量る":["量|はか","る"],"自然":["自然|しぜん"],"山":["山|やま"],"背":["背|せ"],"中国":["中国|ちゅうごく"],"広ま":["広|ひろ","ま"],"配達時":["配達時|はいたつじ"],"丸め":["丸|まる","め"],"止まり":["止|ど","まり"],"中華鍋":["中華鍋|ちゅうかなべ"],"大":["大|だい"],"洗っ":["洗|あら","っ"],"手前":["手前|てまえ"],"野菜炒め":["野菜炒|やさいいた","め"],"中華麺":["中華麺|ちゅうかめん"],"観葉植物":["観葉植物|かんようしょくぶつ"],"手伝い":["手伝|てつだ","い"],"使い":["使|つか","い"],"側":["側|がわ"],"感じ":["感|かん","じ"],"回遊":["回遊|かいゆう"],"集まる":["集|あつ","まる"],"何往復":["何往復|なんおうふく"],"上書き":["上書|うわか","き"],"冷水":["冷水|ひやみず"],"全店":["全店|ぜんてん"],"制覇":["制覇|せいは"],"大盛り":["大盛|おおも","り"],"題":["題|だい"],"本当":["本当|ほんとう"],"太さ":["太|ふと","さ"],"問を":["問|と","を"],"第":["第|だい"],"料理名":["料理名|りょうりめい"],"右":["右|みぎ"],"表面":["表面|ひょうめん"],"幅":["幅|はば"],"作り直す":["作|つく","り","直|なお","す"],"飯":["飯|めし"],"見習い":["見習|みなら","い"],"植物":["植物|しょくぶつ"],"最高記録":["最高記録|さいこうきろく"],"今回":["今回|こんかい"],"急い":["急|いそ","い"],"新記録":["新記録|しんきろく"],"新着":["新着|しんちゃく"],"他":["他|ほか"],"持と":["持|も","と"],"下端":["下端|かたん"],"溶き":["溶|と","き"],"開始前":["開始前|かいしまえ"],"大阪":["大阪|おおさか"],"言わ":["言|い","わ"],"月":["月|がつ"],"対戦中":["対戦中|たいせんちゅう"],"巻":["巻|かん"],"消し":["消|け","し"],"目に":["目|め","に"],"成分":["成分|せいぶん"],"解凍":["解凍|かいとう"],"使用中":["使用中|しようちゅう"],"曲":["曲|きょく"],"洗い":["洗|あら","い"],"毎":["毎|まい"],"打ち":["打|う","ち"],"次に":["次|つぎ","に"],"示し":["示|しめ","し"],"退出":["退出|たいしゅつ"],"割合":["割合|わりあい"],"成功":["成功|せいこう"],"小物":["小物|こもの"],"赤く":["赤|あか","く"],"広が":["広|ひろ","が"],"引きつぎ":["引|ひ","きつぎ"],"石窯":["石窯|いしがま"],"帳":["帳|ちょう"],"分後":["分後|ふんご"],"広げ":["広|ひろ","げ"],"芸術家":["芸術家|げいじゅつか"],"複数人":["複数人|ふくすうにん"],"割り当て":["割|わ","り","当|あ","て"],"呼び":["呼|よ","び"],"大好き":["大好|だいす","き"],"終わり":["終|お","わり"],"祭り":["祭|まつ","り"],"遠い":["遠|とお","い"],"九九":["九九|くく"],"下ご":["下|さ","ご"],"応答":["応答|おうとう"],"外付け":["外付|そとつ","け"],"赤い":["赤|あか","い"],"缶":["缶|かん"],"勝負":["勝負|しょうぶ"],"確認す":["確認|かくにん","す"],"卵":["卵|たまご"],"大吉":["大吉|だいきち"],"期限":["期限|きげん"],"着物":["着物|きもの"],"受け取っ":["受|う","け","取|と","っ"],"冷や":["冷|ひ","や"],"置け":["置|お","け"],"抜け":["抜|ぬ","け"],"温野菜":["温野菜|おんやさい"]},"c":{"細":"さい","術":"じゅつ","止":"し","真":"まこと","試":"し","混":"こん","元":"もと","各":"かく","抜":"ばつ","揚":"よう","心":"こころ","阪":"さか","終":"おわり","制":"せい","分":"ふん","手":"て","書":"かき","置":"ち","位":"くらい","植":"しょく","検":"けん","参":"さん","黒":"くろ","藻":"も","輪":"わ","夜":"よる","種":"たね","設":"せつ","倍":"ばい","交":"こう","組":"くみ","本":"ほん","麺":"めん","明":"めい","以":"い","写":"しゃ","調":"ちょう","形":"かたち","功":"こう","冠":"かん","量":"りょう","入":"にゅう","幽":"ゆう","砂":"すな","曲":"きょく","符":"ふ","玉":"たま","達":"とおる","団":"だん","内":"ない","首":"くび","釜":"かま","安":"あん","当":"とう","毒":"どく","択":"たく","定":"てい","窯":"かま","残":"ざん","可":"か","氷":"こおり","毎":"まい","発":"はつ","新":"しん","貨":"か","生":"なま","続":"ぞく","表":"おもて","晴":"せい","青":"あお","紙":"かみ","国":"くに","券":"けん","丼":"どんぶり","理":"り","成":"せい","画":"が","台":"だい","季":"き","保":"ほ","準":"じゅん","全":"ぜん","公":"こう","何":"なに","引":"ひき","他":"ほか","春":"はる","先":"さき","皿":"さら","型":"かた","母":"はは","進":"すすむ","札":"さつ","映":"えい","短":"たん","夕":"ゆう","糖":"とう","押":"おう","士":"さむらい","中":"なか","円":"えん","録":"ろく","図":"ず","管":"かん","感":"かん","索":"さく","由":"ゆ","描":"びょう","粉":"こな","決":"けつ","所":"ところ","卓":"すぐる","弱":"じゃく","消":"しょう","閉":"へい","列":"れつ","芸":"げい","軍":"ぐん","店":"みせ","軽":"けい","強":"きょう","紺":"こん","観":"かん","酵":"こう","鉄":"てつ","立":"りつ","座":"ざ","鬼":"おに","渡":"わたり","天":"てん","大":"だい","足":"あし","客":"きゃく","返":"へん","電":"でん","連":"れん","料":"りょう","下":"した","洗":"せん","枚":"まい","匹":"ひき","持":"じ","証":"しょう","対":"つい","材":"ざい","値":"あたい","背":"せ","洋":"ひろし","切":"せつ","小":"しょう","署":"しょ","旗":"はた","雑":"ざつ","状":"じょう","育":"いく","海":"うみ","受":"じゅ","燥":"そう","緒":"お","布":"ぬの","数":"かず","長":"ちょう","了":"りょう","服":"ふく","神":"かみ","盛":"じょう","味":"あじ","点":"てん","財":"ざい","業":"ぎょう","部":"ぶ","木":"き","見":"けん","化":"か","次":"つぎ","開":"かい","耐":"たい","登":"とう","束":"そく","博":"ひろし","装":"そう","祭":"まつり","難":"なん","離":"り","裏":"うら","合":"ごう","油":"あぶら","貯":"ちょ","算":"さん","付":"つき","満":"まん","面":"めん","放":"ほう","後":"のち","継":"けい","涙":"なみだ","行":"ぎょう","節":"ふし","草":"くさ","泡":"あわ","汁":"しる","戦":"せん","息":"いき","近":"きん","古":"こ","躍":"やく","現":"げん","竹":"たけ","加":"か","前":"まえ","記":"き","仕":"し","端":"はじ","探":"たん","茶":"ちゃ","液":"えき","打":"だ","第":"だい","呼":"こ","経":"けい","配":"はい","絵":"え","予":"あらかじめ","右":"みぎ","類":"るい","恵":"めぐみ","少":"しょう","基":"もと","鮮":"せん","完":"かん","意":"い","帳":"ちょう","耳":"みみ","昼":"ひる","態":"たい","反":"はん","露":"つゆ","焼":"やき","限":"げん","方":"ほう","届":"とどけ","称":"しょう","個":"こ","好":"こう","再":"さい","奥":"おく","接":"せつ","起":"き","一":"いち","麦":"むぎ","野":"の","暗":"あん","簡":"かん","王":"おう","華":"はな","存":"そん","集":"しゅう","果":"か","替":"かえ","例":"れい","高":"たか","壁":"かべ","豆":"まめ","板":"いた","容":"よう","冷":"れい","音":"おと","自":"じ","速":"そく","金":"きん","通":"とおり","乾":"いぬい","期":"き","順":"じゅん","変":"へん","船":"ふね","複":"ふく","様":"さま","計":"けい","績":"せき","月":"がつ","食":"しょく","事":"こと","必":"ひつ","銭":"せん","援":"えん","示":"じ","固":"こ","硬":"こう","炒":"しょう","三":"さん","応":"おう","距":"きょ","物":"もの","凍":"とう","山":"やま","名":"めい","週":"しゅう","知":"ち","空":"そら","載":"さい","帰":"き","巻":"かん","向":"こう","印":"いん","指":"ゆび","協":"きょう","看":"かん","読":"どく","殻":"から","柄":"がら","重":"じゅう","衰":"すい","覚":"かく","遠":"えん","選":"せん","用":"よう","雨":"あめ","幸":"さち","屋":"や","号":"ごう","景":"けい","横":"よこ","違":"い","地":"ち","雪":"ゆき","催":"さい","左":"ひだり","活":"かつ","度":"ど","者":"もの","言":"げん","担":"たん","桁":"けた","題":"だい","更":"こう","作":"さく","簿":"ぼ","顔":"かお","覧":"らん","吉":"きち","要":"よう","広":"こう","漢":"かん","出":"しゅつ","良":"りょう","線":"せん","乳":"ちち","模":"も","沸":"ふつ","不":"ふ","販":"はん","腐":"ふ","負":"ふ","芽":"め","石":"いし","念":"ねん","効":"こう","庫":"こ","圏":"けん","結":"けつ","来":"らい","復":"ふく","約":"やく","最":"さい","単":"たん","口":"くち","二":"に","火":"ひ","説":"せつ","星":"ほし","運":"うん","皮":"かわ","捨":"しゃ","早":"そう","無":"む","周":"しゅう","解":"かい","任":"にん","多":"た","像":"ぞう","追":"つい","汚":"お","番":"ばん","子":"こ","互":"ご","器":"うつわ","招":"しょう","具":"ぐ","杯":"はい","伝":"でん","今":"いま","往":"おう","赤":"あか","会":"かい","済":"すみ","平":"たいら","角":"かく","込":"こみ","願":"がん","誰":"だれ","津":"つ","色":"いろ","熱":"ねつ","刺":"とげ","然":"ぜん","式":"しき","福":"ふく","尾":"お","差":"さ","歩":"ほ","回":"かい","牛":"うし","相":"そう","紫":"むらさき","直":"ちょく","家":"いえ","仲":"なか","憶":"おく","払":"ふつ","納":"のう","霊":"れい","年":"ねん","急":"きゅう","楽":"らく","抹":"まつ","道":"みち","外":"そと","介":"すけ","停":"てい","幅":"はば","答":"こたえ","戻":"れい","蔵":"くら","魚":"さかな","溶":"よう","動":"どう","上":"うえ","甘":"かん","包":"つつみ","場":"ば","絞":"こう","笑":"わらい","肉":"にく","釣":"つり","素":"もと","花":"はな","文":"ぶん","申":"さる","減":"げん","湯":"ゆ","使":"し","酢":"す","信":"しん","実":"み","増":"ぞう","波":"なみ","棚":"たな","力":"ちから","畑":"はたけ","勝":"かち","同":"どう","影":"かげ","塩":"しお","葉":"は","飾":"しょく","振":"しん","始":"し","撮":"さつ","夏":"なつ","緑":"みどり","身":"み","串":"くし","遊":"ゆう","煮":"に","覇":"は","初":"はつ","預":"よ","飯":"めし","飛":"ひ","鑑":"かん","缶":"かん","黄":"き","字":"じ","演":"えん","両":"りょう","時":"とき","白":"しろ","途":"と","認":"にん","習":"しゅう","確":"かく","練":"れん","退":"たい","帽":"ぼう","割":"わり","気":"き","肌":"はだ","末":"まつ","水":"みず","待":"たい","注":"ちゅう","半":"はん","問":"とん","別":"べつ","市":"し","吹":"すい","目":"め","箱":"はこ","越":"えつ","曜":"よう","人":"にん","換":"かん","丁":"ちょう","蝶":"ちょう","落":"らく","九":"きゅう","送":"そう","間":"かん","営":"えい","丸":"まる","米":"こめ","太":"た","未":"ひつじ","土":"つち","欄":"らん","光":"ひかり","体":"からだ","袋":"ふくろ","買":"ばい","風":"かぜ","識":"しき","共":"とも","帯":"おび","散":"さん","紹":"しょう","流":"りゅう","取":"しゅ","穴":"あな","胸":"むね","秒":"びょう","祝":"しゅく","日":"にち","椅":"い","並":"なみ","品":"ひん","朝":"あさ","操":"みさお","焦":"しょう","側":"がわ","延":"えん","正":"せい","機":"き","員":"いん","着":"ちゃく","備":"び","温":"おん","売":"ばい","標":"しるべ","卵":"たまご","係":"かかり","艦":"かん","菜":"な","鍋":"なべ","代":"だい"}};
+Object.assign(FURI.w, {'遊び方':['遊|あそ', 'び', '方|かた'], '作り方':['作|つく', 'り', '方|かた'], '使い方':['使|つか', 'い', '方|かた'], '読み方':['読|よ', 'み', '方|かた'], '見方':['見|み', '方|かた'], '何人':['何|なん', '人|にん'], '一人':['一人|ひとり'], '二人':['二人|ふたり'], '大人':['大人|おとな'], '今日':['今日|きょう'], '明日':['明日|あした']});
+const FW_MAX = Math.min(10, Object.keys(FURI.w).reduce((a, k) => Math.max(a, k.length), 1));
+const HAS_KAN = /[一-鿿々]/, IS_KAN = /[一-鿿々]/;
+const furiMode = () => LSJ.get('nk:furi', 'off');
+function furiHTML(text, hiraOnly){
+  let i = 0, out = '';
+  const put = (k, r) => { out += r ? (hiraOnly ? esc(r) : `<ruby>${esc(k)}<rt>${esc(r)}</rt></ruby>`) : esc(k); };
+  while (i < text.length){
+    let hit = 0;
+    if (HAS_KAN.test(text.slice(i, i + FW_MAX))) for (let k = Math.min(FW_MAX, text.length - i); k >= 1; k--){ const w = text.substr(i, k); if (FURI.w[w] && HAS_KAN.test(w)){ FURI.w[w].forEach(p => { const [a, b] = p.split('|'); put(a, b || ''); }); hit = k; break; } }
+    if (hit){ i += hit; continue; }
+    const ch = text[i]; if (IS_KAN.test(ch) && FURI.c[ch]) put(ch, FURI.c[ch]); else out += esc(ch); i++;
+  }
+  return out;
+}
+const FURI_SKIP = 'input,textarea,script,style,svg,select,option,.fu,[contenteditable],.nofuri,.admcode,code,pre';
+function furiNode(n, hiraOnly){
+  const p = n.parentElement; if (!p || p.closest(FURI_SKIP)) return;
+  const t = n.nodeValue; if (!t || !HAS_KAN.test(t)) return;
+  const s = document.createElement('span'); s.className = 'fu'; s.dataset.o = t; s.innerHTML = furiHTML(t, hiraOnly); n.replaceWith(s);
+}
+function furiScan(root, mode = furiMode()){
+  if (mode === 'off' || !root || root.nodeType !== 1) return;
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), list = [];
+  for (let n = w.nextNode(); n; n = w.nextNode()) if (HAS_KAN.test(n.nodeValue)) list.push(n);
+  list.forEach(n => furiNode(n, mode === 'hira'));
+}
+function furiUndo(){ $$('span.fu').forEach(s => s.replaceWith(document.createTextNode(s.dataset.o || s.textContent))); }
+function furiApply(){ furiUndo(); document.body.classList.toggle('furi-on', furiMode() === 'ruby'); furiScan(document.body); }
+let FU_PEND = new Set(), FU_RAF = 0;
+new MutationObserver(ms => {
+  if (furiMode() === 'off') return;
+  ms.forEach(m => { if (m.type === 'characterData'){ const p = m.target.parentElement; if (p && !p.closest('.fu')) FU_PEND.add(p); } else m.addedNodes.forEach(n => { if (n.nodeType === 3) FU_PEND.add(n.parentElement); else if (n.nodeType === 1 && !n.classList.contains('fu')) FU_PEND.add(n); }); });
+  if (!FU_RAF) FU_RAF = requestAnimationFrame(() => { FU_RAF = 0; const s = FU_PEND; FU_PEND = new Set(); s.forEach(el => { if (el && el.isConnected) furiScan(el); }); });
+}).observe(document.body, {childList:true, subtree:true, characterData:true});
+if (furiMode() !== 'off') setTimeout(furiApply, 50);
+
+/* ---------- クイズ大会 ---------- */
+const QZ_KIND = {dishIng:'に入っている材料は？', ingName:'この材料の名前は？', dishShop:'はどのお店のメニュー？', dishArt:'はどれ？'};
+let QZV = {key:'', mine:null};
+function qzOptHTML(q, o, i){
+  if (q.k === 'dishIng') return `<i>${A[ING[o].raw]()}</i><b>${esc(ING[o].name)}</b>`;
+  if (q.k === 'ingName') return `<b class="big">${esc(ING[o].name)}</b>`;
+  if (q.k === 'dishShop') return `<b class="big">${esc(shopOf(o).name)}</b>`;
+  const [, id] = o.split(':'); return `<i class="dish">${dishArt(id)}</i>`;
+}
+function qzRender(){
+  const st = NET.st, q0 = st && st.quiz;
+  let box = $('#quizov');
+  if (!q0 || q0.done){ if (box) box.remove(); return; }
+  if (!box){ box = elm('<div id="quizov" class="quizov"></div>'); document.body.append(box); }
+  const host = NET.isHost, now = hostNow(), ps = Object.entries(st.players).filter(([, p]) => !p.ghost);
+  const rank = ps.map(([id, p]) => [id, p, q0.score[id] || 0]).sort((a, b) => b[2] - a[2]);
+  if (q0.ph === 'end'){
+    const key = q0.id + ':end'; if (QZV.key === key) return; QZV.key = key;
+    const mine = q0.score[PID] || 0, paid = LSJ.get('nk:qzPaid', ''), gain = Math.min(150, Math.round(mine / 2));
+    if (paid !== q0.id && !(st.players[PID] || {}).ghost){ LSJ.set('nk:qzPaid', q0.id); if (gain) WALLET.add(gain); sfx('clear'); }
+    box.innerHTML = `<div class="qzcard"><h3>クイズ大会 結果</h3><div class="qzrank">${rank.map(([id, p, s], i) => `<div class="qzr ${i === 0 ? 'top' : ''} ${id === PID ? 'me' : ''}"><em>${i + 1}</em><i>${pArt(p, i === 0 ? 'happy' : 'normal')}</i><b>${esc(p.name || '')}</b><span>${s}点</span></div>`).join('')}</div>
+      <div class="lead">${gain ? `+${gain}コイン` : ''}</div>${host ? '<div class="ov-btns"><button class="btn" data-qz="stop">閉じる</button><button class="btn green" data-qz="again">もう一回</button></div>' : '<div class="lead small">もうすぐ部屋にもどる</div>'}</div>`;
+    return;
+  }
+  const q = q0.qs[q0.i], key = `${q0.id}:${q0.i}:${q0.ph}`;
+  const d = q.d ? dishOf(q.s, q.d) : null, title = q.k === 'ingName' ? 'この材料の名前は？' : `「${d ? d.name : ''}」${QZ_KIND[q.k]}`;
+  if (QZV.key !== key){
+    if (!key.endsWith(':r')) QZV.mine = null; QZV.key = key;
+    const reveal = q0.ph === 'r';
+    box.innerHTML = `<div class="qzcard"><div class="qzhead"><span>第${q0.i + 1}問 / ${q0.qs.length}</span>${host ? '<button class="btn sm" data-qz="stop">やめる</button>' : ''}</div>
+      <div class="qzbar"><em id="qzbar"></em></div><h3 class="qzq">${esc(title)}</h3>
+      ${q.k !== 'dishArt' ? `<div class="qzart">${q.k === 'ingName' ? A[ING[q.c].raw]() : dishArt(q.d)}</div>` : ''}
+      <div class="qzopts ${q.k === 'dishArt' ? 'arts' : ''}">${q.o.map((o, i) => { const who = reveal ? ps.filter(([id]) => q0.ans[id] && q0.ans[id].c === i) : [];
+        return `<button class="qzo ${reveal && i === q.a ? 'ok' : ''} ${reveal && i !== q.a ? 'ng' : ''} ${QZV.mine === i ? 'mine' : ''}" data-qa="${i}" ${reveal ? 'disabled' : ''}>${qzOptHTML(q, o, i)}${who.length ? `<span class="qzwho">${who.map(([, p]) => `<i>${pArt(p, 'happy')}</i>`).join('')}</span>` : ''}</button>`; }).join('')}</div>
+      <div class="qzscore">${rank.map(([id, p, s]) => `<span class="${q0.ans[id] ? 'done' : ''}"><i>${pArt(p)}</i>${s}</span>`).join('')}</div></div>`;
+    if (reveal){ const me = q0.ans[PID]; sfx(me && me.ok ? 'star' : me ? 'nope' : 'tap'); }
+  } else $$('.qzscore span', box).forEach((s, i) => { const r = rank[i]; if (r) s.classList.toggle('done', !!q0.ans[r[0]]); });
+  const bar = $('#qzbar'); if (bar){ const tot = q0.ph === 'q' ? QZ_MS : QZ_REVEAL, left = Math.max(0, q0.until - now); bar.style.width = (left / tot * 100) + '%'; bar.classList.toggle('r', q0.ph === 'r'); }
+}
+let QZ_T = 0;
+const _onNet30 = onNet;
+onNet = function(){ _onNet30.apply(this, arguments); qzRender(); if (NET.st && NET.st.quiz && !NET.st.quiz.done && !QZ_T) QZ_T = setInterval(() => { if (!NET.st || !NET.st.quiz || NET.st.quiz.done){ clearInterval(QZ_T); QZ_T = 0; qzRender(); return; } qzRender(); }, 200); };
+document.addEventListener('click', e => {
+  const b = e.target.closest('#quizov [data-qa],#quizov [data-qz],[data-a="quiz"]'); if (!b) return; e.stopPropagation(); sfx('tap');
+  if (b.dataset.a === 'quiz'){ send({t:'qzStart'}); return; }
+  if (b.dataset.qz === 'stop'){ send({t:'qzStop'}); return; }
+  if (b.dataset.qz === 'again'){ const st = NET.st; if (st && st.quiz) st.quiz.done = true; send({t:'qzStart'}); return; }
+  const q0 = NET.st && NET.st.quiz; if (!q0 || q0.ph !== 'q' || QZV.mine != null) return;
+  if (hostNow() < q0.start){ toastMsg('まだ'); return; }
+  QZV.mine = +b.dataset.qa; b.classList.add('mine'); $$('#quizov .qzo').forEach(x => { x.disabled = true; }); send({t:'qzAns', i:q0.i, c:QZV.mine});
+}, true);
+const _renderLobby30 = renderLobby;
+renderLobby = function(){
+  _renderLobby30.apply(this, arguments);
+  const st = NET.st; if (!st || !NET.isHost) return;
+  const mb = $('#lobby .modebar') || $('#lobby .sigbar'); if (mb && !$('[data-a="quiz"]', $('#lobby'))) mb.after(elm(`<div class="usebar quizbar"><small>あそび</small><button data-a="quiz" class="qzstart">クイズ大会をはじめる<i>10問・早押し</i></button></div>`));
+};
+
+/* ---------- まめちしき帳 ---------- */
+function renderMame(){
+  const seen = LSJ.get('nk:mameSeen', {}) || {}, n = MAME.filter(t => seen[t]).length;
+  const o = overlay(`<h3>まめちしき帳</h3><div class="lead small">見たことがある まめちしき ${n} / ${MAME.length}</div>
+    <div class="mamelist">${MAME.map((t, i) => seen[t] ? `<div class="mm"><em>${i + 1}</em><p>${esc(t)}</p><small>${fmtAt(seen[t])}</small></div>` : `<div class="mm no"><em>${i + 1}</em><p>？？？（まだ見ていない）</p></div>`).join('')}</div>
+    <div class="ov-btns"><button class="btn green" data-mm="x">閉じる</button></div>`, 'mameov');
+  o.onclick = e => { if (e.target.closest('[data-mm]')){ sfx('tap'); closeOv(); } };
+}
+const _renderTitle30 = renderTitle;
+renderTitle = function(){
+  _renderTitle30();
+  const m = $('#title .mame.title'); if (m && !$('[data-x="mame"]', m)) m.append(elm(`<button class="btn sm mamebtn" data-x="mame">まめちしき帳</button>`));
+  if (furiMode() !== 'off') furiScan($('#title'));
+};
+$('#title').addEventListener('click', e => { if (e.target.closest('[data-x="mame"]')){ sfx('tap'); renderMame(); } });
 if (curScreen === 'title') renderTitle();
 
 </script>
