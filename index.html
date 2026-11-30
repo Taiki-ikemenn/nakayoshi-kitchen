@@ -1496,6 +1496,17 @@ body.s-reduce-motion #seasonBox b{display:none}
 .cxcell.on{border-style:solid;background:#f4fbf6;color:var(--ink)}.cxcell.on.rc{background:#fff6e0;border-color:#e0913a}
 .cxcell i{width:46px;height:46px;display:block}.cxcell i.q{font-style:normal;font-size:28px;font-weight:900;line-height:46px;text-align:center;color:#cbbfae}
 .cxcell b{font-size:11px;line-height:1.25}.cxcell small{font-size:9px;color:var(--sub)}
+/* ---------- お客の速さ ---------- */
+.spdbar .spdcur{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;font-weight:800;font-size:13px}
+.spdbar .spdcur i{font-style:normal;font-size:11px;color:#fff;background:#2b2520;border-radius:999px;padding:1px 8px}
+.spdov{max-width:640px!important}
+.spdgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px;max-height:58vh;overflow-y:auto}
+.spdgrid > button{display:flex;flex-direction:column;align-items:center;gap:1px;border:2px solid var(--line);background:var(--card2);border-radius:12px;padding:8px 4px}
+.spdgrid > button b{font-size:14px}.spdgrid > button small{font-size:11px;color:var(--sub)}
+.spdgrid > button.on,.spdcus.on{border-color:#4cc38a;background:#e6f6ee}
+.spdcus{grid-column:1/-1;display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:2px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--card2)}
+.spdcus label{display:flex;align-items:center;gap:4px;font-weight:700;font-size:13px}
+.spdcus input{width:80px;font-size:18px;font-weight:800;text-align:center;border:1px solid var(--line);border-radius:8px;padding:4px}
 
 </style>
 </head>
@@ -3783,7 +3794,7 @@ function newRoomState(code, hostPid){
   return {v:1, code, host:hostPid, phase:'lobby', now:Date.now(), seq:0,
     week:wk.w, shop:wk.shop.id, theme:wk.theme.id, stage:1,
     players:{}, orders:[], items:[], queue:[], cfg:null, fx:[], fxSeq:0,
-    coins:0, served:0, missed:0, result:null, uid:1, diff:LSJ.get('nk:diff', 'normal'), off:LSJ.get('nk:off', []), quickN:LSJ.get('nk:quickN', 0), endAt:'', slow:!!LSJ.get('nk:mode', {}).slow, one:!!LSJ.get('nk:mode', {}).one, nowait:!!LSJ.get('nk:mode', {}).nowait, noboss:!!LSJ.get('nk:mode', {}).noboss, npc:LSJ.get('nk:npc', [])};
+    coins:0, served:0, missed:0, result:null, uid:1, diff:LSJ.get('nk:diff', 'normal'), off:LSJ.get('nk:off', []), quickN:LSJ.get('nk:quickN', 0), spd:+LSJ.get('nk:spd', 0) || 0, endAt:'', slow:!!LSJ.get('nk:mode', {}).slow, one:!!LSJ.get('nk:mode', {}).one, nowait:!!LSJ.get('nk:mode', {}).nowait, noboss:!!LSJ.get('nk:mode', {}).noboss, npc:LSJ.get('nk:npc', [])};
 }
 const nid = st => 'i' + (st.uid++).toString(36);
 const nextLoc = (st, c, s) => { const k = stepsOf(st, c)[s]; return k === 'measure' ? 'measq' : k === 'cut' ? 'cutq' : k === 'cook' ? 'cookq' : k === 'mix' ? 'mixq' : 'tray'; };
@@ -3846,6 +3857,8 @@ function startStage(st, n){
   if (st.one){ st.cfg.maxActive = 1; st.cfg.rush = 0; st.cfg.queue.forEach(q => { delete q.rush; }); }
   /* 天気と時間帯 */
   applyWeather(st, n);
+  /* お客の来る速さ（10秒に何人） */
+  if (st.spd > 0){ st.cfg.gap = Math.round(10000 / st.spd); if (!st.one && st.spd >= 4) st.cfg.maxActive = Math.max(st.cfg.maxActive, st.spd >= 8 ? 6 : 5); }
   const qn = st.quickN != null ? st.quickN : (st.quick ? 5 : 0);
   if (qn > 0 && qn < st.cfg.total){ const lastQ = st.cfg.queue[st.cfg.queue.length - 1]; st.cfg.queue = st.cfg.queue.slice(0, qn); if (lastQ.boss && qn >= 3) st.cfg.queue[qn - 1] = lastQ; st.cfg.total = qn; if (qn <= 6) st.cfg.rush = 0; }
   if (st.noboss) st.cfg.queue.forEach(q => { delete q.boss; delete q.group; });
@@ -3868,7 +3881,7 @@ function tick(st, now){
   if (st.phase === 'intro' && now >= st.introUntil){ st.phase = 'play'; st.startAt = now; st.nextAt = now + 1200; fx(st, 'start'); ch = true; }
   if (st.phase !== 'play') return ch;
   const act = activeOrders(st);
-  if (st.queue.length && act.length < st.cfg.maxActive + (st.queue[0].rush ? 1 : 0) && (now >= st.nextAt || act.length === 0 && now >= st.nextAt - st.cfg.gap + 2500)){
+  if (st.queue.length && act.length < st.cfg.maxActive + (st.queue[0].rush ? 1 : 0) && (now >= st.nextAt || act.length === 0 && !(st.spd > 0) && now >= st.nextAt - st.cfg.gap + 2500)){
     const q = st.queue.shift(), pat = Math.round(st.cfg.patience * (q.hurry ? .55 : q.course ? 1.3 : 1));
     const o = {id:nid(st), dish:q.dish, animal:q.animal, at:now, until:now + pat, pat, plate:[], state:'wait'};
     if (q.hurry) o.hurry = 1;
@@ -3947,6 +3960,7 @@ function apply(st, a, pid){
   if (a.t === 'off' && pid === st.host && st.phase !== 'play' && st.phase !== 'intro'){ const s = new Set(st.off || []); if (s.has(a.r)) s.delete(a.r); else if (!BASE_ROLES.includes(a.r)) s.add(a.r); st.off = [...s]; return {ok:true}; }
   if (a.t === 'mode' && pid === st.host && st.phase !== 'play' && st.phase !== 'intro' && ['slow', 'one', 'nowait', 'noboss'].includes(a.k)){ st[a.k] = !!a.v; return {ok:true}; }
   if (a.t === 'npc' && pid === st.host && st.phase !== 'play' && st.phase !== 'intro' && ROLE_IDS.includes(a.r)){ const s2 = new Set(st.npc || []); if (s2.has(a.r)) s2.delete(a.r); else if (ROLE_IDS.filter(r => !s2.has(r)).length > 1) s2.add(a.r); else return {ok:false, why:'last'}; st.npc = [...s2]; return {ok:true}; }
+  if (a.t === 'spd' && pid === st.host && st.phase !== 'play' && st.phase !== 'intro'){ st.spd = Math.max(0, Math.min(20, Math.round((+a.v || 0) * 10) / 10)); return {ok:true}; }
   if (a.t === 'quick' && pid === st.host && st.phase !== 'play' && st.phase !== 'intro'){ st.quickN = Math.max(0, Math.min(40, a.n | 0)); st.endAt = a.end || ''; return {ok:true}; }
   if (a.t === 'diff' && pid === st.host && st.phase !== 'play' && st.phase !== 'intro'){ st.diff = a.v === 'easy' ? 'easy' : 'normal'; return {ok:true}; }
   if (a.t === 'lobby' && pid === st.host){ st.phase = 'lobby'; st.orders = []; st.items = []; st.result = null; return {ok:true}; }
@@ -4668,11 +4682,12 @@ function renderLobby(){
         <div class="roles ${ME.watch && !solo ? 'dim' : ''}">${ROLES.map(r => `<button class="rolecard ${mine.includes(r.id) ? 'on' : ''} ${tagOf(r) ? 'later' : ''}" data-role="${r.id}" style="--rc:${r.color}" ${solo ? 'disabled' : ''}>
           <div class="art">${ROLE_ART[r.id]()}</div><div><b>${esc(r.name)}${tagOf(r) ? `<em class="from">${tagOf(r)}</em>` : ''}</b><small>${esc(r.desc)}</small><span class="how">${esc(HOW[r.id])}</span>${solo ? '' : `<div class="who">${owners(r.id).map(([, p]) => `<i>${pArt(p)}</i>`).join('')}</div>`}</div><div class="chk">${CHECK_W()}</div></button>`).join('')}</div>
         ${host ? (() => { const sid = (LSJ.get('nk:sig', {}) || {})[st.shop], sd = sid && dishOf(st.shop, sid); return `<div class="sigbar"><small>看板メニュー</small>${sd ? `<i>${dishArt(sid)}</i><b>${esc(sd.name)}</b>` : '<b class="none">なし</b>'}<button class="btn sm" data-a="sig">${sd ? '変える' : '決める'}</button></div>`; })() : ''}
+        ${spdBar(st, host)}
         ${host || st.slow || st.one || st.nowait || st.noboss ? `<div class="usebar modebar"><small>モード</small>${[['slow', 'ゆっくり'], ['one', '1人ずつ'], ['nowait', '待ち時間なし'], ['noboss', '団体なし']].map(([k, t]) => host ? `<button data-a="mode" data-k="${k}" class="${st[k] ? 'on' : ''}" style="--rc:#2b2520">${t}<i>${st[k] ? 'ON' : 'OFF'}</i></button>` : (st[k] ? `<span class="mtag">${t}</span>` : '')).join('')}</div>` : ''}
         ${host ? `<div class="usebar"><small>使う係</small>${ROLES.filter(r => r.from).map(r => `<button data-a="off" data-r="${r.id}" class="${off.includes(r.id) ? '' : 'on'}" style="--rc:${r.color}">${esc(r.short)}<i>${off.includes(r.id) ? 'OFF' : 'ON'}</i></button>`).join('')}</div>` : ''}
         <div class="lb-hint">${solo ? '係はステージ3〜7で増える。ステージを選んで開始。' : '同じ係に複数人も可。誰も選ばない係は、係の少ない人へ自動で割り当て。係はステージ3〜7で増える。'}</div>
         <div class="lb-start">${host ? `<div class="seg" role="group"><button data-a="diff" data-v="easy" class="${st.diff === 'easy' ? 'on' : ''}">やさしい</button><button data-a="diff" data-v="normal" class="${st.diff !== 'easy' ? 'on' : ''}">ふつう</button></div>${quickSeg(st, lobbyStage)}<div class="stagepick"><button class="btn sm round" data-a="sp-" ${lobbyStage <= 1 ? 'disabled' : ''}>‹</button><b>ステージ ${lobbyStage}<small class="spbest">${BESTS[`${st.week}:${lobbyStage}`] ? '★'.repeat(BESTS[`${st.week}:${lobbyStage}`]) + '　' : ''}${COINBEST[`${st.week}:${lobbyStage}`] ? '最高 ' + COINBEST[`${st.week}:${lobbyStage}`] : '未プレイ'}</small></b><button class="btn sm round" data-a="sp+" ${lobbyStage >= maxStage ? 'disabled' : ''}>›</button></div>
-          <span class="spacer"></span><button class="btn big green" data-a="start">開始</button>` : `<div class="waitmsg">${st.diff === 'easy' ? 'やさしい・' : ''}${st.quickN ? `お客${st.quickN}人・` : ''}${st.endAt ? `${st.endAt}ごろ終了・` : ''}ホストの開始待ち</div>`}</div>
+          <span class="spacer"></span><button class="btn big green" data-a="start">開始</button>` : `<div class="waitmsg">${st.diff === 'easy' ? 'やさしい・' : ''}${st.quickN ? `お客${st.quickN}人・` : ''}${st.spd > 0 ? `${esc(spdLabel(st.spd))}・` : ''}${st.endAt ? `${st.endAt}ごろ終了・` : ''}ホストの開始待ち</div>`}</div>
       </div></div>`;
   if (!solo) qrFor(st.code).then(u => { const q = $('#lbQR'); if (q && u) q.innerHTML = `<img src="${u}" alt="QRコード">`; });
   show('lobby');
@@ -4802,7 +4817,15 @@ function buildPlay(force){
   if (W){ cb = elm(`<div id="cheerbar"><span>観戦中</span>${[['go', 'がんばれ'], ['wow', 'すごい'], ['yay', 'いいね']].map(([k, t]) => `<button class="btn" data-cheer="${k}">${t}</button>`).join('')}</div>`); p.append(cb); }
   requestAnimationFrame(fitCrates);
 }
-window.addEventListener('resize', () => { if (curScreen === 'play'){ endDrag(true); buildPlay(); renderPlay(); } });
+/* キーボードが出ると画面の高さだけ変わる → 作り直すと入力欄が消えてキーボードが閉じるので、幅が変わったときだけ作り直す */
+let LAST_W = window.innerWidth, RSZ_T = 0;
+window.addEventListener('resize', () => {
+  if (curScreen !== 'play') { LAST_W = window.innerWidth; return; }
+  const a = document.activeElement; if (a && a.matches && a.matches('input,textarea,[contenteditable]')) return;
+  if (Math.abs(window.innerWidth - LAST_W) < 40) return;
+  clearTimeout(RSZ_T); RSZ_T = setTimeout(() => { LAST_W = window.innerWidth; endDrag(true); buildPlay(); renderPlay(); }, 150);
+});
+window.addEventListener('orientationchange', () => { LAST_W = -999; });
 const HOLD_SVG = `<svg class="hold" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" stroke-dasharray="295.3" stroke-dashoffset="295.3" transform="rotate(-90 50 50)"/></svg>`;
 function stationShell(r, st){
   const shop = shopOf(st.shop);
@@ -5361,7 +5384,7 @@ function showIntro(){
     ${Object.keys(st.players).length > 1 ? `<div class="myroles"><small>担当</small>${mineSt.map(r => `<span style="--rc:${roleOf(r).color}">${esc(roleOf(r).short)}</span>`).join('')}</div>` : ''}
     ${list.length ? `<div class="lead">${st.stage === 1 ? 'メニュー' : '新メニュー'}</div><div class="menus">${list.map(recipeHTML).join('')}</div>` : ''}
     ${st.cfg && st.cfg.ev && st.cfg.ev.length ? `<div class="evline" style="--ec:${evById(st.ev).color}"><b>${esc(evById(st.ev).name)}</b>季節メニュー：${st.cfg.ev.map(id => esc(dishOf(st.shop, id).name)).join('、')}</div>` : ''}
-    <div class="lead">${isEasy(st) ? 'やさしい・' : ''}${st.slow ? 'ゆっくり・' : ''}${st.one ? '1人ずつ・' : ''}${st.nowait ? '待ち時間なし・' : ''}${st.noboss ? '団体なし・' : ''}お客 ${st.cfg ? st.cfg.total : ''}人${st.cfg && st.cfg.hurry ? `・急ぎ ${st.cfg.hurry}人` : ''}${st.cfg && st.cfg.rush ? '・ラッシュあり' : ''}</div><div class="countdown" id="cd"></div>`);
+    <div class="lead">${isEasy(st) ? 'やさしい・' : ''}${st.slow ? 'ゆっくり・' : ''}${st.spd > 0 ? `${esc(spdLabel(st.spd))}・` : ''}${st.one ? '1人ずつ・' : ''}${st.nowait ? '待ち時間なし・' : ''}${st.noboss ? '団体なし・' : ''}お客 ${st.cfg ? st.cfg.total : ''}人${st.cfg && st.cfg.hurry ? `・急ぎ ${st.cfg.hurry}人` : ''}${st.cfg && st.cfg.rush ? '・ラッシュあり' : ''}</div><div class="countdown" id="cd"></div>`);
 }
 function statsHTML(st, r){
   const ids = Object.keys(st.players).filter(id => r.stats && r.stats[id]);
@@ -8046,7 +8069,7 @@ $('#rank').addEventListener('click', e => {
 /* =====================================================================
    バージョンと再読み込み（タイトルのメニューの下）
    ===================================================================== */
-const APP_VER = '3.27.0';
+const APP_VER = '3.28.0';
 function hardReload(){
   sfx('tap');
   /* 古い保存を使わず、いちばん新しいものを読みこむ */
@@ -8553,7 +8576,7 @@ const HELP = [
   ['お客さん', '急ぎ（待てる時間が短い・コイン1.5倍）、ラッシュ（続けて来る）、団体（3人いっしょ）、コース料理（3品を順番に）、リクエスト（抜き・大盛り、+10コイン）、予約（決まった時間に来る。先に準備しておくとボーナス）。'],
   ['天気と時間帯', '晴れはお客多め、雨と雪はお客少なめでのんびり。お昼と夕方はラッシュ、夜はコイン1割増し、おやつの時間は甘いものが人気。'],
   ['お店とメニュー', 'お店は13店。3日ごとに次のお店に変わる（「カレンダー」で確認）。メニューはお店ごとに30品以上。看板メニュー（部屋で決める）はよく注文されて、コインが2割増し。季節のイベント中は季節メニューも出る。'],
-  ['部屋の設定', 'やさしい・ふつう、お客の人数（5人・時間で・全部）、モード（ゆっくり・1人ずつ・待ち時間なし・団体なし）、使う係（ON・OFF）、NPCに任せる係、看板メニュー、対戦。ホストが決める。'],
+  ['部屋の設定', 'やさしい・ふつう、お客の人数（5人・時間で・全部）、モード（ゆっくり・1人ずつ・待ち時間なし・団体なし）、お客の速さ（10秒に何人来るか。おまかせ・ねむねむ〜伝説の14こと、カスタムで0.1〜20人）、使う係（ON・OFF）、NPCに任せる係、看板メニュー、対戦。ホストが決める。'],
   ['NPCにおまかせ', '部屋の「NPCに任せる」で係ごとに人かNPCかを選ぶ。やりたい係だけ自分でやれる。NPCの速さは設定で変えられる。'],
   ['コインと強化', 'ステージ・ミニゲーム・ミッションなどでコインがたまる。「強化」で焼き場・まな板・ボウル・計る台・包丁・強火・タイマー・お皿・椅子・送り口・絞り袋・スポンジ・はかり・レジ・チップ箱・貯金箱などを買える。自分で買った強化は、みんなで遊ぶときも効く。'],
   ['着せ替え', '★を集めると帽子と服が増える（それぞれ150種類）。エプロンの色・肌の色・名前も変えられる。'],
@@ -8563,7 +8586,7 @@ const HELP = [
   ['コインラッシュ', '20秒でコインをタッチして集める。金・にじ色のコインは高い。焦げたものはさわると減る。続けてタッチするとコンボで2倍・3倍。その日はじめての1回は2倍。6回目からは半分になる。'],
   ['毎日のごほうび', 'ログインボーナス（7日目に★1）、今日のミッション（3つ、全部で★1）、スタンプ（1日1回、7つでおまけ）、プレイ時間ボーナス（15分ごとにコイン、1時間ごとにガチャ無料券）、帰ってきたらごほうび（いない間もお店がかせぐ）。'],
   ['集める', '図鑑（作った料理）、称号（いろいろな記録）、アルバム（飾った料理・大成功・記念撮影・作った料理）、成績グラフ（コイン・笑顔・ステージ数）。'],
-  ['作る', 'オリジナルメニュー（材料を選んでお店に出す）、クリエイティブ（どの材料でも自由に作って盛りつけ、レシピが自動でできる）、レシピ一覧（全部の料理の作り方）、記念撮影。'],
+  ['作る', 'オリジナルメニュー（材料を選んでお店に出す）、クリエイティブ（どの材料でも自由に作って盛りつけ、レシピが自動でできる。作業台でできた物を2つ以上選んで「組み合わせる」と新しい料理になる。レシピにある組み合わせならその料理に。どの材料も100通り以上の組み合わせがあって、「組み合わせ図鑑」で集められる。新しい組み合わせは+5コイン、レシピの料理は+20コイン）、レシピ一覧（全部の料理の作り方）、記念撮影。'],
   ['みんなと', 'ひとこと（吹き出しボタン、自由に入力も）、みんなのお店（ひとりで遊んでいる人を見る・幽霊で手伝う。見ているとコイン2倍）、いつものメンバー（招待）、今週のランキング、対戦（2つの部屋で同じステージを同時に）。'],
   ['内装とペット', '内装でお店の壁・看板・飾りを変えられる。看板ペットは遊ぶほど育って、コインが少し増える。'],
   ['練習モード', '1つの係だけ自分でやって、ほかはNPC。お客は帰らない。記録には残らない。'],
@@ -8837,6 +8860,36 @@ renderCreate = function(){
   const tb = $('#createscr .topbar'); if (tb && !$('[data-cx="book"]', tb)) $('[data-cr="note"]', tb).before(elm(`<button class="btn sm" data-cx="book">組み合わせ図鑑 ${Object.keys(COMBO_BOOK()).length}</button>`));
   const tabs = $('#createscr .gtabs'); if (tabs && !$('[data-crtab="kihon"]', tabs)) tabs.append(elm(`<button data-crtab="kihon" class="${CR.tab === 'kihon' ? 'on' : ''}">きほん</button>`));
 };
+
+/* =====================================================================
+   お客の来る速さ（10秒に何人来るか）：15こ（カスタムつき）
+   ===================================================================== */
+const SPD = [[0, 'おまかせ', 'ステージに合わせる'], [.3, 'ねむねむ'], [.5, 'のんびり'], [1, 'めっちゃ簡単'], [1.5, '簡単'], [2, 'ちょい簡単'], [2.5, 'ふつう'],
+  [3, 'ちょいむず'], [4, 'むずかしい'], [5, 'めっちゃむずかしい'], [6, '大いそがし'], [8, '大行列'], [10, '鬼'], [15, '伝説']];
+const spdNum = v => String(Math.round(v * 10) / 10);
+function spdLabel(v){ if (!(v > 0)) return 'おまかせ'; const p = SPD.find(x => x[0] === v); return `${p ? p[1] : 'カスタム'}（10秒に${spdNum(v)}人）`; }
+function spdBar(st, host){
+  const v = st.spd || 0;
+  if (!host) return v > 0 ? `<div class="usebar spdbar"><small>お客の速さ</small><span class="spdcur">${esc(spdLabel(v))}</span></div>` : '';
+  return `<div class="usebar spdbar"><small>お客の速さ</small><button class="spdcur" data-a="spd">${esc(spdLabel(v))}<i>変える</i></button></div>`;
+}
+function spdPick(){
+  const cur = NET.st ? NET.st.spd || 0 : 0, isC = cur > 0 && !SPD.find(x => x[0] === cur);
+  const o = overlay(`<h3>お客の来る速さ</h3><div class="lead small">10秒に何人来るか</div>
+    <div class="spdgrid">${SPD.map(([n, t, sub]) => `<button data-spv="${n}" class="${cur === n ? 'on' : ''}"><b>${t}</b><small>${n ? `10秒に${spdNum(n)}人` : sub}</small></button>`).join('')}
+      <div class="spdcus ${isC ? 'on' : ''}"><b>カスタム</b><label>10秒に<input id="spdin" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" value="${isC ? spdNum(cur) : ''}" placeholder="0.1〜20">人</label><button class="btn sm green" data-spv="c">決める</button></div></div>
+    <div class="ov-btns"><button class="btn" data-spv="x">閉じる</button></div>`, 'spdov');
+  const set = v => { LSJ.set('nk:spd', v); send({t:'spd', v}); closeOv(); if (NET.isHost) renderLobby(); };
+  o.onclick = e => { const b = e.target.closest('[data-spv]'); if (!b) return; sfx('tap'); const k = b.dataset.spv;
+    if (k === 'x'){ closeOv(); return; }
+    if (k === 'c'){ const v = Math.round(parseFloat(($('#spdin').value || '').replace(/[^\d.]/g, '')) * 10) / 10; if (!(v >= .1 && v <= 20)){ toastMsg('0.1〜20で入れてね'); return; } set(v); return; }
+    set(+k); };
+  o.onkeydown = e => { if (e.key === 'Enter' && e.target.id === 'spdin'){ e.preventDefault(); $('[data-spv="c"]', o).click(); } };
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-a="spd"]'); if (!b || curScreen !== 'lobby') return; e.stopPropagation(); sfx('tap'); spdPick(); }, true);
+/* 終わる時間の目安にも速さを反映 */
+const _nextCfg22 = nextCfg;
+nextCfg = function(st, n){ const c = _nextCfg22(st, n); if (c && st && st.spd > 0) c.gap = Math.round(10000 / st.spd); return c; };
 
 </script>
 </body>
