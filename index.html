@@ -1363,6 +1363,13 @@ body.s-nointrorecipes #ov .menus,body.s-nointrorecipes #ov .menus ~ .lead:first-
 #mini i > svg,#mini .fall > svg,#mini .burnt > svg{width:100%;height:100%;display:block}
 #mini .fall .burnt{display:block;width:100%;height:100%}
 #mini .tcell i > .burnt{display:block;width:100%;height:100%}
+/* ミニゲーム一覧の星（iPadで大きく出てしまうのを直す） */
+.minicard .mst{display:inline-flex;align-items:center;gap:1px;flex:none}
+.minicard .mst i{width:14px;height:14px;min-width:14px;padding:0;margin:0;background:none;border-radius:0;display:inline-block;flex:none;overflow:hidden}
+.minicard .mst i svg{width:14px;height:14px;display:block}
+.minicard.v2 > i svg{width:100%;height:100%;display:block}
+.mmeta em.gchip{flex:none}
+.rkpl button i svg,.pd i svg,.rrow i svg,.rkg i svg,.frrow i svg,.trpick i svg,.csitem .av svg,.pcard .av svg,.orig-ings i svg,.orig-item i svg,.photo .pic i svg,.lgdays i svg,.wkroles i svg,.resvchip i svg,.wxchip i svg,.origline i svg,.npcline i svg{width:100%;height:100%;display:block}
 
 </style>
 </head>
