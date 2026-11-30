@@ -1205,6 +1205,9 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .platecard .top .face{width:clamp(18px,18cqw,28px);height:clamp(18px,18cqw,28px)}
 .platecard .preq{order:3;margin-left:0}
 .platecard .dishbig div{max-height:min(120px,60cqh)}
+.mhead .mxn{font-size:10px;font-weight:900;color:#fff;background:#2e9a6b;border-radius:999px;padding:1px 7px;white-space:nowrap}
+.meass{grid-template-columns:repeat(var(--n,3),minmax(0,1fr))}
+@container (max-width:460px){ .meass{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr)} }
 
 </style>
 </head>
@@ -2661,13 +2664,14 @@ const UPGRADES = [
   {id:'conveyor', name:'大きい送り口', desc:'待ち・完成品を多く置ける', max:2, cost:[400, 1000]},
   {id:'piping', name:'絞り袋',       desc:'なぞるのが楽になる', max:2, cost:[300, 800]},
   {id:'piggy', name:'貯金箱',       desc:'ミニゲームのコイン 2割増し', max:2, cost:[600, 1500]},
+  {id:'meas', name:'計る台',      desc:'計る台 +1',           max:1, cost:[400]},
   {id:'gauge', name:'正確なはかり',  desc:'計るときのずれに強くなる', max:2, cost:[300, 800]},
   {id:'register', name:'新しいレジ', desc:'お会計のコイン 1割増し', max:2, cost:[500, 1200]}
 ];
 /* 自分の強化（その人の作業に効く） */
 const pUp = (st, pid, k) => { const p = st && pid && st.players && st.players[pid]; return (p && p.up && p.up[k]) || 0; };
 /* 場所の強化：その係を受け持つ人の中で、いちばん強い強化を使う */
-const STATION_UP = {pan:'yaku', board:'kiru', bowl:'mazeru', plate:'arau', conveyor:'zairyo', chair:null};
+const STATION_UP = {meas:'hakaru', pan:'yaku', board:'kiru', bowl:'mazeru', plate:'arau', conveyor:'zairyo', chair:null};
 function stationUps(st){
   const ids = Object.keys(st.players || {}), out = {};
   Object.entries(STATION_UP).forEach(([k, r]) => {
@@ -2681,7 +2685,7 @@ const upLv = (st, k) => (st && st.up && st.up[k]) || 0;
 const boardsN = st => 2 + upLv(st, 'board');
 const pansN = st => 3 + upLv(st, 'pan');
 const bowlsN = st => 2 + upLv(st, 'bowl');
-const measN = st => 2;
+const measN = st => 3 + upLv(st, 'meas');
 const cookMs = (st, c, pid) => Math.round((ING[c].cook || 4000) * (1 - .12 * (pid ? pUp(st, pid, 'fire') : 0)));
 const itCook = (st, it) => it.ck || cookMs(st, it.c);
 const itBurn = (st, it) => it.bt || burnMs(st);
@@ -3524,8 +3528,11 @@ function apply(st, a, pid){
       const v = +a.v, tol = measTol(st, item.mt, pid);
       if (item.mt.k !== 'spoon' && !(Math.abs(v - item.mt.v) <= tol)) return {ok:false, why:'ng'};
       if (item.mt.k === 'spoon' && v !== item.mt.v) return {ok:false, why:'ng'};
-      moveNext(st, item); fx(st, 'measured', {c:item.c, p:pid}); bump(st, pid, 'meas'); fillAll(st);
-      return {ok:true};
+      /* 同じ材料が待っていたら、まとめて計れる */
+      const same = st.items.filter(i => i !== item && i.c === item.c && (i.loc === 'measq' || i.loc === 'meas'));
+      moveNext(st, item); same.forEach(i => moveNext(st, i));
+      fx(st, 'measured', {c:item.c, p:pid, n:1 + same.length}); bump(st, pid, 'meas'); fillAll(st);
+      return {ok:true, n:1 + same.length};
     }
     case 'pay': {
       const r = st.reg && st.reg[0]; if (!r || r.id !== a.r) return {ok:false};
@@ -3560,6 +3567,9 @@ function myStations(st, pid){
   return ROLE_IDS.filter(r => mine.has(r));
 }
 
+/* 計る材料をしぼる：粉・液体・調味料（カップ・スプーン）と、めん・ごはん・生地・チーズなど量るのが自然なものだけ */
+const MEAS_KEEP = ['kiji', 'pdough', 'men', 'udon', 'soba', 'pasta', 'gohan', 'cheese', 'choco', 'mochi'];
+Object.entries(ING).forEach(([c, g]) => { if (g.meas && g.meas.k === 'scale' && !MEAS_KEEP.includes(c)) delete g.meas; });
 /* =====================================================================
    天気と時間帯・NPC（お手伝い）
    ===================================================================== */
@@ -4193,7 +4203,7 @@ function handleFx(st){
     if (f.type === 'serve'){ sfx('serve'); burstOrder(f.o, f.coins); if (f.streak >= 2) banner(`連続 ${f.streak}`, 'small'); }
     if (f.type === 'mixed') sfx('cut');
     if (f.type === 'washed'){ sfx('plate'); }
-    if (f.type === 'measured') sfx('cut');
+    if (f.type === 'measured'){ sfx('cut'); if (f.n > 1 && f.p === PID) toastMsg(`${f.n}つ分まとめて計った`); }
     if (f.type === 'paid'){ sfx('serve'); regPaid(f); }
     if (f.type === 'payng' && f.p === PID){ sfx('nope'); toastMsg('ちがう'); }
     if (f.type === 'regleft'){ sfx('left'); toastMsg('お会計を待たせすぎた'); }
@@ -4875,8 +4885,8 @@ const GOLD = '#d4a72c';
 const todayKey = (t = new Date()) => `${t.getFullYear()}-${t.getMonth() + 1}-${t.getDate()}`;
 const STAMP = () => LSJ.get('nk:stamp', {last:'', n:0, cards:0});
 const UP_ICON = {pan:() => ROLE_ART.yaku(), board:() => ROLE_ART.kiru(), bowl:() => ROLE_ART.mazeru(), knife:() => ROLE_ART.kiru(), fire:() => ROLE_ART.yaku(), plate:() => ROLE_ART.arau(), chair:() => ICON.people(), tip:() => ICON.coin(),
-  whisk:() => ROLE_ART.mazeru(), sponge:() => ROLE_ART.arau(), timer:() => ICON.bell(), conveyor:() => ROLE_ART.zairyo(), piping:() => ROLE_ART.kazaru(), piggy:() => ICON.coin(), gauge:() => ROLE_ART.hakaru(), register:() => ROLE_ART.reji()};
-const UP_KIND = {pan:'焼く係', board:'切る係', bowl:'混ぜる係', plate:'洗う係', conveyor:'材料係', chair:'みんな', knife:'自分', fire:'自分', timer:'自分', whisk:'自分', sponge:'自分', piping:'自分', tip:'自分', piggy:'自分', gauge:'自分', register:'自分'};
+  whisk:() => ROLE_ART.mazeru(), sponge:() => ROLE_ART.arau(), timer:() => ICON.bell(), conveyor:() => ROLE_ART.zairyo(), piping:() => ROLE_ART.kazaru(), piggy:() => ICON.coin(), gauge:() => ROLE_ART.hakaru(), meas:() => ROLE_ART.hakaru(), register:() => ROLE_ART.reji()};
+const UP_KIND = {pan:'焼く係', board:'切る係', bowl:'混ぜる係', plate:'洗う係', conveyor:'材料係', chair:'みんな', knife:'自分', fire:'自分', timer:'自分', whisk:'自分', sponge:'自分', piping:'自分', tip:'自分', piggy:'自分', gauge:'自分', register:'自分', meas:'計る係'};
 
 /* ---------- 結果を記録するときに：財布・図鑑・スタンプ ---------- */
 let lastGain = null;
@@ -5941,7 +5951,7 @@ function cupSVG(c, mt){
 }
 function measBody(it){
   const mt = it.mt, g = ING[it.c];
-  const head = `<div class="mhead"><i>${A[g.raw]()}</i><b>${esc(g.name)}</b><span class="mtgt">${mt.k === 'spoon' ? `${mt.u}${mt.v}` : `${mt.v}${mt.u}`}</span><em>${MEAS_TOOL[mt.k]}</em></div>`;
+  const head = `<div class="mhead"><i>${A[g.raw]()}</i><b>${esc(g.name)}</b><span class="mxn" hidden></span><span class="mtgt">${mt.k === 'spoon' ? `${mt.u}${mt.v}` : `${mt.v}${mt.u}`}</span><em>${MEAS_TOOL[mt.k]}</em></div>`;
   if (mt.k === 'scale') return head + `<div class="mbody mhold" data-mh="${it.id}"><div class="scale"><div class="sc-bowl"><i class="it">${A[g.raw]()}</i></div><div class="sc-base"><span class="dig"><b>0</b>g</span></div></div><div class="tapme">長押しで入れる</div><div class="mres"></div></div>`;
   if (mt.k === 'cup') return head + `<div class="mbody mhold" data-mh="${it.id}">${cupSVG(it.c, mt)}<div class="tapme">長押しで注ぐ・線で離す</div><div class="mres"></div></div>`;
   return head + `<div class="mbody spoonbox"><div class="jar">${A[g.raw]()}</div>
@@ -5994,6 +6004,7 @@ renderStation = function(r, pn, st, need){
         dk.innerHTML = id ? measBody(it) : `<div class="emp">材料待ち</div>`;
         if (id) measShow(dk, it);
       }
+      const mx = $('.mxn', dk); if (mx && it){ const n = st.items.filter(i => i.c === it.c && (i.loc === 'measq' || i.loc === 'meas')).length; mx.hidden = n < 2; mx.textContent = `${n}つ分`; }
     });
   }
   if (r === 'reji'){
