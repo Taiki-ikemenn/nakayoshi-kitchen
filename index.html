@@ -6058,26 +6058,41 @@ renderMini = function(){
 /* ひとりで：オンラインなら公開の部屋を作る（だれでも見に来られる） */
 $('#title').addEventListener('click', async e => {
   const b = e.target.closest('[data-a="solo"]'); if (!b) return;
-  if (!LSJ.get('nk:pub', true) || !window.FBX) return;          // 公開しない・オフラインのときは今までどおり
+  if (!LSJ.get('nk:pub', true)) return;          // 公開しないときは今までどおり
   e.stopImmediatePropagation(); sfx('tap');
   let ok = false;
-  try{ await Promise.race([createRoom(), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 6000))]); ok = true; }catch(err){ stopNet(); }
-  if (!ok){ soloStart(); NET.onChange = onNet; renderLobby(); return; }
+  /* 起動してすぐは通信の準備が終わっていないことがあるので、少し待つ */
+  try{ await Promise.race([whenFB(), new Promise((_, rej) => setTimeout(() => rej(new Error('fb')), 4000))]); }catch(err){}
+  if (window.FBX) try{ await Promise.race([createRoom(), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 6000))]); ok = true; }catch(err){ stopNet(); }
+  if (!ok){ soloStart(); NET.onChange = onNet; renderLobby(); toastMsg('オフラインのため、みんなのお店には出ていない'); return; }
   const st = NET.st; st.soloPub = true; st.players[PID] = Object.assign(st.players[PID] || {}, {roles:ROLE_IDS.slice(), watch:false, ghost:false});
-  NET.onChange = onNet; netChanged(); renderLobby(); onNet();
+  NET.onChange = onNet; netChanged(); pubBeat(true); renderLobby(); onNet();
 }, true);
 
 /* みんなのお店（公開中のひとりプレイ） */
 let watchTimer = null;
 const PHASE_JA = {lobby:'準備中', intro:'まもなく', play:'プレイ中', result:'結果'};
+/* 公開中の一覧は、軽い「看板」だけを別に置く（部屋の中身ごと読むと重くて間に合わない） */
+const PUB_ROOT = 'nakayoshiPub';
+let pubLast = 0;
+function pubBeat(force){
+  if (!window.FBX || NET.mode !== 'room' || !NET.isHost || !NET.st || !NET.st.soloPub) return;
+  if (!force && Date.now() - pubLast < 4000) return; pubLast = Date.now();
+  const st = NET.st;
+  FBX.setDoc(FBX.doc(FBX.db, PUB_ROOT, NET.code), {code:NET.code, host:PID, hn:String((st.players[PID] || {}).name || ME.name || 'コック').slice(0, 8), shop:st.shop, stage:st.stage | 0, phase:st.phase, n:Object.keys(st.players).length, upd:Date.now()}).catch(() => {});
+}
+setInterval(() => pubBeat(false), 1000);
+function pubRemove(code){ if (window.FBX && code) FBX.deleteDoc(FBX.doc(FBX.db, PUB_ROOT, code)).catch(() => {}); }
+const _stopNet6 = stopNet;
+stopNet = function(){ if (NET.mode === 'room' && NET.isHost && NET.st && NET.st.soloPub) pubRemove(NET.code); return _stopNet6.apply(this, arguments); };
 async function fetchPublic(){
   if (!window.FBX || !FBX.getDocs) return null;
   try{
-    const q = FBX.query(FBX.collection(FBX.db, ROOT), FBX.orderBy('upd', 'desc'), FBX.limit(40));
-    const snap = await Promise.race([(FBX.getDocsFromServer || FBX.getDocs)(q), new Promise((_, rej) => setTimeout(() => rej(new Error('t')), 8000))]);
-    const out = []; snap.forEach(d => { const v = d.data(); if (v && v.pub && Date.now() - (v.upd || 0) < 20000 && v.host !== PID) out.push({code:d.id, hn:String(v.hn || 'コック').slice(0, 8), shop:v.shop, stage:v.stage | 0, phase:v.phase, n:v.n | 0}); });
+    const q = FBX.query(FBX.collection(FBX.db, PUB_ROOT), FBX.orderBy('upd', 'desc'), FBX.limit(30));
+    const snap = await Promise.race([(FBX.getDocsFromServer || FBX.getDocs)(q), new Promise((_, rej) => setTimeout(() => rej(new Error('t')), 10000))]);
+    const out = []; snap.forEach(d => { const v = d.data(); if (v && Date.now() - (v.upd || 0) < 60000 && v.host !== PID) out.push({code:d.id, hn:String(v.hn || 'コック').slice(0, 8), shop:v.shop, stage:v.stage | 0, phase:v.phase, n:v.n | 0}); });
     return out;
-  }catch(e){ return null; }
+  }catch(e){ console.warn('pub', e); return null; }
 }
 function showPublic(){
   const o = overlay(`<h3>みんなのお店</h3><div class="lead">ひとりで遊んでいる人を、見たり幽霊で手伝ったりできる。</div><div class="publist" id="pubList"><div class="loading">さがし中</div></div>
