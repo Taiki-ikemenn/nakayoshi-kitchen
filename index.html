@@ -1373,6 +1373,17 @@ body.s-nointrorecipes #ov .menus,body.s-nointrorecipes #ov .menus ~ .lead:first-
 .verline{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px auto 4px;font-size:13px;color:var(--sub)}
 .verline b{color:var(--ink);font-variant-numeric:tabular-nums}
 .verbox{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;font-weight:700}
+.ptbar{max-width:640px;margin:10px auto;padding:10px 16px;display:flex;flex-direction:column;gap:6px;width:calc(100% - 28px)}
+.pthead{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.pthead b{font-size:15px}.pthead small{color:var(--sub);font-size:11px}
+.pthead em{margin-left:auto;font-style:normal;font-size:12px;font-weight:900;color:#fff;background:#e2456f;border-radius:999px;padding:1px 9px}
+.pttrack{position:relative;height:12px;border-radius:6px;background:var(--card2);border:1px solid var(--line);margin:12px 0 2px}
+.ptfill{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:linear-gradient(90deg,#ffd34d,#e0913a);transition:width .5s}
+.ptmark{position:absolute;top:-17px;transform:translateX(-100%);font-size:10px;color:var(--sub);font-weight:700}.ptmark.ok{color:#e0913a}
+.pttxt{font-size:12px;color:var(--sub)}.pttxt b{color:var(--ink)}
+.ptgain{display:flex;gap:10px;justify-content:center;margin:8px 0}.ptgain span{display:inline-flex;align-items:center;gap:6px;font-size:22px;font-weight:900;background:#fff3df;border-radius:999px;padding:4px 16px}
+.ptgain i{width:26px;height:26px;display:block}.ptgain i svg{width:100%;height:100%;display:block}
+.btn.pink{background:#e2456f;color:#fff;border-color:#e2456f}
+.ptmark{white-space:nowrap}
 
 </style>
 </head>
@@ -7759,7 +7770,7 @@ $('#rank').addEventListener('click', e => {
 /* =====================================================================
    バージョンと再読み込み（タイトルのメニューの下）
    ===================================================================== */
-const APP_VER = '3.21.0';
+const APP_VER = '3.22.0';
 function hardReload(){
   sfx('tap');
   /* 古い保存を使わず、いちばん新しいものを読みこむ */
@@ -7779,6 +7790,65 @@ renderSettings = function(){ _renderSettings15(); const w = $('#setscr .setwrap'
 $('#setscr').addEventListener('click', e => { if (e.target.closest('[data-a="reload2"]')){ e.stopImmediatePropagation(); hardReload(); } }, true);
 /* ?v= は使い終わったら消す（ブックマークをきれいに） */
 if (/[?&]v=\d+/.test(location.search)){ const u = new URLSearchParams(location.search); u.delete('v'); history.replaceState(null, '', location.pathname + (u.toString() ? '?' + u : '')); }
+if (curScreen === 'title') renderTitle();
+
+/* =====================================================================
+   プレイ時間ボーナス：遊んだ時間15分ごとにごほうび（1日ごとにリセット）
+   画面を見ていて、1分以内にさわっているときだけ数える
+   ===================================================================== */
+const PT_STEP = 15 * 60;   // 秒
+const PT_REWARD = n => ({coins:[100, 150, 200, 250][Math.min(n, 4) - 1], ticket:n % 4 === 0 ? 1 : 0});   // 4回目（1時間）ごとにガチャ無料券
+let ptLastInput = Date.now();
+['pointerdown', 'keydown', 'touchstart'].forEach(ev => document.addEventListener(ev, () => { ptLastInput = Date.now(); }, {passive:true, capture:true}));
+function PT(){ const v = LSJ.get('nk:pt', {}), d = dayKey(); return v.day === d ? v : {day:d, sec:0, got:0, total:v.total || 0}; }
+const TICKETS = () => LSJ.get('nk:ticket', 0);
+setInterval(() => {
+  if (document.visibilityState !== 'visible' || Date.now() - ptLastInput > 60000) return;
+  const v = PT(); v.sec += 5; v.total = (v.total || 0) + 5;
+  const due = Math.floor(v.sec / PT_STEP);
+  while (v.got < due){ v.got++; const r = PT_REWARD(v.got); WALLET.add(r.coins); if (r.ticket) LSJ.set('nk:ticket', TICKETS() + r.ticket); ptNotify(v.got, r); }
+  LSJ.set('nk:pt', v);
+  ptBar();
+}, 5000);
+const ptMin = s => Math.floor(s / 60);
+function ptNotify(n, r){
+  sfx('star');
+  const msg = `プレイ時間ボーナス ${n * 15}分：+${r.coins}コイン${r.ticket ? '・ガチャ無料券' : ''}`;
+  if (curScreen === 'play' || curScreen === 'mini' || $('#ov .overlay')){ toastMsg(msg); return; }
+  const o = overlay(`<h3>プレイ時間ボーナス</h3><div class="lead">今日 ${n * 15}分 遊んだ</div>
+    <div class="ptgain"><span><i>${ICON.coin()}</i>+${r.coins}</span>${r.ticket ? `<span><i>${ICON.star()}</i>ガチャ無料券</span>` : ''}</div>
+    <div class="lead">次は ${(n + 1) * 15}分で +${PT_REWARD(n + 1).coins}コイン${PT_REWARD(n + 1).ticket ? '・無料券' : ''}</div><button class="btn green" data-pt="x">受け取る</button>`);
+  o.onclick = e => { if (e.target.closest('[data-pt]')){ sfx('tap'); closeOv(); if (curScreen === 'title') renderTitle(); } };
+}
+/* タイトルに進み具合 */
+function ptBar(){
+  const box = $('#title .ptbar'); if (!box) return;
+  const v = PT(), into = v.sec % PT_STEP, next = PT_REWARD(v.got + 1);
+  const cyc = v.sec % (PT_STEP * 4);
+  $('.ptfill', box).style.width = (cyc / (PT_STEP * 4) * 100) + '%';
+  $$('.ptmark', box).forEach((m, i) => m.classList.toggle('ok', cyc >= (i + 1) * PT_STEP));
+  $('.pttxt', box).innerHTML = `今日 <b>${ptMin(v.sec)}分</b>　次のボーナスまで <b>${Math.max(1, Math.ceil((PT_STEP - into) / 60))}分</b>（+${next.coins}${next.ticket ? '・無料券' : ''}）`;
+}
+const _renderTitle16 = renderTitle;
+renderTitle = function(){
+  _renderTitle16();
+  const t = $('#title'); if (!t || $('.ptbar', t)) return;
+  const v = PT(), anchor = $('.title-sub', t) || $('.title-btns', t);
+  const el = elm(`<div class="card ptbar"><div class="pthead"><b>プレイ時間ボーナス</b><small>15分ごとにコイン。1時間ごとにガチャ無料券</small>${TICKETS() ? `<em>無料券 ${TICKETS()}枚</em>` : ''}</div><div class="pttrack"><i class="ptfill"></i>${[1, 2, 3, 4].map(k => `<span class="ptmark" style="left:${k * 25}%">${k * 15}分</span>`).join('')}</div><div class="pttxt"></div></div>`);
+  if (anchor) anchor.before(el); else t.append(el);
+  ptBar();
+};
+/* ガチャの無料券 */
+const _renderGacha16 = renderGacha;
+renderGacha = function(){
+  _renderGacha16();
+  const g = $('#gachascr .gbtns'); if (!g || !TICKETS()) return;
+  g.prepend(elm(`<button class="btn big pink" data-gfree="1"><span class="ic">${ICON.star()}</span>無料券で1回（${TICKETS()}枚）</button>`));
+};
+$('#gachascr').addEventListener('click', e => {
+  if (!e.target.closest('[data-gfree]')) return; e.stopImmediatePropagation();
+  if (TICKETS() <= 0) return; LSJ.set('nk:ticket', TICKETS() - 1); WALLET.add(50); gachaRun(1);
+}, true);
 if (curScreen === 'title') renderTitle();
 
 </script>
