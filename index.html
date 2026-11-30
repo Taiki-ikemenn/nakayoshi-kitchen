@@ -1477,6 +1477,25 @@ body.s-reduce-motion #seasonBox b{display:none}
 .rucoin.rb{animation:rupop .18s ease-out,rbspin 1s linear infinite}
 @keyframes rupop{from{transform:scale(0)}}@keyframes rbspin{50%{transform:scale(1.12)}}
 .rupop{position:absolute;font-size:22px;font-weight:900;color:#e0913a;pointer-events:none;animation:wfl .7s ease-out forwards}.rupop.bad{color:var(--bad)}
+/* ---------- 組み合わせ ---------- */
+.cxbar{display:flex;align-items:center;gap:6px;justify-content:space-between;background:#fff6e0;border-radius:10px;padding:4px 6px;font-size:11px;font-weight:700;position:sticky;top:0;z-index:2}
+.crw.pick{box-shadow:0 0 0 3px #e0913a inset}.crw.mix{background:#fff0f6}.crw.mix.done{background:#fff0f6}
+.crw b small{display:block;font-size:10px;color:var(--sub);font-weight:700}
+.cxck{width:26px;height:26px;flex:none;border-radius:8px;border:2px solid var(--line);background:#fff;font-weight:900;color:#fff;padding:0}
+.cxck.on{background:#e0913a;border-color:#e0913a}
+.crw.cxnew{animation:cxnew .9s ease-out}@keyframes cxnew{0%{transform:scale(.6);box-shadow:0 0 0 8px #ffd34d}60%{transform:scale(1.06)}}
+.cxov{max-width:880px!important;width:94vw}
+.cxbook{max-height:62vh;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+.cxall{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px}
+.cxall button{display:flex;flex-direction:column;align-items:center;gap:2px;border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:5px;font-size:11px}
+.cxall button i{width:40px;height:40px;display:block}.cxall i svg,.cxgrid i svg,.cxhead i svg{width:100%;height:100%;display:block}
+.cxbar2{width:100%;height:6px;border-radius:3px;background:#eadfcf;overflow:hidden}.cxbar2 em{display:block;height:100%;background:#4cc38a}
+.cxhead{display:flex;align-items:center;gap:8px;position:sticky;top:0;background:var(--card);z-index:1;padding:2px 0}.cxhead i{width:40px;height:40px;display:block}.cxhead b{flex:1;font-size:16px}
+.cxgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:5px}
+.cxcell{display:flex;flex-direction:column;align-items:center;text-align:center;border:1px dashed var(--line);border-radius:12px;padding:4px;font-size:11px;min-height:96px;color:var(--sub)}
+.cxcell.on{border-style:solid;background:#f4fbf6;color:var(--ink)}.cxcell.on.rc{background:#fff6e0;border-color:#e0913a}
+.cxcell i{width:46px;height:46px;display:block}.cxcell i.q{font-style:normal;font-size:28px;font-weight:900;line-height:46px;text-align:center;color:#cbbfae}
+.cxcell b{font-size:11px;line-height:1.25}.cxcell small{font-size:9px;color:var(--sub)}
 
 </style>
 </head>
@@ -3583,6 +3602,164 @@ addMenu('crepe', [], [{id:'cr_cream', name:'生クリーム', comps:['cdough', '
 addMenu('yoshoku', [], [{id:'y_ebicream', name:'えびクリームパスタ', comps:['pasta', 'white', 'ebi']}, {id:'y_kinokotomato', name:'きのこトマトパスタ', comps:['pasta', 'tsauce', 'kinoko']},
   {id:'y_broccolidoria', name:'ブロッコリードリア', comps:['gohan', 'white', 'broccoli']}, {id:'y_onyasaiburg', name:'温野菜ハンバーグ', comps:['patty', 'demi', 'broccoli']},
   {id:'y_baconnapolitan', name:'ベーコンナポリタン', comps:['pasta', 'ketchup', 'onion', 'bacon']}]);
+
+/* =====================================================================
+   メニュー追加（その10）：全部のお店に10品（新しい材料も少し）
+   ===================================================================== */
+const TPK = {yudetama:'egg', tamago:'egg2', tokitama:'egg2', cream:'whip', ichigo:'berry', blueberry:'blue', kyabetsu:'lettuce', aburaage:'age'};
+const COLS = {ham:'#f4a3a8', cheese:'#ffd34d', yudetama:'#ffd84a', lettuce:'#5fb447', tomato:'#f0473f', tuna:'#e9d2a8', cream:'#fffdf6', banana:'#fff3b8', ichigo:'#ee3b52',
+  butter:'#ffe46a', honey:'#f0b030', jam:'#c9344a', bacon:'#b8573a', kyuri:'#4fa84a', maguro:'#e0485a', salmon:'#ff9562', ebi:'#ff8a76', tamago:'#ffd84a', ika:'#f4f1ea', negi:'#5fb447'};
+const tpOf = c => tp[TPK[c] || c] ? (TPK[c] || c) : null;
+/* のせる物を位置にくり返し並べる */
+const T = (comps, base, pos) => { const ks = comps.filter(c => !base.includes(c)).map(tpOf).filter(Boolean); return ks.length ? pos.map((p, i) => [ks[i % ks.length], ...p]) : []; };
+const P15 = {bread:[[26, 34], [38, 34], [32, 30]], ramen:[[24, 30], [34, 29], [44, 31]], don:[[24, 30], [34, 29], [44, 32]], pizza:[[24, 36], [34, 33], [40, 40], [28, 42]],
+  curry:[[36, 36], [42, 37], [46, 40]], pc:[[24, 28], [32, 26], [40, 28]], tako:[[22, 31], [32, 29], [42, 31]], chahan:[[26, 34], [36, 33], [40, 37]], men:[[24, 29], [34, 28], [44, 30]],
+  crepe:[[24, 22], [33, 20], [42, 23]], pasta:[[26, 37], [36, 35], [40, 39]], gratin:[[26, 38], [36, 37], [40, 41]], hamb:[[40, 44], [46, 41]], cake:[[28, 23], [40, 20]],
+  cookie:[[22, 37], [43, 37], [32, 31]], tart:[[24, 34], [32, 32], [40, 34]], dog:[[22, 32], [32, 31], [42, 32]], plate:[[24, 38], [34, 36], [40, 41], [28, 42]]};
+const SAUCE = {ketchup:'#e0473a', tsauce:'#e0473a', demi:'#6b3a22', white:'#fff6d8'};
+const plateSV = inner2 => svg(`${shadow(32, 56, 26)}${plate()}${inner2}`);
+
+const ART15 = {
+  pan(c){
+    if (c.includes('crois')) return plateSV(`<g transform="translate(3 3) scale(.9)">${inner(A.crois_ready)}</g>${put(T(c, ['crois'], [[24, 30], [40, 30]]))}`);
+    if (c.includes('shokupan')) return plateSV(sandwich(c.filter(x => x !== 'shokupan').map(x => COLS[x] || '#ffd34d')));
+    return bread(c.includes('choco') && c.includes('banana') ? '#8a5236' : '#e39a45', T(c, ['kiji'], P15.bread));
+  },
+  ramen(c){ return ramen(T(c, ['men', 'soup', 'miso'], P15.ramen), c.includes('miso') ? '#c98a3c' : undefined); },
+  sushi(c, k){
+    const tops = c.filter(x => !['kome', 'nori'].includes(x));
+    if (k === 'nigiri') return svg(`${shadow(32, 57, 26)}${geta()}${[-10, 14].map(x => `<g transform="translate(${x} 0) scale(.7) translate(10 16)">${nigiri(COLS[tops[0]] || '#fff', '#fff')}</g>`).join('')}`);
+    if (k === 'gunkan') return gunkan((x, y) => tops.map((t, i) => tp[tpOf(t)] ? tp[tpOf(t)](x + i * 3, y - i * 2) : '').join(''));
+    if (k === 'maki') return maki((x, y) => tops.map((t, i) => `<circle cx="${x - 2 + i * 3.5}" cy="${y + (i % 2)}" r="2.2" fill="${COLS[t] || '#ccc'}"/>`).join(''));
+    return donburi(T(c, ['kome'], P15.don));
+  },
+  pizza(c){ return pizza(T(c, ['pdough', 'tsauce'], P15.pizza)); },
+  cake(c){
+    if (c.includes('sponge')) return plateSV(`<g transform="translate(0 -2)">${cakeSlice(c.includes('matcha') ? '#a8d07a' : c.includes('cheese') ? '#fff3c8' : '#ffe9a0', c.includes('custard') ? '#ffe9a0' : '#fff', put(T(c, ['sponge', 'cream', 'custard', 'matcha'], P15.cake)))}</g>`);
+    if (c.includes('custard')) return plateSV(`<path d="M12 40 l4 8 h32 l4 -8z" fill="#e3a043" ${L}/><ellipse cx="32" cy="40" rx="20" ry="5" fill="#ffe9a0" ${L}/>${put(T(c, ['cookie', 'custard'], P15.tart))}`);
+    return plateSV(`${onPlate(A.cookie_ready, [[21, 48, .5], [43, 48, .5], [32, 43, .56]])}${put(T(c, ['cookie'], P15.cookie))}`);
+  },
+  curry(c){ return curry(T(c, ['gohan', 'roux'], P15.curry)); },
+  burger(c, k){
+    if (k === 'dog') return svg(`${inner(D.hotdog)}${put(T(c, ['bun', 'sausage'], P15.dog))}`);
+    if (k === 'side') return svg(`${inner(D.fries)}${put(T(c, ['potato'], [[26, 30], [38, 28]]))}`);
+    const pc = c.includes('chicken') ? '#e0a046' : c.includes('ebi') ? '#e8a05a' : c.includes('katsu') ? '#e3a043' : '#8a4b2f';
+    const lay = {lettuce:LETTUCE_W, tomato:TOMATO_R, cheese:CHEESE_S, yudetama:EGG_S, bacon:BACON_S};
+    const extra = c.map(x => lay[x] || '').join('') + put(T(c.filter(x => !lay[x]), ['bun', 'patty', 'chicken', 'ebi', 'katsu'], [[24, 33], [38, 33]]));
+    return svg(`${shadow(32, 57, 24)}${burger(extra).replace('fill="#8a4b2f"', `fill="${pc}"`)}`);
+  },
+  pancake(c){ return pancakes(T(c, ['pcdough'], P15.pc)); },
+  tako(c){ return takoyaki(T(c, ['tdough'], P15.tako)); },
+  gyoza(c, k){
+    if (k === 'chahan') return chahan(T(c, ['gohan', 'tokitama'], P15.chahan));
+    if (k === 'don') return donburi(T(c, ['gohan', 'tsauce'], P15.don), c.includes('tsauce') ? '#e0603f' : undefined);
+    if (k === 'soup') return svg(`${shadow(32, 57, 26)}<path d="M5 30 h54 c0 14 -12 24 -27 24 c-15 0 -27 -10 -27 -24z" fill="#fff" ${L}/><ellipse cx="32" cy="30" rx="27" ry="8.5" fill="${c.includes('corn') ? '#ffe27a' : '#f3e2b8'}" ${L}/>${put(T(c, ['soup'], [[24, 29], [34, 30], [44, 30]]))}`);
+    return plateSV(`${c.includes('tsauce') ? `<ellipse cx="32" cy="40" rx="18" ry="8" fill="#d9442b" ${L}/>` : mound(32, 46)}${c.includes('gyoza') ? gz(20, 46) + gz(32, 47) : ''}${put(T(c, ['tsauce', 'gyoza'], c.includes('gyoza') ? [[42, 40], [46, 44]] : P15.plate))}`);
+  },
+  udon(c, k){
+    const soba = c.includes('soba');
+    if (k === 'zaru') return zaru(soba, put(T(c, ['udon', 'soba', 'nori'], [[46, 30], [52, 34]])));
+    if (c.includes('gohan')) return donburi(T(c, ['gohan'], P15.don));
+    return menBowl(T(c, ['udon', 'soba', 'dashi'], P15.men), soba);
+  },
+  crepe(c){ return crepe(T(c, ['cdough'], P15.crepe), c.includes('matcha') ? '#a8d07a' : c.includes('an') ? '#c9a0a0' : c.includes('blueberry') ? '#c9c9f0' : '#fff'); },
+  yoshoku(c, k){
+    const sc = SAUCE[c.find(x => SAUCE[x])] || '';
+    if (k === 'pasta') return pastaPlate(sc, T(c, ['pasta', 'ketchup', 'tsauce', 'white', 'demi'], P15.pasta));
+    if (k === 'omu') return omu(sc, T(c, ['gohan', 'tokitama', 'ketchup', 'demi'], [[24, 36], [40, 34]]));
+    if (k === 'pilaf') return ricePlate('#f6dc7a', T(c, ['gohan'], P15.chahan));
+    if (k === 'gratin') return gratin(c.includes('demi') ? '#c98a5a' : '#fff3c8', T(c, ['white', 'gohan', 'cheese'], P15.gratin));
+    if (k === 'hamb') return hambPlate(sc || '#6b3a22', T(c, ['patty', 'demi'], P15.hamb));
+    return plateSV(`${tp.katsu(32, 40)}${sc ? `<path d="M20 38 c4 -3 20 -3 24 0" fill="none" stroke="${sc}" stroke-width="3" stroke-linecap="round"/>` : ''}${put(T(c, ['katsu', 'demi'], [[46, 44], [18, 44]]))}`);
+  }
+};
+
+const MENU15 = {
+  pan:[['butter', 'honey', 'banana', 'tuna', 'ichigo'], [
+    ['p15_anbutter', 'あんバターパン', ['kiji', 'an', 'butter']], ['p15_buttercrois', 'バタークロワッサン', ['crois', 'butter']],
+    ['p15_honeytoast', 'はちみつバタートースト', ['shokupan', 'butter', 'honey']], ['p15_tunasand', 'ツナサンド', ['shokupan', 'tuna']],
+    ['p15_tunacheese', 'ツナチーズトースト', ['shokupan', 'tuna', 'cheese']], ['p15_bananasand', 'バナナクリームサンド', ['shokupan', 'banana', 'cream']],
+    ['p15_ichigosand', 'いちごサンド', ['shokupan', 'ichigo', 'cream']], ['p15_sausagecrois', 'ソーセージクロワッサン', ['crois', 'sausage']],
+    ['p15_hamtamapan', 'ハムたまごパン', ['kiji', 'ham', 'yudetama']], ['p15_chocobanana', 'チョコバナナパン', ['kiji', 'choco', 'banana']]]],
+  ramen:[['kamaboko', 'mochi', 'tenkasu', 'kyabetsu'], [
+    ['r15_naruto', 'なるとラーメン', ['men', 'soup', 'kamaboko']], ['r15_chikara', '力ラーメン', ['men', 'soup', 'mochi']],
+    ['r15_misotenkasu', 'みそ天かすラーメン', ['men', 'miso', 'tenkasu']], ['r15_kyabetsumiso', 'キャベツみそラーメン', ['men', 'miso', 'kyabetsu']],
+    ['r15_narutonegi', 'なるとねぎラーメン', ['men', 'soup', 'kamaboko', 'negi']], ['r15_misomochi', 'みそもちラーメン', ['men', 'miso', 'mochi']],
+    ['r15_tamamoyashi', 'たまごもやしラーメン', ['men', 'soup', 'yudetama', 'moyashi']], ['r15_chashucornmiso', 'チャーシューコーンみそ', ['men', 'miso', 'chashu', 'corn']],
+    ['r15_kyabetsumoyashi', 'キャベツもやしラーメン', ['men', 'soup', 'kyabetsu', 'moyashi']], ['r15_misonoritama', 'みそ味玉のりラーメン', ['men', 'miso', 'nori', 'yudetama']]]],
+  sushi:[['ika', 'tuna', 'corn'], [
+    ['s15_ika', 'いかにぎり', ['kome', 'ika'], 'nigiri'], ['s15_tunagunkan', 'ツナ軍艦', ['nori', 'kome', 'tuna'], 'gunkan'],
+    ['s15_corngunkan', 'コーン軍艦', ['nori', 'kome', 'corn'], 'gunkan'], ['s15_ikanegi', 'いかねぎ軍艦', ['nori', 'kome', 'ika', 'negi'], 'gunkan'],
+    ['s15_tunakyuri', 'ツナきゅうり巻き', ['nori', 'kome', 'tuna', 'kyuri'], 'maki'], ['s15_ikasalmon', 'いかサーモン丼', ['kome', 'ika', 'salmon']],
+    ['s15_magurohotate', 'まぐろほたて丼', ['kome', 'maguro', 'hotate']], ['s15_takoika', 'たこいか丼', ['kome', 'tako', 'ika']],
+    ['s15_magurokyuri', 'まぐろきゅうり巻き', ['nori', 'kome', 'maguro', 'kyuri'], 'maki'], ['s15_negitorotama', 'ねぎとろたまご丼', ['kome', 'maguro', 'negi', 'tamago']]]],
+  pizza:[['bacon', 'onion', 'tuna', 'jaga', 'broccoli', 'nasu'], [
+    ['z15_bacon', 'ベーコンピザ', ['pdough', 'tsauce', 'bacon']], ['z15_tunacorn', 'ツナコーンピザ', ['pdough', 'tuna', 'corn']],
+    ['z15_tunaonion', 'ツナオニオンピザ', ['pdough', 'tuna', 'onion']], ['z15_baconpotato', 'ベーコンポテトピザ', ['pdough', 'bacon', 'jaga']],
+    ['z15_nasutomato', 'なすトマトピザ', ['pdough', 'tsauce', 'nasu']], ['z15_broccolicheese', 'ブロッコリーチーズピザ', ['pdough', 'broccoli', 'cheese']],
+    ['z15_bacononion', 'ベーコンオニオンピザ', ['pdough', 'bacon', 'onion', 'cheese']], ['z15_ebibroccoli', 'えびブロッコリーピザ', ['pdough', 'ebi', 'broccoli']],
+    ['z15_nasubacon', 'なすベーコンピザ', ['pdough', 'nasu', 'bacon']], ['z15_potatocorn', 'ポテトコーンピザ', ['pdough', 'jaga', 'corn', 'cheese']]]],
+  cake:[['momo', 'kiwi', 'mango', 'blueberry', 'custard'], [
+    ['k15_momoshort', 'ももショート', ['sponge', 'cream', 'momo']], ['k15_kiwicake', 'キウイケーキ', ['sponge', 'cream', 'kiwi']],
+    ['k15_mangocake', 'マンゴーケーキ', ['sponge', 'cream', 'mango']], ['k15_blueberrycheese', 'ブルーベリーチーズケーキ', ['sponge', 'cheese', 'blueberry']],
+    ['k15_custardcake', 'カスタードケーキ', ['sponge', 'custard']], ['k15_fruittart', 'フルーツタルト', ['cookie', 'custard', 'ichigo', 'kiwi']],
+    ['k15_mangotart', 'マンゴータルト', ['cookie', 'custard', 'mango']], ['k15_momocookie', 'ももクリームクッキー', ['cookie', 'cream', 'momo']],
+    ['k15_blueberrytart', 'ブルーベリータルト', ['cookie', 'custard', 'blueberry']], ['k15_matchacustard', '抹茶カスタードケーキ', ['sponge', 'matcha', 'custard']]]],
+  curry:[['chicken', 'sausage', 'kabocha', 'bacon'], [
+    ['c15_chicken', 'チキンカレー', ['gohan', 'roux', 'chicken']], ['c15_sausage', 'ソーセージカレー', ['gohan', 'roux', 'sausage']],
+    ['c15_kabocha', 'かぼちゃカレー', ['gohan', 'roux', 'kabocha']], ['c15_chickencheese', 'チキンチーズカレー', ['gohan', 'roux', 'chicken', 'cheese']],
+    ['c15_sausagetama', 'ソーセージたまごカレー', ['gohan', 'roux', 'sausage', 'yudetama']], ['c15_kabochacheese', 'かぼちゃチーズカレー', ['gohan', 'roux', 'kabocha', 'cheese']],
+    ['c15_baconhoren', 'ベーコンほうれん草カレー', ['gohan', 'roux', 'bacon', 'horen']], ['c15_chickenninjin', 'チキンにんじんカレー', ['gohan', 'roux', 'chicken', 'ninjin']],
+    ['c15_kabochanasu', 'かぼちゃなすカレー', ['gohan', 'roux', 'kabocha', 'nasu']], ['c15_sausagecorn', 'ソーセージコーンカレー', ['gohan', 'roux', 'sausage', 'corn']]]],
+  burger:[['kinoko', 'pine', 'katsu', 'sausage'], [
+    ['b15_kinoko', 'きのこバーガー', ['bun', 'patty', 'kinoko']], ['b15_pine', 'パインバーガー', ['bun', 'patty', 'pine']],
+    ['b15_katsu', 'カツバーガー', ['bun', 'katsu', 'lettuce']], ['b15_dog', 'ホットドッグ', ['bun', 'sausage'], 'dog'],
+    ['b15_cheesedog', 'チーズドッグ', ['bun', 'sausage', 'cheese'], 'dog'], ['b15_kinokocheese', 'きのこチーズバーガー', ['bun', 'patty', 'kinoko', 'cheese']],
+    ['b15_ebitama', 'えびたまごバーガー', ['bun', 'ebi', 'yudetama']], ['b15_katsucheese', 'カツチーズバーガー', ['bun', 'katsu', 'cheese']],
+    ['b15_chickenbaconcheese', 'チキンベーコンチーズ', ['bun', 'chicken', 'bacon', 'cheese']], ['b15_cheesepotato', 'チーズポテト', ['potato', 'cheese'], 'side']]],
+  pancake:[['custard', 'mango', 'bacon', 'yudetama'], [
+    ['pc15_custard', 'カスタードパンケーキ', ['pcdough', 'custard']], ['pc15_mango', 'マンゴーパンケーキ', ['pcdough', 'cream', 'mango']],
+    ['pc15_baconegg', 'ベーコンエッグパンケーキ', ['pcdough', 'bacon', 'yudetama']], ['pc15_mangoice', 'マンゴーアイス', ['pcdough', 'mango', 'ice']],
+    ['pc15_custardichigo', 'カスタードいちご', ['pcdough', 'custard', 'ichigo']], ['pc15_custardbanana', 'カスタードバナナ', ['pcdough', 'custard', 'banana']],
+    ['pc15_baconhoney', 'ベーコンはちみつ', ['pcdough', 'bacon', 'honey']], ['pc15_mangokiwi', 'マンゴーキウイ', ['pcdough', 'mango', 'kiwi']],
+    ['pc15_chococustard', 'チョコカスタード', ['pcdough', 'choco', 'custard']], ['pc15_berryice', 'ベリーベリーアイス', ['pcdough', 'ichigo', 'blueberry', 'ice']]]],
+  tako:[['bacon', 'kyabetsu'], [
+    ['t15_bacon', 'ベーコン焼き', ['tdough', 'bacon']], ['t15_baconcheese', 'ベーコンチーズ焼き', ['tdough', 'bacon', 'cheese']],
+    ['t15_kyabetsu', 'キャベツ焼き', ['tdough', 'kyabetsu']], ['t15_takokyabetsu', 'キャベツたこ焼き', ['tdough', 'tako', 'kyabetsu']],
+    ['t15_ebimochi', 'えびもち焼き', ['tdough', 'ebi', 'mochi']], ['t15_ikacorn', 'いかコーン焼き', ['tdough', 'ika', 'corn']],
+    ['t15_takoikanegi', 'たこいかねぎ焼き', ['tdough', 'tako', 'ika', 'negi']], ['t15_sausagecorncheese', 'ソーセージコーンチーズ', ['tdough', 'sausage', 'corn', 'cheese']],
+    ['t15_mochibacon', 'もちベーコン焼き', ['tdough', 'mochi', 'bacon']], ['t15_negikatsuo', 'ねぎかつお焼き', ['tdough', 'negi', 'katsuo']]]],
+  gyoza:[['chashu', 'nasu', 'corn'], [
+    ['g15_chashuchahan', 'チャーシューチャーハン', ['gohan', 'tokitama', 'chashu'], 'chahan'], ['g15_mabonasu', 'マーボーなす', ['nasu', 'tsauce']],
+    ['g15_cornsoup', 'コーンスープ', ['soup', 'corn'], 'soup'], ['g15_chashugyoza', 'チャーシューぎょうざ', ['gyoza', 'chashu']],
+    ['g15_niranasu', 'にらなす炒め', ['nasu', 'nira']], ['g15_cornchahan', 'コーンチャーハン', ['gohan', 'tokitama', 'corn'], 'chahan'],
+    ['g15_ebicornsoup', 'えびコーンスープ', ['soup', 'ebi', 'corn'], 'soup'], ['g15_chashudon', 'チャーシュー丼', ['gohan', 'chashu', 'negi'], 'don'],
+    ['g15_hoikoro', 'ホイコーロー', ['kyabetsu', 'chashu']], ['g15_mabonasudon', 'マーボーなす丼', ['gohan', 'nasu', 'tsauce'], 'don']]],
+  udon:[['kinoko', 'kabocha', 'horen'], [
+    ['u15_kinoko', 'きのこうどん', ['udon', 'dashi', 'kinoko']], ['u15_kinokosoba', 'きのこそば', ['soba', 'dashi', 'kinoko']],
+    ['u15_kabochaten', 'かぼちゃ天うどん', ['udon', 'dashi', 'kabocha']], ['u15_wakametsukimi', 'わかめ月見そば', ['soba', 'dashi', 'wakame', 'yudetama']],
+    ['u15_chikarakitsune', '力きつねうどん', ['udon', 'dashi', 'mochi', 'aburaage']], ['u15_tentsukimi', '天ぷら月見うどん', ['udon', 'dashi', 'ebiten', 'yudetama']],
+    ['u15_tenzaruudon', '天ざるうどん', ['udon', 'nori', 'ebiten'], 'zaru'], ['u15_horen', 'ほうれん草うどん', ['udon', 'dashi', 'horen']],
+    ['u15_kabochadon', 'かぼちゃ天丼', ['gohan', 'ebiten', 'kabocha']], ['u15_kamatsukimi', 'かまぼこ月見そば', ['soba', 'dashi', 'kamaboko', 'yudetama']]]],
+  crepe:[['kiwi', 'momo', 'blueberry', 'matcha', 'an'], [
+    ['cr15_kiwi', 'キウイクリーム', ['cdough', 'cream', 'kiwi']], ['cr15_momo', 'ももクリーム', ['cdough', 'cream', 'momo']],
+    ['cr15_blueberrycheese', 'ブルーベリーチーズ', ['cdough', 'blueberry', 'cheese']], ['cr15_matcha', '抹茶クリーム', ['cdough', 'matcha', 'cream']],
+    ['cr15_ancream', 'あんクリーム', ['cdough', 'an', 'cream']], ['cr15_matchaan', '抹茶あずき', ['cdough', 'matcha', 'an']],
+    ['cr15_momoice', 'ももアイス', ['cdough', 'momo', 'ice']], ['cr15_blueberryice', 'ブルーベリーアイス', ['cdough', 'blueberry', 'ice']],
+    ['cr15_kiwibanana', 'キウイバナナ', ['cdough', 'kiwi', 'banana']], ['cr15_anbutter', 'あんバター', ['cdough', 'an', 'butter']]]],
+  yoshoku:[['katsu', 'nasu', 'corn', 'sausage'], [
+    ['y15_demikatsu', 'デミカツ', ['katsu', 'demi'], 'katsu'], ['y15_corncream', 'コーンクリームパスタ', ['pasta', 'white', 'corn'], 'pasta'],
+    ['y15_sausagenapo', 'ソーセージナポリタン', ['pasta', 'ketchup', 'sausage'], 'pasta'], ['y15_nasumeat', 'なすミートソース', ['pasta', 'tsauce', 'nasu'], 'pasta'],
+    ['y15_cornpilaf', 'コーンピラフ', ['gohan', 'corn', 'onion'], 'pilaf'], ['y15_sausageomu', 'ソーセージオムライス', ['gohan', 'tokitama', 'ketchup', 'sausage'], 'omu'],
+    ['y15_nasugratin', 'なすグラタン', ['white', 'nasu', 'cheese'], 'gratin'], ['y15_corngratin', 'コーングラタン', ['white', 'corn', 'cheese'], 'gratin'],
+    ['y15_cheesekatsu', 'チーズカツ', ['katsu', 'cheese', 'demi'], 'katsu'], ['y15_nasuhamb', 'なすハンバーグ', ['patty', 'demi', 'nasu'], 'hamb']]]
+};
+for (const [sid, [ings, list]] of Object.entries(MENU15)){
+  list.forEach(([id, , comps, k]) => { D[id] = () => ART15[sid](comps, k); });
+  addMenu(sid, ings, list.map(([id, name, comps]) => ({id, name, comps})));
+}
+/* 名前がかぶっていたのを直す */
+(() => { const fix = {z_corntsauce:'トマトコーンピザ', g_mabotofu:'豆腐のチリソース'}; SHOPS.forEach(s => s.dishes.forEach(d => { if (fix[d.id]) d.name = fix[d.id]; })); })();
 
 /* =====================================================================
    ゲームのしくみ（ホストの端末だけが進めます。ほかの端末は結果を表示します）
@@ -7869,7 +8046,7 @@ $('#rank').addEventListener('click', e => {
 /* =====================================================================
    バージョンと再読み込み（タイトルのメニューの下）
    ===================================================================== */
-const APP_VER = '3.26.0';
+const APP_VER = '3.27.0';
 function hardReload(){
   sfx('tap');
   /* 古い保存を使わず、いちばん新しいものを読みこむ */
@@ -8272,7 +8449,7 @@ $('#createscr').addEventListener('click', async e => {
   if (b.dataset.cr === 'note'){ sfx('tap'); renderNote(); return; }
   if (b.dataset.crtab){ sfx('tap'); CR.tab = b.dataset.crtab; $$('#createscr [data-crtab]').forEach(x => x.classList.toggle('on', x === b)); $('#cri').innerHTML = crItemsHTML(); return; }
   if (b.dataset.crt){ if (CR.work.length >= 8){ toastMsg('作業台は8つまで'); return; } CR.work.push({c:b.dataset.crt, s:0}); sfx('take'); crRefresh(); return; }
-  if (b.dataset.crdo){ const w = CR.work[+b.dataset.crdo], k = ALL_STEPS(w.c)[w.s]; w.s++; sfx(k === 'cut' ? 'cut' : k === 'cook' ? 'cooked' : k === 'mix' ? 'chop' : 'plate'); crRefresh(); const a = $('#crw' + b.dataset.crdo); if (a){ a.classList.remove('pp'); void a.offsetWidth; a.classList.add('pp'); } return; }
+  if (b.dataset.crdo){ const w = CR.work[+b.dataset.crdo], k = crSteps(w.c)[w.s]; w.s++; sfx(k === 'cut' ? 'cut' : k === 'cook' ? 'cooked' : k === 'mix' ? 'chop' : 'plate'); crRefresh(); const a = $('#crw' + b.dataset.crdo); if (a){ a.classList.remove('pp'); void a.offsetWidth; a.classList.add('pp'); } return; }
   if (b.dataset.crdel){ CR.work.splice(+b.dataset.crdel, 1); sfx('trash'); crRefresh(); return; }
   if (b.dataset.crput){ const w = CR.work.splice(+b.dataset.crput, 1)[0], n = CR.on.length; CR.on.push({c:w.c, x:140 + (n % 4) * 40, y:120 + Math.floor(n / 4) * 30 + (n % 2) * 12, s:1.4}); sfx('plate'); crRefresh(); return; }
   if (b.dataset.crpl){ sfx('tap'); CR.plate = b.dataset.crpl; renderCreate(); return; }
@@ -8283,7 +8460,7 @@ $('#createscr').addEventListener('click', async e => {
     CR.mode = m; renderCreate(); return; }
   if (b.dataset.cr === 'save'){
     if (!CR.on.length) return;
-    const name = (CR.name || '').trim() || `${ING[CR.on[0].c].name}の${PLATES[CR.plate].n}`;
+    const name = (CR.name || '').trim() || `${crNm(CR.on[0].c)}の${PLATES[CR.plate].n}`;
     const list = CREATIONS(); const rec = {id:'cr' + Date.now().toString(36), name:name.slice(0, 12), plate:CR.plate, on:CR.on.map(o => ({c:o.c, x:Math.round(o.x), y:Math.round(o.y), s:Math.round(o.s * 100) / 100})), sauce:CR.sauce.map(p => ({c:p.c, pts:p.pts.filter((_, i) => i % 2 === 0).map(q => q.map(Math.round))})), at:Date.now()};
     list.unshift(rec); LSJ.set('nk:create', list.slice(0, 40)); sfx('clear'); CR = crNew(); showRecipeOf(rec); }
 });
@@ -8306,9 +8483,10 @@ window.addEventListener('pointermove', e => {
 window.addEventListener('pointerup', () => { if (CRD){ if (CRD.k === 's' && CRD.path.pts.length < 2) CR.sauce.pop(); CRD = null; } });
 /* レシピ（自動で作る） */
 function recipeText(rec){
-  const cs = [...new Set(rec.on.map(o => o.c))], lines = [];
+  const cs = [...new Set(rec.on.flatMap(o => mixParts(o.c)))], lines = [];
   const TE = {measure:'計って', cut:'切って', cook:'焼いて', mix:'混ぜて'};
-  cs.forEach(c => { const st = ALL_STEPS(c); lines.push(st.length ? `${ING[c].name}を${st.map(k => TE[k]).join('、')}おく。` : `${ING[c].name}を用意する。`); });
+  cs.forEach(c => { const st = crSteps(c); lines.push(st.length ? `${crNm(c)}を${st.map(k => TE[k]).join('、')}おく。` : `${crNm(c)}を用意する。`); });
+  [...new Set(rec.on.map(o => o.c).filter(isMix))].forEach(c => lines.push(`${mixParts(c).map(crNm).join('と')}を組み合わせて「${crNm(c)}」を作る。`));
   lines.push(`${PLATES[rec.plate].n}に、きれいに盛りつける。`);
   if (rec.sauce.length) lines.push(`ソースで${rec.sauce.length}本、かざりをかく。`);
   lines.push('できあがり。');
@@ -8318,7 +8496,7 @@ function showRecipeOf(rec){
   const {cs, lines} = recipeText(rec);
   const shops = SHOPS.filter(s => cs.length >= 2 && cs.length <= 4 && cs.every(c => s.ings.includes(c)));
   const o = overlay(`<h3>${esc(rec.name)}</h3><div class="crview">${crPlateSVG(rec, false)}</div>
-    <div class="rcbox"><h4>材料</h4><ul>${cs.map(c => `<li><i>${A[ING[c].raw]()}</i>${esc(ING[c].name)}${amountOf(c) ? `<em>${amountOf(c)}</em>` : ''}</li>`).join('')}</ul>
+    <div class="rcbox"><h4>材料</h4><ul>${cs.map(c => `<li><i>${crRaw(c)}</i>${esc(crNm(c))}${ING[c] && amountOf(c) ? `<em>${amountOf(c)}</em>` : ''}</li>`).join('')}</ul>
     <h4>作り方</h4><ol>${lines.map(l => `<li>${esc(l)}</li>`).join('')}</ol></div>
     <div class="ov-btns">${shops.length ? `<button class="btn" data-rv="orig" data-sid="${shops[0].id}">${esc(shops[0].name)}のオリジナルメニューに出す</button>` : ''}<button class="btn" data-rv="photo">アルバムに入れる</button><button class="btn green" data-rv="x">閉じる</button></div>`, 'rcov');
   o.onclick = e => { const b = e.target.closest('[data-rv]'); if (!b) return; sfx('tap');
@@ -8460,6 +8638,205 @@ renderTitle = function(){
 };
 $('#title').addEventListener('click', e => { const b = e.target.closest('[data-x="rush"],[data-x="help2"]'); if (!b) return; sfx('tap'); if (b.dataset.x === 'rush') startRush(); else renderHelp(); });
 if (curScreen === 'title') renderTitle();
+
+/* =====================================================================
+   クリエイティブ：材料と材料を組み合わせる
+   - レシピ（お店のメニュー）にある組み合わせ → その料理になる
+   - それ以外も、どの材料も100通り以上の組み合わせがある（ほかの全部＋自分どうし）
+   ===================================================================== */
+/* クリエイティブだけの材料（10こ） */
+const CRX = {
+  sugar:{name:'さとう', steps:[], a:() => svg(`${shadow(32, 54, 16)}<path d="M18 22 h28 l-3 30 h-22z" fill="#fff" ${L}/><path d="M20 30 h24" stroke="#cfe0f0" stroke-width="3"/><text x="32" y="45" font-size="11" font-weight="900" text-anchor="middle" fill="#4a3428">さとう</text>`)},
+  salt:{name:'しお', steps:[], a:() => svg(`${shadow(32, 55, 12)}<rect x="22" y="22" width="20" height="32" rx="6" fill="#fff" ${L}/><path d="M22 28 h20" stroke="#4fa3ff" stroke-width="3"/><circle cx="28" cy="17" r="1.6" fill="#4a3428"/><circle cx="32" cy="16" r="1.6" fill="#4a3428"/><circle cx="36" cy="17" r="1.6" fill="#4a3428"/><path d="M24 22 c0 -6 16 -6 16 0" fill="#d0d7de" ${LT}/>`)},
+  shoyu:{name:'しょうゆ', steps:[], a:() => svg(`${shadow(32, 55, 12)}<path d="M26 14 h12 v8 c6 4 8 10 8 18 v12 h-28 v-12 c0 -8 2 -14 8 -18z" fill="#5a2a18" ${L}/><rect x="26" y="10" width="12" height="6" rx="2" fill="#e0473a" ${LT}/><rect x="22" y="34" width="20" height="10" rx="2" fill="#fff"/>`)},
+  mayo:{name:'マヨネーズ', steps:[], a:() => svg(`${shadow(32, 56, 12)}<path d="M22 20 c0 -4 20 -4 20 0 v28 c0 6 -20 6 -20 0z" fill="#fff7d6" ${L}/><path d="M28 10 h8 l-1 10 h-6z" fill="#e0473a" ${LT}/><path d="M24 34 h16" stroke="#e0473a" stroke-width="3"/>`)},
+  milk:{name:'ぎゅうにゅう', steps:[], a:() => svg(`${shadow(32, 56, 14)}<path d="M20 22 l6 -10 h12 l6 10 v32 h-24z" fill="#fff" ${L}/><path d="M20 30 h24 v14 h-24z" fill="#4fa3ff"/><text x="32" y="41" font-size="9" font-weight="900" text-anchor="middle" fill="#fff">MILK</text>`)},
+  flour:{name:'こむぎこ', steps:['mix'], a:() => flourBag()},
+  apple:{name:'りんご', steps:['cut'], a:() => svg(`${shadow(32, 56, 18)}<path d="M32 22 c-10 -6 -22 0 -20 14 c2 14 12 20 20 16 c8 4 18 -2 20 -16 c2 -14 -10 -20 -20 -14z" fill="#e0373f" ${L}/><path d="M32 22 c0 -6 2 -10 6 -12" stroke="#6b3e2e" stroke-width="3" fill="none"/><path d="M34 16 c4 -4 10 -2 10 0 c-4 4 -8 2 -10 0z" fill="#5fb447"/>${hl(22, 32, 3, 6)}`),
+    ready:() => svg(`${shadow(32, 56, 20)}${[0, 1, 2].map(i => `<path d="M${14 + i * 13} 48 c0 -12 4 -18 10 -18 c-2 6 -2 12 0 18z" fill="#fff6d6" stroke="#e0373f" stroke-width="3"/>`).join('')}`)},
+  lemon:{name:'レモン', steps:['cut'], a:() => svg(`${shadow(32, 56, 18)}<ellipse cx="32" cy="36" rx="20" ry="14" fill="#ffe14a" ${L}/><path d="M10 36 l-4 -2 M54 36 l4 -2" stroke="#4a3428" stroke-width="3" stroke-linecap="round"/>${hl(24, 30, 4, 3)}`),
+    ready:() => svg(`${shadow(32, 56, 20)}${[20, 44].map(x => `<circle cx="${x}" cy="38" r="11" fill="#fff6b0" stroke="#e8c020" stroke-width="3"/>${[0, 60, 120, 180, 240, 300].map(a => `<path d="M${x} 38 l${(9 * Math.cos(a * Math.PI / 180)).toFixed(1)} ${(9 * Math.sin(a * Math.PI / 180)).toFixed(1)}" stroke="#e8c020" stroke-width="1.4"/>`).join('')}`).join('')}`)},
+  sesame:{name:'ごま', steps:[], a:() => svg(`${shadow(32, 54, 16)}<path d="M14 36 h36 c0 10 -8 16 -18 16 c-10 0 -18 -6 -18 -16z" fill="#fff" ${L}/>${dots([[24, 34], [30, 32], [36, 34], [42, 33], [27, 37], [34, 37], [40, 37], [22, 37]], 1.8, '#4a3428')}${dots([[28, 35], [38, 35], [33, 33]], 1.8, '#fff2d6')}`)},
+  natto:{name:'なっとう', steps:['mix'], a:() => svg(`${shadow(32, 56, 20)}<rect x="12" y="26" width="40" height="26" rx="4" fill="#fffdf6" ${L}/><path d="M12 26 l4 -8 h32 l4 8" fill="#f1e6b8" ${L}/>${dots([[22, 38], [28, 36], [34, 39], [40, 36], [26, 43], [36, 44], [44, 41]], 3, '#b8813a')}`)}
+};
+const CRX_KEYS = Object.keys(CRX);
+const CRALL = () => ALLING.concat(CRX_KEYS);
+/* ---------- 共通の取り出し ---------- */
+const isMix = c => String(c).startsWith('x:');
+const mixParts = c => isMix(c) ? c.slice(2).split('+') : [c];
+function crNm(c){ if (isMix(c)) return comboOf(mixParts(c)).name; return CRX[c] ? CRX[c].name : ING[c] ? ING[c].name : c; }
+function crSteps(c){ if (isMix(c)) return []; return CRX[c] ? CRX[c].steps : ALL_STEPS(c); }
+function crRaw(c){ if (isMix(c)) return comboOf(mixParts(c)).art(); return CRX[c] ? CRX[c].a() : A[ING[c].raw](); }
+function crArtAt(c, s){ if (isMix(c)) return comboOf(mixParts(c)).art(); if (CRX[c]){ const x = CRX[c]; return s >= x.steps.length && x.ready ? x.ready() : x.a(); } return artAt(c, s); }
+const crReady = c => crArtAt(c, 99);
+
+/* ---------- 種類 ---------- */
+const CAT = {};
+const catSet = (k, list) => list.forEach(c => { CAT[c] = k; });
+catSet('rice', ['kome', 'gohan']); catSet('noodle', ['men', 'udon', 'soba', 'pasta']); catSet('bread', ['kiji', 'shokupan', 'crois', 'bun', 'melon']);
+catSet('dough', ['pdough', 'pcdough', 'tdough', 'cdough', 'sponge', 'cookie', 'flour']);
+catSet('meat', ['ham', 'sausage', 'bacon', 'chashu', 'patty', 'chicken', 'katsu', 'salami']);
+catSet('sea', ['maguro', 'salmon', 'ebi', 'ikura', 'tako', 'hotate', 'ika', 'tuna', 'katsuo', 'nori', 'wakame', 'kamaboko', 'ebiten']);
+catSet('egg', ['yudetama', 'tamago', 'tokitama']);
+catSet('fruit', ['ichigo', 'banana', 'blueberry', 'kiwi', 'momo', 'mango', 'pine', 'kuri', 'apple', 'lemon']);
+catSet('sweet', ['cream', 'choco', 'an', 'jam', 'honey', 'ice', 'custard', 'matcha', 'mochi', 'sugar']);
+catSet('dairy', ['cheese', 'butter', 'milk']);
+catSet('liquid', ['soup', 'miso', 'dashi', 'roux', 'tsauce', 'ketchup', 'demi', 'white', 'mayo', 'shoyu']);
+catSet('season', ['salt', 'sesame', 'tenkasu']);
+catSet('made', ['gyoza', 'harumaki', 'tofu', 'aburaage', 'natto', 'potato']);
+const catOf = c => CAT[c] || 'veg';
+/* 土台にする順番（先にあるほうが土台） */
+const BASE_ORDER = ['rice', 'noodle', 'bread', 'dough', 'liquid', 'made', 'dairy', 'sweet', 'season', 'egg', 'meat', 'sea', 'fruit', 'veg'];
+/* 土台ごとの名前の作り方（x=のせる物の名前、b=土台の名前） */
+const BASE_NAME = {
+  kome:['{x}にぎり', '{x}のおすし', '{x}軍艦'], gohan:['{x}丼', '{x}ごはん', '{x}おにぎり', '{x}チャーハン'],
+  men:['{x}ラーメン', '{x}つけ麺', '{x}まぜそば'], udon:['{x}うどん', '{x}焼きうどん'], soba:['{x}そば', '{x}ざるそば'], pasta:['{x}パスタ', '{x}スパゲッティ'],
+  kiji:['{x}パン', '{x}ロール', '{x}ドーナツ'], shokupan:['{x}トースト', '{x}サンド'], crois:['{x}クロワッサン'], bun:['{x}バーガー', '{x}ドッグ'], melon:['{x}メロンパン'],
+  pdough:['{x}ピザ', '{x}カルツォーネ'], pcdough:['{x}パンケーキ', '{x}ホットケーキ'], tdough:['{x}焼き', '{x}たこ焼き風'], cdough:['{x}クレープ', '{x}ガレット'],
+  sponge:['{x}ケーキ', '{x}ロールケーキ', '{x}カップケーキ'], cookie:['{x}クッキー', '{x}タルト'], flour:['{x}の天ぷら', '{x}フライ', '{x}のお好み焼き'],
+  soup:['{x}スープ', '{x}のスープ煮'], miso:['{x}のみそ汁', '{x}のみそ煮'], dashi:['{x}のおすまし', '{x}のだし煮'], roux:['{x}カレー', '{x}カレースープ'],
+  tsauce:['{x}のトマト煮', '{x}のトマトソースがけ'], ketchup:['{x}のケチャップ炒め', 'ケチャップ{x}'], demi:['{x}のデミグラス煮', '{x}のデミソースがけ'],
+  white:['{x}のクリーム煮', '{x}グラタン', '{x}シチュー'], mayo:['{x}マヨ', '{x}のマヨ焼き', '{x}マヨサラダ'], shoyu:['{x}のしょうゆ焼き', '{x}のてりやき', '{x}の煮つけ'],
+  gyoza:['{x}ぎょうざ'], harumaki:['{x}春巻き'], tofu:['{x}豆腐', '{x}のせ冷ややっこ'], aburaage:['{x}いなり', '{x}のきんちゃく'], natto:['{x}納豆', '{x}納豆まぜ'], potato:['{x}ポテト', '{x}のポテトサラダ'],
+  cheese:['{x}のチーズ焼き', 'チーズ{x}'], butter:['{x}のバター焼き', 'バター{x}'], milk:['{x}ミルク', '{x}ラテ', '{x}シェイク'],
+  cream:['{x}クリーム', '{x}のクリームのせ'], choco:['チョコ{x}', '{x}のチョコがけ'], an:['{x}あん', '{x}大福'], jam:['{x}ジャム', '{x}のジャムがけ'], honey:['はちみつ{x}', '{x}のはちみつがけ'],
+  ice:['{x}アイス', '{x}パフェ'], custard:['{x}カスタード', '{x}プリン'], matcha:['抹茶{x}', '{x}の抹茶がけ'], mochi:['{x}もち', '{x}白玉'], sugar:['あまあま{x}', '{x}の砂糖づけ', '{x}あめ'],
+  salt:['{x}の塩焼き', '塩{x}'], sesame:['{x}のごまあえ', 'ごま{x}'], tenkasu:['{x}のたぬき', '{x}天かすのせ']
+};
+const CAT_NAME = {
+  egg:['{x}のたまご焼き', '{x}オムレツ', '{x}のたまごとじ'], meat:['{x}のグリル', '{x}炒め', '{x}串'], sea:['{x}の海鮮盛り', '{x}のカルパッチョ', '{x}のあえもの'],
+  fruit:['{x}のフルーツポンチ', '{x}スムージー', '{x}のフルーツ盛り'], veg:['{x}のサラダ', '{x}の野菜炒め', '{x}のスープ']
+};
+const SELF_NAME = ['ダブル{x}', '{x}たっぷり', '{x}山もり', '{x}だらけ'];
+const pickT = (arr, key) => arr[hashStr(key) % arr.length];
+/* レシピ（お店の料理）の組み合わせ */
+let RECIPE_SETS = null;
+function recipeSets(){
+  if (RECIPE_SETS) return RECIPE_SETS; RECIPE_SETS = {};
+  SHOPS.forEach(s => s.dishes.forEach(d => { const k = [...new Set(d.comps)].sort().join('+'); if (d.comps.length >= 2 && !RECIPE_SETS[k]) RECIPE_SETS[k] = d; }));
+  return RECIPE_SETS;
+}
+const comboKey = parts => [...parts].sort().join('+');
+const COMBO_CACHE = {};
+function comboOf(parts){
+  const key = comboKey(parts); if (COMBO_CACHE[key]) return COMBO_CACHE[key];
+  const uniq = [...new Set(parts)], rd = uniq.length >= 2 && recipeSets()[comboKey(uniq)];
+  let r;
+  if (rd) r = {key, name:rd.name, recipe:rd.id, art:() => D[rd.id] ? D[rd.id]() : comboArt(parts)};
+  else {
+    const srt = [...parts].sort((a, b) => BASE_ORDER.indexOf(catOf(a)) - BASE_ORDER.indexOf(catOf(b)));
+    const base = srt[0], rest = srt.slice(1), restU = [...new Set(rest)];
+    let name;
+    if (uniq.length === 1) name = pickT(SELF_NAME, key).replace('{x}', crNm(base));
+    else {
+      const xs = restU.filter(c => c !== base).map(crNm), x = xs.length > 2 ? xs.slice(0, 2).join('と') + 'など' : xs.join('と');
+      const tpl = BASE_NAME[base] ? pickT(BASE_NAME[base], key) : catOf(base) === catOf(restU[0]) || !BASE_NAME[base] ? pickT(CAT_NAME[catOf(base)] || CAT_NAME.veg, key) : '{x}';
+      name = BASE_NAME[base] ? tpl.replace('{x}', x) : tpl.replace('{x}', [crNm(base)].concat(xs).slice(0, 3).join('と'));
+    }
+    r = {key, name, art:() => comboArt(parts)};
+  }
+  COMBO_CACHE[key] = r; return r;
+}
+/* 組み合わせの絵：土台に合わせて描く。のせる物の絵がなければ、材料の絵を小さく並べる */
+function comboArt(parts){
+  const srt = [...parts].sort((a, b) => BASE_ORDER.indexOf(catOf(a)) - BASE_ORDER.indexOf(catOf(b))), base = srt[0], rest = srt.slice(1);
+  const tk = rest.map(c => tp[TPK[c] || c] ? (TPK[c] || c) : null);
+  const tops = pos => tk.every(Boolean) && tk.length ? pos.map((p, i) => [tk[i % tk.length], ...p]) : null;
+  const sprinkle = (bx, by, s = .42) => rest.map((c, i) => `<g transform="translate(${bx + i * 14 - rest.length * 7} ${by}) scale(${s})">${svgInner(crReady(c))}</g>`).join('');
+  try {
+    let t;
+    if (base === 'gohan' && (t = tops(P15.don))) return donburi(t);
+    if (base === 'men' && (t = tops(P15.ramen))) return ramen(t);
+    if ((base === 'udon' || base === 'soba') && (t = tops(P15.men))) return menBowl(t, base === 'soba');
+    if (base === 'pasta' && (t = tops(P15.pasta))) return pastaPlate('', t);
+    if (base === 'kiji' && (t = tops(P15.bread))) return bread('#e39a45', t);
+    if (base === 'pdough' && (t = tops(P15.pizza))) return pizza(t);
+    if (base === 'pcdough' && (t = tops(P15.pc))) return pancakes(t);
+    if (base === 'tdough' && (t = tops(P15.tako))) return takoyaki(t);
+    if (base === 'cdough' && (t = tops(P15.crepe))) return crepe(t);
+    if (base === 'roux' && (t = tops(P15.curry))) return curry(t);
+    if (base === 'sponge' && (t = tops(P15.cake))) return plateSV(`<g transform="translate(0 -2)">${cakeSlice('#ffe9a0', '#fff', put(t))}</g>`);
+    if (['soup', 'miso', 'dashi', 'milk', 'white', 'tsauce', 'demi'].includes(base)){
+      const col = {soup:'#f3e2b8', miso:'#c98a3c', dashi:'#e9d39a', milk:'#fffdf6', white:'#fff6d8', tsauce:'#e0473a', demi:'#6b3a22'}[base];
+      return svg(`${shadow(32, 57, 26)}<path d="M5 30 h54 c0 14 -12 24 -27 24 c-15 0 -27 -10 -27 -24z" fill="#fff" ${L}/><ellipse cx="32" cy="30" rx="27" ry="8.5" fill="${col}" ${L}/>${tops([[24, 29], [34, 30], [44, 30]]) ? put(tops([[24, 29], [34, 30], [44, 30]])) : sprinkle(32, 14, .36)}`);
+    }
+  } catch(e){}
+  /* ふつう：お皿に土台を大きく、ほかを小さく */
+  return plateSV(`<g transform="translate(10 6) scale(.68)">${svgInner(crReady(base))}</g>${sprinkle(34, 22, rest.length > 2 ? .34 : .44)}`);
+}
+/* 見つけた組み合わせ */
+const COMBO_BOOK = () => LSJ.get('nk:combo', {});
+function comboFound(parts){
+  const k = comboKey(parts), b = COMBO_BOOK(); if (b[k]) return false;
+  b[k] = Date.now(); LSJ.set('nk:combo', b);
+  const c = comboOf(parts); const gain = c.recipe ? 20 : 5; WALLET.add(gain);
+  return gain;
+}
+/* 材料ごとの組み合わせの数：ほかの全部と自分どうし（2つ）＋その材料が入っているレシピ（3つ以上） */
+function comboListOf(c){
+  const all = CRALL(), out = all.map(o => comboKey([c, o]));
+  Object.keys(recipeSets()).forEach(k => { const p = k.split('+'); if (p.length >= 3 && p.includes(c)) out.push(k); });
+  return [...new Set(out)];
+}
+
+/* ---------- 作業台：組み合わせ ---------- */
+crItemsHTML = function(){
+  const tabs = {all:CRALL(), veg:G.veg, fruit:G.fruit, sea:G.sea, sweet:G.sweet, kihon:CRX_KEYS};
+  const list = (tabs[CR.tab] || CRALL()).filter(c => !CR.q || crNm(c).includes(CR.q));
+  return list.map(c => `<button data-crt="${c}"><i>${crRaw(c)}</i>${esc(crNm(c))}</button>`).join('') || '<span class="loading">見つからない</span>';
+};
+crWorkHTML = function(){
+  const sel = CR.pick || [];
+  const bar = `<div class="cxbar"><span>${sel.length ? `${sel.length}こ選んだ` : 'できた物を2つ以上選ぶと組み合わせられる'}</span><button class="btn sm green" data-cx="go" ${sel.length >= 2 ? '' : 'disabled'}>組み合わせる</button></div>`;
+  return bar + (CR.work.length ? CR.work.map((w, i) => { const st = crSteps(w.c), next = st[w.s], done = w.s >= st.length, on = sel.includes(i);
+    return `<div class="crw ${done ? 'done' : ''} ${on ? 'pick' : ''} ${isMix(w.c) ? 'mix' : ''}">${done ? `<button class="cxck ${on ? 'on' : ''}" data-cxp="${i}" aria-label="選ぶ">${on ? '✓' : ''}</button>` : ''}<i class="crart" id="crw${i}">${crArtAt(w.c, w.s)}</i><b>${esc(crNm(w.c))}${isMix(w.c) ? `<small>${mixParts(w.c).map(crNm).join('＋')}</small>` : ''}</b>${done ? `<button class="btn sm green" data-crput="${i}">お皿へ</button>` : `<button class="btn sm" data-crdo="${i}" style="--rc:${roleOf(STEP_ROLE2[next]).color}"><span class="ic">${ROLE_ART[STEP_ROLE2[next]]()}</span>${STEP_JA2[next]}</button>`}<button class="x" data-crdel="${i}" aria-label="消す">×</button></div>`; }).join('') : '<div class="loading">左から材料を選ぶ</div>');
+};
+crPlateSVG = function(cr = CR, edit = true){
+  return `<svg viewBox="0 0 400 260" class="crsvg" id="crsvg">${PLATES[cr.plate].s}${cr.on.map((o, i) => `<g class="cron" data-cron="${i}" transform="translate(${o.x - 32 * o.s} ${o.y - 32 * o.s}) scale(${o.s})">${svgInner(crArtAt(o.c, 99))}</g>`).join('')}
+    ${cr.sauce.map(p => `<polyline points="${p.pts.map(q => q.join(',')).join(' ')}" fill="none" stroke="${p.c}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}</svg>`;
+};
+function crCombine(){
+  const sel = [...(CR.pick || [])].sort((a, b) => b - a), parts = sel.flatMap(i => mixParts(CR.work[i].c));
+  if (parts.length > 4){ toastMsg('組み合わせは材料4つまで'); return; }
+  sel.forEach(i => CR.work.splice(i, 1)); CR.pick = [];
+  const c = 'x:' + comboKey(parts), info = comboOf(parts); CR.work.push({c, s:99});
+  const gain = comboFound(parts); sfx(gain ? 'star' : 'plate');
+  if (gain) banner(info.recipe ? `レシピ発見：${info.name}` : `新しい組み合わせ：${info.name}`, 'small');
+  else toastMsg(info.name);
+  crRefresh();
+  if (gain){ const w = $('#crw' + (CR.work.length - 1)); if (w) w.closest('.crw').classList.add('cxnew'); }
+}
+$('#createscr').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || !CR) return;
+  if (b.dataset.cxp != null){ e.stopPropagation(); const i = +b.dataset.cxp; CR.pick = CR.pick || []; const k = CR.pick.indexOf(i); if (k >= 0) CR.pick.splice(k, 1); else CR.pick.push(i); sfx('tap'); crRefresh(); return; }
+  if (b.dataset.cx === 'go'){ crCombine(); return; }
+  if (b.dataset.cx === 'book'){ sfx('tap'); renderComboBook(); return; }
+  if (b.dataset.crdel != null || b.dataset.crput != null || b.dataset.crt) CR.pick = [];
+}, true);
+/* 作業台の数を増やす（組み合わせ用） */
+
+/* ---------- 組み合わせ図鑑 ---------- */
+let CXB = {c:null, q:''};
+function renderComboBook(){
+  const book = COMBO_BOOK(), all = CRALL();
+  const body = CXB.c ? (() => { const list = comboListOf(CXB.c).sort((x, y) => (book[y] ? 1 : 0) - (book[x] ? 1 : 0)), got = list.filter(k => book[k]).length;
+      return `<div class="cxhead"><button class="btn sm" data-cxb="list">もどる</button><i>${crRaw(CXB.c)}</i><b>${esc(crNm(CXB.c))}</b><span>${got} / ${list.length}</span></div>
+      <div class="cxgrid">${list.map(k => { const p = k.split('+'), f = book[k], info = comboOf(p); return `<div class="cxcell ${f ? 'on' : ''} ${info.recipe ? 'rc' : ''}">${f ? `<i>${info.art()}</i><b>${esc(info.name)}</b><small>${p.map(crNm).join('＋')}</small>` : `<i class="q">？</i><small>${crNm(CXB.c)}＋${p.length > 2 ? '？＋？' + (p.length > 3 ? '＋？' : '') : '？'}</small>`}</div>`; }).join('')}</div>`; })()
+    : `<input class="rkq" id="cxq" placeholder="材料をさがす" value="${esc(CXB.q)}"><div class="cxall">${all.filter(c => !CXB.q || crNm(c).includes(CXB.q)).map(c => { const list = comboListOf(c), got = list.filter(k => book[k]).length;
+      return `<button data-cxb="${c}"><i>${crRaw(c)}</i><b>${esc(crNm(c))}</b><span class="cxbar2"><em style="width:${Math.round(got / list.length * 100)}%"></em></span><small>${got} / ${list.length}</small></button>`; }).join('')}</div>`;
+  const total = Object.keys(book).length;
+  const o = overlay(`<h3>組み合わせ図鑑</h3><div class="lead small">見つけた組み合わせ ${total}こ（新しい組み合わせ +5コイン、レシピの料理 +20コイン）</div><div class="cxbook">${body}</div><div class="ov-btns"><button class="btn green" data-cxb="x">閉じる</button></div>`, 'cxov');
+  o.onclick = e => { const b = e.target.closest('[data-cxb]'); if (!b) return; sfx('tap'); const v = b.dataset.cxb;
+    if (v === 'x'){ closeOv(); return; } CXB.c = v === 'list' ? null : v; closeOv(); renderComboBook(); };
+  o.oninput = e => { if (e.target.id === 'cxq'){ CXB.q = e.target.value; const pos = e.target.value.length; closeOv(); renderComboBook(); const i = $('#cxq'); if (i){ i.focus(); i.setSelectionRange(pos, pos); } } };
+}
+/* 画面にボタンを足す */
+const _renderCreate21 = renderCreate;
+renderCreate = function(){
+  _renderCreate21();
+  const tb = $('#createscr .topbar'); if (tb && !$('[data-cx="book"]', tb)) $('[data-cr="note"]', tb).before(elm(`<button class="btn sm" data-cx="book">組み合わせ図鑑 ${Object.keys(COMBO_BOOK()).length}</button>`));
+  const tabs = $('#createscr .gtabs'); if (tabs && !$('[data-crtab="kihon"]', tabs)) tabs.append(elm(`<button data-crtab="kihon" class="${CR.tab === 'kihon' ? 'on' : ''}">きほん</button>`));
+};
 
 </script>
 </body>
