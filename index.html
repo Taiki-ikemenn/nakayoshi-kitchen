@@ -1031,7 +1031,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
 #calc .cx-k button{height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card2);font-size:18px;font-weight:900}
 #calc .cx-k button.op{background:#e6ecf3;color:#5a6b7d}
 #calc .cx-k button.eq{background:#2e9a6b;color:#fff;border-color:#2e9a6b}
-.roles{grid-auto-rows:minmax(0,auto)}
+.roles{grid-auto-rows:max-content;overflow-y:auto;align-content:start}
 .rg-money button.tx{font-size:14px;font-weight:700}
 .rg-money button.tx.ok{background:#2e9a6b;color:#fff;border-color:#2e9a6b}
 .rg-wait{position:absolute;right:16px;top:10px;display:none;align-items:center;gap:2px;z-index:3;background:var(--card);border-radius:999px;padding:2px 8px;box-shadow:var(--sh2)}
@@ -1080,6 +1080,42 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .rg-num.yen span{font-size:14px;color:#cfe}
 .mdesk.inrange .sc-base .dig{background:#2e9a6b;color:#fff}
 .mdesk.inrange .cup .band{fill:rgba(91,211,154,.6)}
+/* ---------- リクエスト・予約・天気・NPC ---------- */
+.order .reqtag{font-size:10px;font-weight:900;color:#fff;background:#e0913a;border-radius:999px;padding:0 7px;margin-top:2px;white-space:nowrap;align-self:center}
+.platecard .preq{font-style:normal;font-size:10px;font-weight:900;color:#fff;background:#e0913a;border-radius:999px;padding:0 6px;margin-left:4px;white-space:nowrap}
+.order .tag.resv{background:#3a87d4}
+.wxchip{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:700;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:2px 9px 2px 4px}
+.wxchip i{width:22px;height:22px;display:block}
+.resvchip{display:inline-flex;align-items:center;gap:4px;font-size:12px;background:#e8f1fb;border:1px solid #b8d2ee;border-radius:999px;padding:2px 9px 2px 3px;white-space:nowrap}
+.resvchip i{width:26px;height:26px;display:block}
+.resvchip b{color:#3a87d4}.resvchip em{font-style:normal;font-weight:900;font-variant-numeric:tabular-nums}
+.resvchip.soon{background:#3a87d4;color:#fff}.resvchip.soon b{color:#fff}
+#wxfx{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden;display:none}
+#play[data-wx="ame"] #wxfx,#play[data-wx="yuki"] #wxfx{display:block}
+#wxfx i{position:absolute;top:-20px;width:2px;height:16px;background:rgba(58,135,212,.28);animation:rainf 1s linear infinite}
+#play[data-wx="yuki"] #wxfx i{width:6px;height:6px;border-radius:50%;background:rgba(160,190,220,.5);animation-name:snowf;animation-duration:4s!important}
+@keyframes rainf{to{transform:translate(-30px,110vh)}}
+@keyframes snowf{to{transform:translate(20px,110vh)}}
+.wxline{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px 0}
+.wxline span{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700;background:var(--card2);border-radius:999px;padding:3px 12px 3px 4px}
+.wxline i{width:24px;height:24px;display:block}
+.resvline{display:flex;align-items:center;gap:10px;background:#e8f1fb;border-radius:14px;padding:6px 12px;margin:6px auto;max-width:420px;text-align:left}
+.resvline i{width:48px;height:48px;flex:none}
+.resvline small{display:block;font-size:11px;color:#3a87d4;font-weight:700}
+.resvline b{display:block;font-size:16px}
+.resvline span{font-size:11px;color:var(--sub)}
+.npcline{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-items:center;margin:4px 0;font-size:12px}
+.npcline small{color:var(--sub);margin-right:4px}
+.npcline span{background:color-mix(in srgb,var(--rc) 14%,var(--card));color:var(--rc);font-weight:700;border-radius:999px;padding:1px 9px}
+.rolecard.npc{opacity:.55}
+.npctag{font-style:normal;font-size:10px;background:#5a6b7d;color:#fff;border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:2px}
+.npcbar button.on{background:#5a6b7d;color:#fff;border-color:#5a6b7d}
+.roles .rolecard{padding:8px 10px;gap:10px}
+.roles .rolecard .art{width:46px;height:46px;padding:7px;border-radius:14px}
+.roles .rolecard b{font-size:16px}
+.roles .rolecard > div > small{display:none}
+.roles .rolecard .how{margin-top:3px}
+.roles .rolecard .who{margin-top:3px;min-height:0}
 
 </style>
 </head>
@@ -3118,7 +3154,7 @@ function newRoomState(code, hostPid){
   return {v:1, code, host:hostPid, phase:'lobby', now:Date.now(), seq:0,
     week:wk.w, shop:wk.shop.id, theme:wk.theme.id, stage:1,
     players:{}, orders:[], items:[], queue:[], cfg:null, fx:[], fxSeq:0,
-    coins:0, served:0, missed:0, result:null, uid:1, diff:LSJ.get('nk:diff', 'normal'), off:LSJ.get('nk:off', []), quickN:LSJ.get('nk:quickN', 0), endAt:'', slow:!!LSJ.get('nk:mode', {}).slow, one:!!LSJ.get('nk:mode', {}).one, nowait:!!LSJ.get('nk:mode', {}).nowait, noboss:!!LSJ.get('nk:mode', {}).noboss};
+    coins:0, served:0, missed:0, result:null, uid:1, diff:LSJ.get('nk:diff', 'normal'), off:LSJ.get('nk:off', []), quickN:LSJ.get('nk:quickN', 0), endAt:'', slow:!!LSJ.get('nk:mode', {}).slow, one:!!LSJ.get('nk:mode', {}).one, nowait:!!LSJ.get('nk:mode', {}).nowait, noboss:!!LSJ.get('nk:mode', {}).noboss, npc:LSJ.get('nk:npc', [])};
 }
 const nid = st => 'i' + (st.uid++).toString(36);
 const nextLoc = (st, c, s) => { const k = stepsOf(st, c)[s]; return k === 'measure' ? 'measq' : k === 'cut' ? 'cutq' : k === 'cook' ? 'cookq' : k === 'mix' ? 'mixq' : 'tray'; };
@@ -3126,7 +3162,9 @@ const locCount = (st, loc) => st.items.filter(i => i.loc === loc).length;
 function bump(st, pid, k){ if (!pid) return; st.lastAct = st.lastAct || {}; st.lastAct[pid] = st.now; st.stats = st.stats || {}; const s = st.stats[pid] = st.stats[pid] || {}; s[k] = (s[k] || 0) + 1; }
 function fx(st, type, data = {}){ st.fx.push(Object.assign({id:++st.fxSeq, type, at:st.now}, data)); if (st.fx.length > 14) st.fx.splice(0, st.fx.length - 14); }
 const activeOrders = st => st.orders.filter(o => o.state === 'wait').sort((a, b) => a.at - b.at);
-const orderNeeds = (st, o) => { const d = dishOf(st.shop, o.dish), left = [...d.comps]; o.plate.forEach(c => { const i = left.indexOf(c); if (i >= 0) left.splice(i, 1); }); return left; };
+/* その注文の材料（リクエスト：抜き・大盛り） */
+function orderComps(st, o){ const c = [...dishOf(st.shop, o.dish).comps]; if (o.req){ if (o.req.k === 'nuki'){ const i = c.lastIndexOf(o.req.c); if (i >= 0) c.splice(i, 1); } else if (o.req.k === 'omori') c.push(o.req.c); } return c; }
+const orderNeeds = (st, o) => { const left = orderComps(st, o); o.plate.forEach(c => { const i = left.indexOf(c); if (i >= 0) left.splice(i, 1); }); return left; };
 const orderDone = (st, o) => orderNeeds(st, o).length === 0;
 /* 料理ができて、飾りも終わっている（飾る係がいるとき） */
 const orderReady = (st, o) => orderDone(st, o) && (!on(st, 'kazaru') || !!o.deco);
@@ -3140,11 +3178,13 @@ function needCounts(st){
   return need;
 }
 
+/* 人がやる係（NPCに任せた係をのぞく） */
+const humanRoles = st => { const en = (st.enabled || BASE_ROLES), h = en.filter(r => !(st.npc || []).includes(r)); return h.length ? h : en; };
 function balanceRoles(st){
   st.extra = {};
   const ids = Object.keys(st.players).filter(id => !st.players[id].watch && !st.players[id].ghost).sort((a, b) => (st.players[a].joined || 0) - (st.players[b].joined || 0));
   if (ids.length <= 1) return;
-  const en = st.enabled;
+  const en = humanRoles(st);
   const mine = id => (st.players[id].roles || []).filter(r => en.includes(r)).concat(st.extra[id] || []);
   const cnt = r => ids.filter(id => mine(id).includes(r)).length;
   /* 係を選んでいない（または今は使わない係だけの）人に、少ない係をわりあて */
@@ -3175,14 +3215,20 @@ function startStage(st, n){
   /* モード：ゆっくり・1人ずつ・待ち時間なし */
   if (st.slow){ st.cfg.gap = Math.round(st.cfg.gap * 1.6); st.cfg.patience = Math.round(st.cfg.patience * 1.3); }
   if (st.one){ st.cfg.maxActive = 1; st.cfg.rush = 0; st.cfg.queue.forEach(q => { delete q.rush; }); }
+  /* 天気と時間帯 */
+  applyWeather(st, n);
   const qn = st.quickN != null ? st.quickN : (st.quick ? 5 : 0);
   if (qn > 0 && qn < st.cfg.total){ const lastQ = st.cfg.queue[st.cfg.queue.length - 1]; st.cfg.queue = st.cfg.queue.slice(0, qn); if (lastQ.boss && qn >= 3) st.cfg.queue[qn - 1] = lastQ; st.cfg.total = qn; if (qn <= 6) st.cfg.rush = 0; }
   if (st.noboss) st.cfg.queue.forEach(q => { delete q.boss; delete q.group; });
   st.cfg.total = st.cfg.queue.reduce((a, q) => a + (q.group ? q.group.length : 1), 0);
   st.queue = st.cfg.queue.slice(); delete st.cfg.queue;
+  /* 予約のお客（ステージ2から。決まった時間に来る） */
+  st.resv = null;
+  if (n >= 2 && !st.one && st.cfg.total >= 4){ const ds = st.cfg.dishes; st.resv = {dish:ds[Math.floor(Math.random() * ds.length)], animal:ANIMAL_KEYS[Math.floor(Math.random() * ANIMAL_KEYS.length)], at:0, came:0}; st.cfg.total++; }
   st.orders = []; st.items = []; st.streak = 0; st.lastServe = 0; st.stats = {}; st.maxStreak = 0; st.hurryServed = 0; st.lastAct = {}; st.team = 0; st.bossDone = 0; st.courseDone = 0;
-  st.clean = on(st, 'arau') ? st.cfg.maxActive + 1 + 2 * upLv(st, 'plate') : null; st.fast = null; st.dishN = {}; st.sink = []; st.rushOn = false; st.coins = 0; st.served = 0; st.missed = 0; st.result = null; st.reg = []; st.regN = 0;
+  st.clean = on(st, 'arau') ? st.cfg.maxActive + 1 + 2 * upLv(st, 'plate') : null; st.fast = null; st.dishN = {}; st.sink = []; st.rushOn = false; st.coins = 0; st.served = 0; st.missed = 0; st.result = null; st.reg = []; st.regN = 0; st.reqDone = 0; st.resvDone = 0; st.npcT = {};
   st.phase = 'intro'; st.introUntil = st.now + (st.cfg.newDish ? 6500 + Math.max(0, (st.cfg.newDishes || []).length - 1) * 1500 : 3500);
+  if (st.resv) st.resv.at = st.introUntil + Math.max(35000, Math.round((st.cfg.total - 1) * st.cfg.gap * .45));
   fx(st, 'intro');
 }
 
@@ -3201,9 +3247,15 @@ function tick(st, now){
     if (q.group){ o.gid = o.id; o.pat = Math.round(st.cfg.patience * 1.5); o.until = now + o.pat;
       q.group.slice(1).forEach(dish => { const o2 = {id:nid(st), dish, animal:ANIMAL_KEYS[Math.floor(Math.random() * ANIMAL_KEYS.length)], at:now, until:now + o.pat, pat:o.pat, plate:[], state:'wait', boss:1, gid:o.id}; st.orders.push(o2); }); }
     if (q.course){ o.course = q.course; o.ci = 0; }
+    if (!q.boss && !q.course && !q.group && st.stage >= 2 && Math.random() < .22){ const cs = dishOf(st.shop, o.dish).comps; if (cs.length >= 3 && Math.random() < .5) o.req = {k:'nuki', c:cs[cs.length - 1]}; else o.req = {k:'omori', c:cs[cs.length - 1]}; }
     st.orders.push(o); st.nextAt = now + st.cfg.gap * (q.rush ? .3 : 1); fx(st, 'arrive', {o:o.id}); ch = true;
     if (q.rush && !st.rushOn){ st.rushOn = true; fx(st, 'rush'); }
     if (!q.rush) st.rushOn = false;
+  }
+  if (st.resv && !st.resv.came && now >= st.resv.at){
+    const r = st.resv; r.came = 1; const pat = Math.round(st.cfg.patience * .7);
+    const o = {id:nid(st), dish:r.dish, animal:r.animal, at:now, until:now + pat, pat, plate:[], state:'wait', resv:1};
+    st.orders.push(o); fx(st, 'resv', {o:o.id}); ch = true;
   }
   for (const o of st.orders){
     if (o.state === 'wait' && !st.nowait && now > o.until){ o.state = 'left'; o.leaveAt = now + 1800; st.missed++; fx(st, 'left', {o:o.id}); dirty(st, o); ch = true; }
@@ -3218,13 +3270,13 @@ function tick(st, now){
   }
   /* レジ：待たせすぎると、コイン半分で帰ってしまう */
   if (st.reg && st.reg.length && !st.nowait){ const r0 = st.reg[0]; if (now > r0.until){ st.reg.shift(); const c = Math.round(r0.coins / 2); st.coins += c; fx(st, 'regleft', {coins:c}); ch = true; } }
-  if (!st.queue.length && !st.orders.length && !(st.reg || []).length){
+  if (!st.queue.length && !st.orders.length && !(st.reg || []).length && !(st.resv && !st.resv.came)){
     const crew = Object.keys(st.players).filter(id => !st.players[id].watch && !st.players[id].ghost);
     let allBonus = false;
     if (crew.length >= 2 && crew.every(id => { const s = (st.stats || {})[id] || {}; return Object.values(s).reduce((a, b) => a + b, 0) >= 5; })){ st.coins += 50; allBonus = true; }
     const total = st.cfg.total, ratio = st.served / total;
     const stars = ratio >= .9 ? 3 : ratio >= .6 ? 2 : 1;
-    st.result = {stars, served:st.served, total, coins:st.coins, stage:st.stage, shop:st.shop, week:st.week, stats:st.stats || {}, maxStreak:st.maxStreak || 0, hurryServed:st.hurryServed || 0, fast:st.fast || null, dishN:st.dishN || {}, ev:st.ev || '', team:st.team || 0, allBonus, bossDone:st.bossDone || 0, courseDone:st.courseDone || 0, crew:Object.values(st.players).filter(p => !p.watch && !p.ghost).length, regN:st.regN || 0};
+    st.result = {stars, served:st.served, total, coins:st.coins, stage:st.stage, shop:st.shop, week:st.week, stats:st.stats || {}, maxStreak:st.maxStreak || 0, hurryServed:st.hurryServed || 0, fast:st.fast || null, dishN:st.dishN || {}, ev:st.ev || '', team:st.team || 0, allBonus, bossDone:st.bossDone || 0, courseDone:st.courseDone || 0, crew:Object.values(st.players).filter(p => !p.watch && !p.ghost).length, regN:st.regN || 0, reqDone:st.reqDone || 0, resvDone:st.resvDone || 0, wx:st.wx || '', tod:st.tod || ''};
     st.phase = 'result'; st.items = []; fx(st, 'result'); ch = true;
   }
   return ch;
@@ -3265,6 +3317,7 @@ function apply(st, a, pid){
   if (a.t === 'start' && pid === st.host && (st.phase === 'lobby' || st.phase === 'result')){ startStage(st, Math.max(1, a.stage | 0 || st.stage)); return {ok:true}; }
   if (a.t === 'off' && pid === st.host && st.phase !== 'play' && st.phase !== 'intro'){ const s = new Set(st.off || []); if (s.has(a.r)) s.delete(a.r); else if (!BASE_ROLES.includes(a.r)) s.add(a.r); st.off = [...s]; return {ok:true}; }
   if (a.t === 'mode' && pid === st.host && st.phase !== 'play' && st.phase !== 'intro' && ['slow', 'one', 'nowait', 'noboss'].includes(a.k)){ st[a.k] = !!a.v; return {ok:true}; }
+  if (a.t === 'npc' && pid === st.host && st.phase !== 'play' && st.phase !== 'intro' && ROLE_IDS.includes(a.r)){ const s2 = new Set(st.npc || []); if (s2.has(a.r)) s2.delete(a.r); else if (ROLE_IDS.filter(r => !s2.has(r)).length > 1) s2.add(a.r); else return {ok:false, why:'last'}; st.npc = [...s2]; return {ok:true}; }
   if (a.t === 'quick' && pid === st.host && st.phase !== 'play' && st.phase !== 'intro'){ st.quickN = Math.max(0, Math.min(40, a.n | 0)); st.endAt = a.end || ''; return {ok:true}; }
   if (a.t === 'diff' && pid === st.host && st.phase !== 'play' && st.phase !== 'intro'){ st.diff = a.v === 'easy' ? 'easy' : 'normal'; return {ok:true}; }
   if (a.t === 'lobby' && pid === st.host){ st.phase = 'lobby'; st.orders = []; st.items = []; st.result = null; return {ok:true}; }
@@ -3344,7 +3397,9 @@ function apply(st, a, pid){
       /* 続けて出すと連続ボーナス */
       st.streak = st.now - (st.lastServe || 0) < 12000 ? (st.streak || 0) + 1 : 1; st.lastServe = st.now;
       const coins = Math.round((d.comps.length * 10 + Math.round(left * 10) * 2 + (o.deco ? 5 + Math.round(o.decoQ * 10) : 0)) * (o.hurry ? 1.5 : 1)) + (st.streak >= 2 ? Math.min(5, st.streak - 1) * 5 : 0);
-      let coinsT = Math.round(coins * (st.sig && o.dish === st.sig ? 1.2 : 1));
+      let coinsT = Math.round(coins * (st.sig && o.dish === st.sig ? 1.2 : 1) * (st.tod === 'yoru' ? 1.1 : 1));
+      if (o.req){ coinsT += 10; st.reqDone = (st.reqDone || 0) + 1; }
+      if (o.resv){ coinsT += st.now - o.at < 20000 ? 40 : 15; st.resvDone = 1; fx(st, 'resvok', {fast:st.now - o.at < 20000}); }
       const crew = Object.keys(st.players).filter(id => !st.players[id].watch && !st.players[id].ghost);
       if (crew.length >= 2 && crew.every(id => st.now - ((st.lastAct || {})[id] || 0) < 6000)){ coinsT += 10; st.team = (st.team || 0) + 1; fx(st, 'team', {o:o.id}); }
       const ms = st.now - o.at; if (!st.fast || ms < st.fast.ms) st.fast = {ms, dish:o.dish, p:pid};
@@ -3352,7 +3407,7 @@ function apply(st, a, pid){
       if (o.course && o.ci < o.course.length - 1){
         /* コース：次の料理へ（お客はそのまま） */
         if (on(st, 'reji')){ o.acc = (o.acc || 0) + coinsT; o.yen = (o.yen || 0) + yenOf(st.shop, o.dish, st); } else st.coins += coinsT;
-        o.ci++; o.dish = o.course[o.ci]; o.plate = []; delete o.deco; delete o.decoQ;
+        o.ci++; o.dish = o.course[o.ci]; o.plate = []; delete o.req; delete o.deco; delete o.decoQ;
         o.until = Math.max(o.until, st.now) + Math.round((o.pat || st.cfg.patience) * .6);
         fx(st, 'course', {o:o.id, coins:coinsT, ci:o.ci}); bump(st, pid, 'serve'); dirty(st, o);
         st.dishN = st.dishN || {}; return {ok:true};
@@ -3400,7 +3455,7 @@ function apply(st, a, pid){
 
 /* その人の画面に出す係（自分で選んだ係＋わりあてられた係＋だれも持っていない係） */
 function myStations(st, pid){
-  const en = st.enabled || BASE_ROLES, ids = Object.keys(st.players).filter(id => !st.players[id].watch && !st.players[id].ghost);
+  const en = humanRoles(st), ids = Object.keys(st.players).filter(id => !st.players[id].watch && !st.players[id].ghost);
   if (st.players[pid] && st.players[pid].watch) return [];
   if (st.players[pid] && st.players[pid].ghost) return en.slice();
   const has = id => ((st.players[id].roles || []).filter(r => en.includes(r))).concat((st.extra || {})[id] || []);
@@ -3411,6 +3466,72 @@ function myStations(st, pid){
   if (!mine.size) en.forEach(r => mine.add(r));
   return ROLE_IDS.filter(r => mine.has(r));
 }
+
+/* =====================================================================
+   天気と時間帯・NPC（お手伝い）
+   ===================================================================== */
+const WX = {hare:{n:'晴れ', c:'#e0913a'}, kumori:{n:'くもり', c:'#8a95a3'}, ame:{n:'雨', c:'#3a87d4'}, yuki:{n:'雪', c:'#7fb2d9'}};
+const TOD = {asa:{n:'朝', d:'お客がのんびり'}, hiru:{n:'お昼', d:'お昼のラッシュ'}, oyatsu:{n:'おやつ', d:'甘いものが人気'}, yu:{n:'夕方', d:'夕方のラッシュ'}, yoru:{n:'夜', d:'コイン1割増し'}};
+function todNow(t = new Date()){ const h = t.getHours(); return h >= 5 && h < 11 ? 'asa' : h < 15 ? 'hiru' : h < 17 ? 'oyatsu' : h < 20 ? 'yu' : 'yoru'; }
+function applyWeather(st, n){
+  const m = new Date().getMonth() + 1, pool = ['hare', 'hare', 'kumori', 'ame'].concat(m === 12 || m <= 2 ? ['yuki', 'yuki'] : []);
+  st.wx = pool[Math.floor(Math.random() * pool.length)]; st.tod = todNow();
+  const q = st.cfg.queue, c = st.cfg;
+  const add = k => { for (let i = 0; i < k; i++){ const j = Math.floor(Math.random() * Math.max(1, q.length - 1)); q.splice(j + 1, 0, {dish:q[j].dish === undefined ? c.dishes[0] : c.dishes[Math.floor(Math.random() * c.dishes.length)], animal:ANIMAL_KEYS[Math.floor(Math.random() * ANIMAL_KEYS.length)]}); } };
+  const drop = k => { for (let i = 0; i < k && q.length > 4; i++){ const j = q.findIndex((x, ix) => ix >= 2 && !x.boss && !x.group && !x.course); if (j >= 0) q.splice(j, 1); } };
+  if (st.wx === 'ame'){ drop(2); c.patience = Math.round(c.patience * 1.15); }
+  if (st.wx === 'yuki'){ drop(1); c.patience = Math.round(c.patience * 1.2); }
+  if (st.wx === 'hare') add(1);
+  if (st.tod === 'hiru' || st.tod === 'yu'){ add(2); c.gap = Math.round(c.gap * .85); }
+  if (st.tod === 'asa') c.patience = Math.round(c.patience * 1.1);
+  if (st.tod === 'oyatsu'){ const sweet = c.dishes.filter(id => /cake|choco|cream|ichigo|banana|ice|honey|cookie|cr_|p_|melon|an/.test(id)); if (sweet.length) q.forEach((x, i) => { if (i % 3 === 1 && !x.boss && !x.group && !x.course) x.dish = sweet[i % sweet.length]; }); }
+  c.total = q.reduce((a, x) => a + (x.group ? x.group.length : 1), 0);
+}
+
+/* ---------- NPC：任せた係を自動でやる（ホストの端末で動く） ---------- */
+const NPC_MS = {zairyo:900, hakaru:1500, kiru:260, mazeru:420, yaku:700, recipe:800, kazaru:2200, arau:300, reji:2400};
+function npcAct(st, r){
+  const P = 'npc';
+  if (r === 'zairyo'){
+    const need = needCounts(st);
+    for (const c of Object.keys(need)){ if (!shopIngs(st).includes(c)) continue; const loc = nextLoc(st, c, 0); if (locCount(st, loc) < capOf(st, loc)) return apply(st, {t:'take', c}, P).ok; }
+    return false;
+  }
+  if (r === 'hakaru'){ const it = st.items.find(i => i.loc === 'meas' && i.mt); return it ? apply(st, {t:'measure', i:it.id, v:it.mt.v}, P).ok : false; }
+  if (r === 'kiru'){ const it = st.items.find(i => i.loc === 'board'); return it ? apply(st, {t:'chop', i:it.id}, P).ok : false; }
+  if (r === 'mazeru'){ const it = st.items.find(i => i.loc === 'bowl'); return it ? apply(st, {t:'stir', i:it.id}, P).ok : false; }
+  if (r === 'yaku'){
+    const done = st.items.find(i => i.loc === 'pan' && st.now >= i.cs + itCook(st, i)); if (done) return apply(st, {t:'out', i:done.id}, P).ok;
+    const q = st.items.find(i => i.loc === 'cookq'); return q ? apply(st, {t:'cook', i:q.id}, P).ok : false;
+  }
+  if (r === 'recipe'){
+    const ready = activeOrders(st).find(o => orderReady(st, o)); if (ready) return apply(st, {t:'serve', o:ready.id}, P).ok;
+    for (const it of st.items.filter(i => i.loc === 'tray')){ const o = activeOrders(st).find(o => orderNeeds(st, o).includes(it.c) && (st.clean == null || st.clean > 0 || o.pl)); if (o) return apply(st, {t:'plate', i:it.id, o:o.id}, P).ok; }
+    const extra = st.items.find(i => i.loc === 'tray' && !activeOrders(st).some(o => orderNeeds(st, o).includes(i.c)));
+    if (extra && st.items.filter(i => i.loc === 'tray').length >= capOf(st, 'tray')) return apply(st, {t:'trash', i:extra.id}, P).ok;
+    return false;
+  }
+  if (r === 'kazaru'){ const o = activeOrders(st).find(o => orderDone(st, o) && !o.deco); return o ? apply(st, {t:'deco', o:o.id, q:.8}, P).ok : false; }
+  if (r === 'arau'){ const d = st.sink && st.sink[0]; return d ? apply(st, {t:'scrub', d:d.id}, P).ok : false; }
+  if (r === 'reji'){ const g = st.reg && st.reg[0]; return g ? apply(st, {t:'pay', r:g.id, v:g.pay.k === 'card' ? g.pay.num : g.pay.v - g.yen}, P).ok : false; }
+  return false;
+}
+function npcTick(st, now){
+  const list = (st.npc || []).filter(r => (st.enabled || []).includes(r)); if (!list.length) return false;
+  st.npcT = st.npcT || {}; let ch = false;
+  for (const r of list){
+    if (now < (st.npcT[r] || 0)) continue;
+    const ok = npcAct(st, r); ch = ch || ok;
+    st.npcT[r] = now + (ok ? NPC_MS[r] * (isEasy(st) ? .85 : 1) : 400);
+  }
+  return ch;
+}
+const _tick2 = tick;
+tick = function(st, now){
+  let ch = _tick2(st, now);
+  if (st.phase === 'play') ch = npcTick(st, now) || ch;
+  return ch;
+};
 
 /* =====================================================================
    オンライン（ログインなし・合言葉の部屋）
@@ -4105,13 +4226,14 @@ function renderPlay(){
   if (!orders.length){ if (!$('.empty', O)) O.innerHTML = `<div class="empty">${st.phase === 'play' ? '来店待ち' : ''}</div>`; }
   else {
     const e0 = $('.empty', O); if (e0) e0.remove();
-    keyed(O, orders, o => o.id, o => elm(`<div class="order" data-cust="${o.id}"><div class="face"></div><div class="body"><div class="dish">${dishArt(o.dish)}</div><div class="comps"></div><div class="nm">${esc(dishOf(st.shop, o.dish).name)}</div></div><div class="pat"><b></b></div><div class="hearts"></div>${st.sig && o.dish === st.sig ? '<span class="tag sig">看板</span>' : o.hurry ? '<span class="tag">急ぎ</span>' : o.boss ? '<span class="tag boss">団体</span>' : o.course ? '<span class="tag course">コース</span>' : ''}</div>`),
+    keyed(O, orders, o => o.id, o => elm(`<div class="order" data-cust="${o.id}"><div class="face"></div><div class="body"><div class="dish">${dishArt(o.dish)}</div><div class="comps"></div><div class="nm">${esc(dishOf(st.shop, o.dish).name)}</div><div class="reqtag" hidden></div></div><div class="pat"><b></b></div><div class="hearts"></div>${o.resv ? '<span class="tag resv">予約</span>' : st.sig && o.dish === st.sig ? '<span class="tag sig">看板</span>' : o.hurry ? '<span class="tag">急ぎ</span>' : o.boss ? '<span class="tag boss">団体</span>' : o.course ? '<span class="tag course">コース</span>' : ''}</div>`),
       (e, o) => {
         e.classList.toggle('happy', o.state === 'happy'); e.classList.toggle('left', o.state === 'left');
         e.dataset.until = o.until; e.dataset.state = o.state; e.dataset.pat = o.pat || ''; e.classList.toggle('hurry', !!o.hurry); e.classList.toggle('boss', !!o.boss);
         if (e.dataset.dish !== o.dish){ if (e.dataset.dish){ $('.dish', e).innerHTML = dishArt(o.dish); $('.nm', e).textContent = dishOf(st.shop, o.dish).name; } e.dataset.dish = o.dish; }
         if (o.course){ const t = $('.tag', e); if (t) t.textContent = `コース ${o.ci + 1}/${o.course.length}`; }
-        const placed = [...o.plate], comps = dishOf(st.shop, o.dish).comps;
+        const placed = [...o.plate], comps = orderComps(st, o);
+        const rq = $('.reqtag', e), rqt = o.req ? `${ING[o.req.c].name}${o.req.k === 'nuki' ? '抜き' : '大盛り'}` : ''; if (rq){ if (rq.textContent !== rqt) rq.textContent = rqt; rq.hidden = !rqt; }
         const html = comps.map(c => { const i = placed.indexOf(c), ok = i >= 0; if (ok) placed.splice(i, 1); return `<i class="${ok ? 'ok' : ''}">${A[ING[c].ready]()}</i>`; }).join('');
         const cb = $('.comps', e); if (cb.dataset.h !== html){ cb.innerHTML = html; cb.dataset.h = html; }
         faceMood(e, o);
@@ -4233,12 +4355,12 @@ function renderStation(r, pn, st, need){
     else {
       $$('.none', pl).forEach(x => x.remove());
       keyed(pl, act, o => o.id, o => elm(`<div class="platecard" data-order="${o.id}"></div>`), (e, o) => {
-        const done = orderReady(st, o), wait = orderDone(st, o) && !done, comps = dishOf(st.shop, o.dish).comps, placed = [...o.plate];
+        const done = orderReady(st, o), wait = orderDone(st, o) && !done, comps = orderComps(st, o), placed = [...o.plate];
         const slots = comps.map(c => { const i = placed.indexOf(c), ok = i >= 0; if (ok) placed.splice(i, 1); return `<i class="${ok ? 'ok' : ''}">${A[ING[c].ready]()}</i>`; }).join('');
-        const sig = (done ? 'D' : wait ? 'K' : 'W') + o.dish + o.plate.join(',');
+        const sig = (done ? 'D' : wait ? 'K' : 'W') + o.dish + o.plate.join(',') + (o.req ? o.req.k + o.req.c : '');
         if (e.dataset.sig === sig) return; e.dataset.sig = sig;
         e.classList.toggle('done', done); e.dataset.done = done ? '1' : '';
-        e.innerHTML = `<div class="top"><div class="face">${animalFace(o.animal, done ? 'happy' : 'normal')}</div><b>${esc(dishOf(st.shop, o.dish).name)}</b></div>
+        e.innerHTML = `<div class="top"><div class="face">${animalFace(o.animal, done ? 'happy' : 'normal')}</div><b>${esc(dishOf(st.shop, o.dish).name)}</b>${o.req ? `<em class="preq">${esc(ING[o.req.c].name)}${o.req.k === 'nuki' ? '抜き' : '大盛り'}</em>` : ''}</div>
           ${done || wait ? `<div class="dishbig"><div>${dishArt(o.dish)}</div></div>${done ? `<div class="go">${ARROW_UP()}お客へドラッグ</div>` : '<div class="go wait">飾り待ち</div>'}` : `<div class="slots">${slots}</div>`}`;
       });
     }
@@ -5968,6 +6090,78 @@ renderTitle = function(){
 };
 $('#title').addEventListener('click', e => { if (e.target.closest('[data-x="cal"]')){ sfx('tap'); renderCalendar(); } });
 if (curScreen === 'title') renderTitle();
+
+/* =====================================================================
+   天気・時間帯・予約・NPC（画面）
+   ===================================================================== */
+const WX_ICON = {hare:'<circle cx="32" cy="32" r="12" fill="#ffc53d"/><g stroke="#ffc53d" stroke-width="4" stroke-linecap="round"><path d="M32 8v8M32 48v8M8 32h8M48 32h8M15 15l6 6M43 43l6 6M15 49l6-6M43 21l6-6"/></g>',
+  kumori:'<path d="M18 46 c-8 0 -10 -12 -2 -14 c0 -10 14 -14 20 -6 c8 -4 16 2 14 10 c8 2 6 10 -2 10z" fill="#c9d1da" stroke="#4a3428" stroke-width="2.4"/>',
+  ame:'<path d="M18 38 c-8 0 -10 -12 -2 -14 c0 -10 14 -14 20 -6 c8 -4 16 2 14 10 c8 2 6 10 -2 10z" fill="#c9d1da" stroke="#4a3428" stroke-width="2.4"/><path d="M22 46 l-3 8 M32 46 l-3 8 M42 46 l-3 8" stroke="#3a87d4" stroke-width="3.4" stroke-linecap="round"/>',
+  yuki:'<path d="M18 38 c-8 0 -10 -12 -2 -14 c0 -10 14 -14 20 -6 c8 -4 16 2 14 10 c8 2 6 10 -2 10z" fill="#e3e7ec" stroke="#4a3428" stroke-width="2.4"/><circle cx="22" cy="50" r="3" fill="#7fb2d9"/><circle cx="32" cy="54" r="3" fill="#7fb2d9"/><circle cx="42" cy="50" r="3" fill="#7fb2d9"/>'};
+const wxIcon = k => svg(WX_ICON[k] || '');
+
+/* HUD：天気・時間帯・予約 */
+const _renderPlay9 = renderPlay;
+renderPlay = function(){
+  _renderPlay9();
+  const st = NET.st; if (!st || curScreen !== 'play') return;
+  const hud = $('#hud'); if (!hud) return;
+  if (!$('.wxchip', hud) && st.wx){ const sign = $('.sign', hud); if (sign) sign.insertAdjacentHTML('afterend', `<span class="wxchip" title="${esc(WX[st.wx].n)}・${esc(TOD[st.tod] ? TOD[st.tod].n : '')}"><i>${wxIcon(st.wx)}</i>${innerWidth < 600 ? '' : esc(TOD[st.tod] ? TOD[st.tod].n : '')}</span>`); }
+  let rc = $('.resvchip', hud);
+  if (st.resv && !st.resv.came && st.phase === 'play'){ if (!rc){ hud.querySelector('.coins').insertAdjacentHTML('beforebegin', `<span class="resvchip"><i>${dishArt(st.resv.dish)}</i><b>予約</b><em></em></span>`); } }
+  else if (rc) rc.remove();
+  const p = $('#play'); p.dataset.wx = st.phase === 'play' || st.phase === 'intro' ? (st.wx || '') : '';
+  if (!$('#wxfx')) p.insertAdjacentHTML('afterbegin', `<div id="wxfx">${Array.from({length:28}, (_, i) => `<i style="left:${(i * 37) % 100}%;animation-delay:${(i * .13) % 1.6}s;animation-duration:${.7 + (i % 5) * .12}s"></i>`).join('')}</div>`);
+};
+(function resvLoop(){
+  requestAnimationFrame(resvLoop);
+  if (curScreen !== 'play' || !NET.st || !NET.st.resv) return;
+  const e = $('#hud .resvchip em'); if (!e) return;
+  const s = Math.max(0, Math.ceil((NET.st.resv.at - hostNow()) / 1000)), t = s >= 60 ? `${Math.floor(s / 60)}分${s % 60}秒` : `${s}秒`;
+  if (e.textContent !== t) e.textContent = t;
+  e.parentElement.classList.toggle('soon', s <= 15);
+})();
+
+/* ステージ紹介に天気・予約 */
+const _showIntro9 = showIntro;
+showIntro = function(){
+  _showIntro9();
+  const st = NET.st, cd = $('#ov #cd'); if (!st || !cd) return;
+  const t = TOD[st.tod], w = WX[st.wx];
+  cd.insertAdjacentHTML('beforebegin', `<div class="wxline">${w ? `<span style="--wc:${w.c}"><i>${wxIcon(st.wx)}</i>${esc(w.n)}${st.wx === 'ame' ? '・お客少なめ' : st.wx === 'yuki' ? '・お客少なめ・のんびり' : st.wx === 'hare' ? '・お客多め' : ''}</span>` : ''}${t ? `<span>${esc(t.n)}・${esc(t.d)}</span>` : ''}</div>
+    ${st.resv ? `<div class="resvline"><i>${dishArt(st.resv.dish)}</i><div><small>予約のお客</small><b>${esc(dishOf(st.shop, st.resv.dish).name)}</b><span>あとで来る。先に準備しておくとボーナス</span></div></div>` : ''}
+    ${st.npc && st.npc.filter(r => (st.enabled || []).includes(r)).length ? `<div class="npcline"><small>NPCにおまかせ</small>${st.npc.filter(r => (st.enabled || []).includes(r)).map(r => `<span style="--rc:${roleOf(r).color}">${esc(roleOf(r).short)}</span>`).join('')}</div>` : ''}`);
+};
+
+/* できごと */
+const _handleFx9 = handleFx;
+handleFx = function(st){
+  const before = lastFx;
+  (st.fx || []).forEach(f => {
+    if (f.id <= before) return;
+    if (f.type === 'resv'){ sfx('arrive'); banner('予約のお客さん'); }
+    if (f.type === 'resvok') banner(f.fast ? '予約ぴったり' : '予約のお客さん笑顔', 'small');
+  });
+  _handleFx9(st);
+};
+
+/* 部屋：NPCに任せる係 */
+const _renderLobby9 = renderLobby;
+renderLobby = function(){
+  _renderLobby9();
+  const st = NET.st; if (!st || curScreen !== 'lobby') return;
+  const npc = st.npc || [], host = NET.isHost;
+  $$('#lobby .rolecard').forEach(c => { if (npc.includes(c.dataset.role)){ c.classList.add('npc'); const b = $('b', c); if (b && !$('.npctag', b)) b.insertAdjacentHTML('beforeend', '<em class="npctag">NPC</em>'); } });
+  const hint = $('#lobby .lb-hint'); if (!hint) return;
+  if (host) hint.insertAdjacentHTML('beforebegin', `<div class="usebar npcbar"><small>NPCに任せる</small>${ROLES.map(r => `<button data-a="npc" data-r="${r.id}" class="${npc.includes(r.id) ? 'on' : ''}" style="--rc:${r.color}">${esc(r.short)}<i>${npc.includes(r.id) ? 'NPC' : '人'}</i></button>`).join('')}</div>`);
+  else if (npc.length) hint.insertAdjacentHTML('beforebegin', `<div class="usebar npcbar"><small>NPCに任せる</small>${npc.map(r => `<span class="mtag">${esc(roleOf(r).short)}</span>`).join('')}</div>`);
+};
+$('#lobby').addEventListener('click', e => {
+  const b = e.target.closest('[data-a="npc"]'); if (!b) return;
+  const s = new Set(NET.st.npc || []), r = b.dataset.r;
+  if (s.has(r)) s.delete(r); else { if (ROLE_IDS.filter(x => !s.has(x)).length <= 1){ toastMsg('1つは自分でやる'); return; } s.add(r); }
+  LSJ.set('nk:npc', [...s]); send({t:'npc', r}); if (NET.isHost) renderLobby();
+});
 
 </script>
 </body>
