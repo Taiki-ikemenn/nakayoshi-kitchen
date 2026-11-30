@@ -1144,6 +1144,44 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .vschip b{color:#c0392b}.vschip em{font-style:normal;font-weight:900;border-radius:999px;padding:0 6px;color:#fff}.vschip em.win{background:#2e9a6b}.vschip em.lose{background:#c0392b}
 .vsres{font-size:18px;font-weight:900;margin:6px 0}.vsres .win{color:#2e9a6b;font-size:26px}.vsres .lose{color:#c0392b;font-size:26px}
 .socialbar button{white-space:nowrap}
+/* ---------- オリジナル・アルバム・練習・ログイン・グラフ ---------- */
+.origwrap,.albumwrap,.graphwrap{flex:1;min-height:0;overflow-y:auto;padding:4px max(3vw,14px) 30px}
+.orig-make{padding:12px 14px;margin:10px 0}
+.orig-make h4{margin:0 0 8px}
+.orig-ings{display:flex;flex-wrap:wrap;gap:6px}
+.orig-ings button{display:flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:3px 10px 3px 3px;font-weight:700;font-size:13px}
+.orig-ings button i{width:34px;height:34px;display:block}
+.orig-ings button.on{background:#fff3df;border-color:#e0913a;box-shadow:0 0 0 2px rgba(224,145,58,.3)}
+.orig-prev{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.orig-prev i{width:84px;height:84px;display:block;background:var(--card2);border-radius:16px}
+.orig-prev input{flex:1;min-width:140px;font:inherit;font-size:16px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+.orig-hint{display:block;color:var(--sub);margin-top:6px}
+.orig-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.orig-item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}
+.orig-item i{width:80px;height:80px;display:block}.orig-item small{color:var(--sub);font-size:11px}
+.origline{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin:6px 0}
+.origline small{color:#e0913a;font-weight:700}.origline span{display:inline-flex;align-items:center;gap:4px;background:#fff3df;border-radius:999px;padding:2px 10px 2px 2px;font-weight:700;font-size:13px}
+.origline i{width:30px;height:30px;display:block}
+.albumgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.photo{position:relative;background:#fff;border-radius:6px;padding:8px 8px 10px;box-shadow:0 6px 16px -8px rgba(0,0,0,.35);text-align:center;transform:rotate(-1deg)}
+.photo:nth-child(2n){transform:rotate(1.2deg)}
+.photo .pic{position:relative;aspect-ratio:1;background:#f6f1e8;border-radius:4px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap}
+.photo .pic > svg{width:86%;height:86%}
+.photo .pic .ink{position:absolute;inset:7%;width:86%;height:86%}
+.photo .pic .ink polyline{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.photo.res .pic i{width:44%;height:48%;display:block}
+.photo b{display:block;font-size:13px;margin-top:6px}.photo small{color:var(--sub);font-size:11px}
+.photo .del{position:absolute;right:-6px;top:-6px;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:14px;color:var(--sub)}
+.prov .prgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:8px 0;max-height:60vh;overflow-y:auto}
+.prov .rolecard{padding:8px 10px;gap:8px}.prov .rolecard .art{width:44px;height:44px;padding:6px}
+.lgdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:8px 0}
+.lgdays div{background:var(--card2);border-radius:12px;padding:4px 2px;display:flex;flex-direction:column;align-items:center;font-size:11px}
+.lgdays i{width:28px;height:28px;display:block;margin:2px 0}.lgdays b{font-size:11px}
+.lgdays .got{opacity:.45}.lgdays .now{background:#fff3df;box-shadow:0 0 0 2px #e0913a}
+.graphcard{padding:10px;margin:10px 0}.graph{width:100%;height:auto;color:var(--ink)}
+.grsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.grsum .card{padding:10px 14px}.grsum small{display:block;color:var(--sub);font-size:12px}.grsum b{font-size:26px}.grsum span{display:block;font-size:11px;color:var(--sub)}
+.graphwrap .seg{margin-top:6px}
 
 </style>
 </head>
@@ -1168,6 +1206,9 @@ input,textarea{-webkit-user-select:text;user-select:text}
 <section class="screen" id="achscr"></section>
 <section class="screen" id="calscr"></section>
 <section class="screen" id="weekscr"></section>
+<section class="screen" id="origscr"></section>
+<section class="screen" id="albumscr"></section>
+<section class="screen" id="graphscr"></section>
 <!-- プレイ -->
 <section class="screen" id="play">
   <div class="hud" id="hud"></div>
@@ -6452,6 +6493,188 @@ $('#title').addEventListener('click', e => {
 if (curScreen === 'title') renderTitle();
 /* ふつうに開始したときは対戦の印を消す */
 document.addEventListener('click', e => { if (!NET.st || !NET.isHost) return; if (e.target.closest('#lobby [data-a="start"], #ov [data-r="next"], #ov [data-r="again"]')) delete NET.st.vsRun; }, true);
+
+/* =====================================================================
+   作る・集める・遊びやすさ：オリジナルメニュー・料理アルバム・練習モード・ログインボーナス・成績グラフ
+   ===================================================================== */
+/* ---------- オリジナルメニュー ---------- */
+const ORIG = () => LSJ.get('nk:orig', {});
+const ORIG_POS = {1:[[32, 52, .7]], 2:[[21, 52, .55], [43, 52, .55]], 3:[[20, 53, .46], [44, 53, .46], [32, 43, .5]], 4:[[20, 54, .42], [44, 54, .42], [24, 41, .42], [40, 41, .42]]};
+const origArt = comps => svg(`${shadow(32, 56, 27)}${plate(28)}${onPlate(() => '', [])}${comps.slice(0, 4).map((c, i) => { const p = ORIG_POS[Math.min(4, comps.length)][i]; return onPlate(A[ING[c].ready], [p]); }).join('')}<path d="M50 12 l2 4 h4 l-3 3 l1 4 l-4 -2 l-4 2 l1 -4 l-3 -3 h4z" fill="#ffc53d" ${LT}/>`);
+function origRegister(list){
+  (list || []).forEach(d => {
+    if (!d || !d.id || !Array.isArray(d.comps) || !d.comps.every(c => ING[c])) return;
+    if (!EVENT_DISHES.find(x => x.id === d.id)) EVENT_DISHES.push({id:d.id, name:String(d.name).slice(0, 12), comps:d.comps.slice(0, 4), orig:1});
+    if (!D[d.id]) D[d.id] = () => origArt(d.comps);
+  });
+}
+Object.values(ORIG()).forEach(origRegister);
+/* お店に出す（ホストのオリジナルを、そのお店のときだけ混ぜる） */
+const _startStage11 = startStage;
+startStage = function(st, n){
+  _startStage11(st, n);
+  const mine = (NET.isHost ? (ORIG()[st.shop] || []) : []).filter(d => d.comps.every(c => shopIngs(st).includes(c)));
+  st.orig = mine; if (!mine.length || st.practice) return;
+  origRegister(mine);
+  const slots = st.queue.map((q, i) => i).filter(i => i >= 1 && !st.queue[i].boss && !st.queue[i].group && !st.queue[i].course);
+  for (let k = 0; k < Math.min(2, slots.length, mine.length * 2); k++){ const i = slots.splice(Math.floor(Math.random() * slots.length), 1)[0]; st.queue[i].dish = mine[k % mine.length].id; }
+  st.cfg.dishes = st.cfg.dishes.concat(mine.map(d => d.id));
+};
+const _renderPlay11 = renderPlay;
+renderPlay = function(){ if (NET.st && NET.st.orig) origRegister(NET.st.orig); _renderPlay11(); };
+const _showIntro11 = showIntro;
+showIntro = function(){
+  const st = NET.st; if (st && st.orig) origRegister(st.orig);
+  _showIntro11();
+  if (st && st.orig && st.orig.length){ const cd = $('#ov #cd'); if (cd) cd.insertAdjacentHTML('beforebegin', `<div class="origline"><small>オリジナルメニュー</small>${st.orig.map(d => `<span><i>${D[d.id]()}</i>${esc(d.name)}</span>`).join('')}</div>`); }
+};
+let origSel = [], origShop = '';
+function renderOrig(){
+  origShop = origShop || weekInfo().shop.id;
+  const s = shopOf(origShop), mine = ORIG()[origShop] || [];
+  $('#origscr').innerHTML = `<div class="topbar"><button class="btn round" data-or="back" aria-label="戻る"><span class="ic mono">${ICON.back()}</span></button><h2>オリジナルメニュー</h2><span class="starcount">${mine.length}/5</span></div>
+    <div class="origwrap"><div class="btabs">${SHOPS.map(x => `<button data-orshop="${x.id}" class="${x.id === origShop ? 'on' : ''}">${esc(x.name)}</button>`).join('')}</div>
+      <div class="card orig-make"><h4>材料を2〜4つ選ぶ</h4><div class="orig-ings">${s.ings.map(c => `<button data-oring="${c}" class="${origSel.includes(c) ? 'on' : ''}"><i>${A[ING[c].ready]()}</i>${esc(ING[c].name)}</button>`).join('')}</div>
+        <div class="orig-prev"><i id="origPrev">${origSel.length ? origArt(origSel) : ''}</i><input id="origName" maxlength="10" placeholder="料理の名前" enterkeyhint="done"><button class="btn green" data-or="save" ${origSel.length >= 2 && mine.length < 5 ? '' : 'disabled'}>お店に出す</button></div>
+        <small class="orig-hint">${s.name}がお店の日に、ホストのオリジナルがお客の注文に出る。</small></div>
+      <div class="orig-list">${mine.length ? mine.map(d => `<div class="orig-item"><i>${D[d.id] ? D[d.id]() : origArt(d.comps)}</i><b>${esc(d.name)}</b><small>${d.comps.map(c => esc(ING[c].name)).join('・')}</small><button class="btn sm" data-ordel="${d.id}">消す</button></div>`).join('') : '<div class="loading">まだない</div>'}</div></div>`;
+  show('origscr');
+}
+$('#origscr').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; sfx('tap');
+  if (b.dataset.or === 'back'){ origSel = []; renderTitle(); return; }
+  if (b.dataset.orshop){ origShop = b.dataset.orshop; origSel = []; renderOrig(); return; }
+  if (b.dataset.oring){ const c = b.dataset.oring, i = origSel.indexOf(c); if (i >= 0) origSel.splice(i, 1); else if (origSel.length < 4) origSel.push(c); else { toastMsg('4つまで'); return; } const nm = $('#origName').value; renderOrig(); $('#origName').value = nm; return; }
+  if (b.dataset.ordel){ const all = ORIG(); all[origShop] = (all[origShop] || []).filter(d => d.id !== b.dataset.ordel); LSJ.set('nk:orig', all); renderOrig(); return; }
+  if (b.dataset.or === 'save'){
+    const name = ($('#origName').value || '').trim() || origSel.map(c => ING[c].name).join('') .slice(0, 10);
+    const all = ORIG(), list = all[origShop] = all[origShop] || [];
+    const key = origSel.slice().sort().join('+');
+    if (list.some(d => d.comps.slice().sort().join('+') === key)){ toastMsg('同じ材料のメニューがある'); return; }
+    const d = {id:'o_' + PID.slice(1, 6) + Date.now().toString(36).slice(-5), name:name.slice(0, 10), comps:origSel.slice()};
+    list.push(d); LSJ.set('nk:orig', all); origRegister([d]); origSel = []; sfx('star'); toastMsg('お店に出した'); renderOrig();
+  }
+});
+
+/* ---------- 料理アルバム ---------- */
+const ALBUM = () => LSJ.get('nk:album', []);
+function albumAdd(x){ const a = ALBUM(); a.unshift(Object.assign({at:Date.now()}, x)); LSJ.set('nk:album', a.slice(0, 60)); }
+const _decoEnd11 = decoEnd;
+decoEnd = function(){
+  const D0 = DECO; _decoEnd11();
+  if (!D0 || D0.next < D0.pts.length || !NET.st) return;
+  const o = NET.st.orders.find(x => x.id === D0.o); if (!o) return;
+  const step = Math.max(1, Math.floor(D0.path.length / 40)), pts = D0.path.filter((_, i) => i % step === 0).map(p => [Math.round(p[0]), Math.round(p[1])]);
+  albumAdd({k:'deco', dish:o.dish, shop:NET.st.shop, sauce:shopOf(NET.st.shop).sauce, pts, q:Math.round((1 - D0.off / Math.max(1, D0.n) * 1.6) * 100) / 100});
+};
+const _showResult11 = showResult;
+showResult = function(){
+  _showResult11();
+  const st = NET.st, r = st && st.result; if (!r || st.practice) return;
+  const key = 'res:' + r.week + ':' + r.stage + ':' + st.fxSeq;
+  if (r.stars >= 3 && LSJ.get('nk:albumLast', '') !== key){ LSJ.set('nk:albumLast', key); albumAdd({k:'res', shop:r.shop, stage:r.stage, coins:r.coins, served:r.served, crew:Object.values(st.players).filter(p => !p.watch).map(p => ({name:p.name, color:p.color, hat:p.hat, skin:p.skin, cloth:p.cloth})).slice(0, 4), dish:Object.keys(r.dishN || {})[0] || ''}); }
+};
+function renderAlbum(){
+  const a = ALBUM(), dt = t => { const d = new Date(t); return `${d.getMonth() + 1}/${d.getDate()}`; };
+  $('#albumscr').innerHTML = `<div class="topbar"><button class="btn round" data-al="back" aria-label="戻る"><span class="ic mono">${ICON.back()}</span></button><h2>料理アルバム</h2><span class="starcount">${a.length}枚</span></div>
+    <div class="albumwrap">${a.length ? `<div class="albumgrid">${a.map((x, i) => x.k === 'deco' ? `<div class="photo"><div class="pic">${dishOf(x.shop, x.dish) || anyDish(x.dish) ? dishArt(x.dish) : ''}<svg class="ink" viewBox="0 0 100 100"><polyline points="${(x.pts || []).map(p => p.join(',')).join(' ')}" stroke="${x.sauce || '#6b3a22'}"/></svg></div><b>${esc((anyDish(x.dish) || {name:''}).name)}</b><small>${dt(x.at)}・${x.q >= .85 ? 'きれい' : x.q >= .5 ? 'いい感じ' : '完成'}</small><button class="del" data-aldel="${i}" aria-label="消す">×</button></div>`
+      : `<div class="photo res"><div class="pic">${(x.crew || []).map(p => `<i>${chef({color:p.color, hat:p.hat || 'chef', skin:p.skin || 0, cloth:p.cloth || 'basic', mood:'happy'})}</i>`).join('')}</div><b>${esc(shopOf(x.shop).name)} ステージ${x.stage}</b><small>${dt(x.at)}・大成功・${x.coins}コイン</small><button class="del" data-aldel="${i}" aria-label="消す">×</button></div>`).join('')}</div>`
+      : '<div class="loading">飾った料理や、大成功の記念がここに残る</div>'}</div>`;
+  show('albumscr');
+}
+$('#albumscr').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; sfx('tap');
+  if (b.dataset.al === 'back'){ renderTitle(); return; }
+  if (b.dataset.aldel != null){ const a = ALBUM(); a.splice(+b.dataset.aldel, 1); LSJ.set('nk:album', a); renderAlbum(); }
+});
+
+/* ---------- 練習モード（1つの係だけ。ほかはNPC、お客は帰らない） ---------- */
+function showPractice(){
+  const o = overlay(`<h3>練習</h3><div class="lead">選んだ係だけ自分でやる。ほかの係はNPC。お客は帰らない。5人で終わり。</div>
+    <div class="prgrid">${ROLES.map(r => `<button class="rolecard" data-pr="${r.id}" style="--rc:${r.color}"><div class="art">${ROLE_ART[r.id]()}</div><div><b>${esc(r.name)}</b><span class="how">${esc(HOW[r.id])}</span></div></button>`).join('')}</div>
+    <button class="btn" data-pr="x">閉じる</button>`, 'prov');
+  o.onclick = e => {
+    const b = e.target.closest('[data-pr]'); if (!b){ if (e.target === o) closeOv(); return; } sfx('tap');
+    const r = b.dataset.pr; if (r === 'x'){ closeOv(); return; }
+    closeOv(); soloStart(); NET.onChange = onNet;
+    const st = NET.st; st.practice = r; st.off = []; st.npc = ROLE_IDS.filter(x => x !== r); st.nowait = true; st.quickN = 5; st.endAt = ''; st.one = false; st.slow = true; st.noboss = true;
+    send({t:'start', stage:Math.max(3, roleOf(r).from || 1)});
+  };
+}
+const _recordResult11 = recordResult;
+recordResult = function(r){ if (NET.st && NET.st.practice) return []; return _recordResult11(r); };
+const _showResult11b = showResult;
+showResult = function(){
+  _showResult11b();
+  const st = NET.st; if (!st || !st.practice) return;
+  const c = $('#ov .ovcard'); if (!c) return;
+  const h = $('h3', c); if (h) h.textContent = '練習おわり';
+  const btns = $('.ov-btns', c); if (btns) btns.innerHTML = `<button class="btn" data-pe="end">終了</button><button class="btn green" data-pe="again">もう一度</button>`;
+  c.addEventListener('click', ev => { const b = ev.target.closest('[data-pe]'); if (!b) return; ev.stopPropagation(); sfx('tap'); const r = st.practice;
+    if (b.dataset.pe === 'end'){ stopNet(); closeOv(); bgmStop(); renderTitle(); } else { closeOv(); send({t:'start', stage:Math.max(3, roleOf(r).from || 1)}); } }, true);
+};
+const _renderPlay11b = renderPlay;
+renderPlay = function(){
+  _renderPlay11b();
+  const st = NET.st; if (!st || !st.practice || curScreen !== 'play') return;
+  const s = $('#hud .sign'); if (s && !s.dataset.pr){ s.dataset.pr = 1; s.textContent = `練習：${roleOf(st.practice).name}`; }
+};
+
+/* ---------- 毎日ログインボーナス ---------- */
+function loginBonus(){
+  const today = dayKey(), lg = LSJ.get('nk:login', {last:'', streak:0});
+  if (lg.last === today) return;
+  const y = new Date(); y.setDate(y.getDate() - 1);
+  const streak = lg.last === dayKey(y) ? lg.streak + 1 : 1, day = (streak - 1) % 7 + 1;
+  const coins = day === 7 ? 100 : 30 + 10 * (day - 1);
+  LSJ.set('nk:login', {last:today, streak}); WALLET.add(coins);
+  if (day === 7){ const ms = LSJ.get('nk:ministar', {}); ms['login:' + today] = 1; LSJ.set('nk:ministar', ms); }
+  setTimeout(() => {
+    if (curScreen !== 'title' || $('#ov .overlay')) return;
+    sfx('star');
+    const o = overlay(`<h3>ログインボーナス</h3><div class="lead">${streak}日連続${streak > 7 ? '' : ''}</div>
+      <div class="lgdays">${[1, 2, 3, 4, 5, 6, 7].map(i => `<div class="${i < day ? 'got' : i === day ? 'now' : ''}"><small>${i}日目</small><i>${i === 7 ? ICON.star() : ICON.coin()}</i><b>${i === 7 ? '100+★1' : 30 + 10 * (i - 1)}</b></div>`).join('')}</div>
+      <div class="lead">今日は <b>${coins}コイン</b>${day === 7 ? ' と ★1' : ''}</div><button class="btn green" data-lg="x">受け取る</button>`);
+    o.onclick = e => { if (e.target.closest('[data-lg]')){ sfx('tap'); closeOv(); renderTitle(); } };
+  }, 600);
+}
+
+/* ---------- 成績グラフ ---------- */
+let graphKey = 'coins';
+function renderGraph(){
+  const all = DAILY(), days = [];
+  for (let i = 13; i >= 0; i--){ const d = new Date(); d.setDate(d.getDate() - i); const k = dayKey(d); days.push({k, d, v:all[k] || {coins:0, served:0, stages:0}}); }
+  const KS = [['coins', 'コイン', '#e0913a'], ['served', '笑顔', '#e2456f'], ['stages', 'ステージ', '#3a87d4']], K = KS.find(x => x[0] === graphKey);
+  const max = Math.max(1, ...days.map(x => x.v[graphKey] || 0)), W = 700, H = 260, bw = W / days.length;
+  const bars = days.map((x, i) => { const v = x.v[graphKey] || 0, h = v / max * (H - 40); return `<g><rect x="${i * bw + 6}" y="${H - 22 - h}" width="${bw - 12}" height="${Math.max(h, v ? 2 : 0)}" rx="5" fill="${K[2]}" opacity="${i === days.length - 1 ? 1 : .75}"/>${v ? `<text x="${i * bw + bw / 2}" y="${H - 28 - h}" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">${v}</text>` : ''}<text x="${i * bw + bw / 2}" y="${H - 6}" text-anchor="middle" font-size="11" fill="currentColor" opacity=".6">${x.d.getMonth() + 1}/${x.d.getDate()}</text></g>`; }).join('');
+  const sum = k => days.reduce((a, x) => a + (x.v[k] || 0), 0);
+  const allSum = k => Object.values(all).reduce((a, x) => a + (x[k] || 0), 0);
+  $('#graphscr').innerHTML = `<div class="topbar"><button class="btn round" data-gr="back" aria-label="戻る"><span class="ic mono">${ICON.back()}</span></button><h2>成績グラフ</h2><span class="starcount">2週間</span></div>
+    <div class="graphwrap"><div class="seg">${KS.map(([k, t]) => `<button data-grk="${k}" class="${k === graphKey ? 'on' : ''}">${t}</button>`).join('')}</div>
+      <div class="card graphcard"><svg viewBox="0 0 ${W} ${H}" class="graph">${bars}</svg></div>
+      <div class="grsum">${KS.map(([k, t]) => `<div class="card"><small>2週間の${t}</small><b>${sum(k)}</b><span>今までの合計 ${allSum(k)}</span></div>`).join('')}</div></div>`;
+  show('graphscr');
+}
+$('#graphscr').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; sfx('tap');
+  if (b.dataset.gr === 'back'){ renderTitle(); return; }
+  if (b.dataset.grk){ graphKey = b.dataset.grk; renderGraph(); }
+});
+
+/* ---------- タイトルにボタン ---------- */
+const _renderTitle11 = renderTitle;
+renderTitle = function(){
+  _renderTitle11();
+  const tb = $('#title .tbtns'); if (!tb || $('[data-x="orig"]', tb)) return;
+  tb.append(elm(`<button class="btn" data-x="prac"><span class="ic">${ROLE_ART.kiru()}</span>練習</button>`), elm(`<button class="btn" data-x="orig"><span class="ic">${ROLE_ART.recipe()}</span>オリジナルメニュー</button>`),
+    elm(`<button class="btn" data-x="album"><span class="ic">${ROLE_ART.kazaru()}</span>アルバム<small>${ALBUM().length}</small></button>`), elm(`<button class="btn" data-x="graph"><span class="ic">${ICON.star()}</span>成績グラフ</button>`));
+  loginBonus();
+};
+$('#title').addEventListener('click', e => {
+  const b = e.target.closest('[data-x="prac"],[data-x="orig"],[data-x="album"],[data-x="graph"]'); if (!b) return; sfx('tap');
+  const x = b.dataset.x; if (x === 'prac') showPractice(); if (x === 'orig') renderOrig(); if (x === 'album') renderAlbum(); if (x === 'graph') renderGraph();
+});
+if (curScreen === 'title') renderTitle();
 
 </script>
 </body>
