@@ -1411,6 +1411,53 @@ body.s-nointrorecipes #ov .menus,body.s-nointrorecipes #ov .menus ~ .lead:first-
 @keyframes sfall{to{transform:translate(30px,110vh) rotate(200deg)}}
 body.s-reduce-motion #seasonBox b{display:none}
 .sleepov .btn{color:var(--ink)}.sleepov .btn.green{color:#fff}
+/* ---------- レシピ一覧・記念撮影・クリエイティブ ---------- */
+.rcwrap,.phwrap{flex:1;min-height:0;overflow-y:auto;padding:4px max(3vw,14px) 40px;display:flex;flex-direction:column;gap:8px}
+.rclist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:10px}
+.rccard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px}
+.rchead{display:flex;align-items:center;gap:10px}.rchead i{width:60px;height:60px;flex:none}.rchead i svg{width:100%;height:100%;display:block}.rchead b{font-size:16px;display:block}.rchead small{color:var(--sub);font-size:12px}
+.rcsteps{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
+.rcsteps li{display:flex;align-items:center;gap:6px;font-size:13px;border-top:1px dashed var(--line);padding-top:4px}
+.rcsteps li i{width:28px;height:28px;flex:none}.rcsteps li i svg{width:100%;height:100%;display:block}
+.rcsteps li em{font-style:normal;font-size:11px;color:#a77b16;font-weight:700}
+.rcsteps li span{margin-left:auto;font-size:11px;color:var(--sub);white-space:nowrap}
+.rcsteps u{text-decoration:none;color:var(--rc);font-weight:900}
+.rcsteps li.fin b{color:var(--ok)}
+.phframe{width:min(100%,640px);margin:0 auto;border-radius:16px;overflow:hidden;box-shadow:var(--sh);background:#fff;flex:none}
+.phframe svg{width:100%;height:auto;display:block}
+.phopts{display:flex;flex-direction:column;gap:8px;max-width:760px;margin:0 auto;width:100%}
+.phopts small{color:var(--sub);font-weight:700;font-size:12px}
+.trpick button i svg{width:100%;height:100%;display:block}
+.phimg{width:100%;max-width:560px;border-radius:12px;margin:6px 0}
+.phov .ovcard{max-width:min(94vw,640px)}
+.photo.pic2 .pic svg{width:100%;height:100%;display:block}
+.crwrap{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.5fr);gap:10px;padding:4px max(2vw,10px) 10px}
+.crcol{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;min-height:0;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+.crcol h4{margin:0;font-size:13px;color:var(--sub)}
+.critems{flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:4px;align-content:start}
+.critems button{display:flex;flex-direction:column;align-items:center;gap:1px;border:1px solid var(--line);background:var(--card2);border-radius:10px;padding:3px;font-size:10px;font-weight:700}
+.critems button i{width:40px;height:40px;display:block}.critems button i svg{width:100%;height:100%;display:block}
+.crwork > div{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+.crw{display:flex;align-items:center;gap:6px;background:var(--card2);border-radius:12px;padding:4px 6px;position:relative}
+.crw.done{background:#e6f6ee}.crw .crart{width:46px;height:46px;flex:none;display:block}.crw .crart svg{width:100%;height:100%;display:block}
+.crw b{flex:1;font-size:13px;min-width:0}.crw .btn .ic svg{width:18px;height:18px}
+.crw .x{border:none;background:none;color:var(--sub);font-size:16px;width:24px}
+.crtools{display:flex;flex-direction:column;gap:4px}
+.sauces{display:flex;gap:4px;flex-wrap:wrap}.sauces button{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:2px 10px 2px 4px;font-size:12px;font-weight:700;display:flex;align-items:center;gap:4px}
+.sauces button::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--sc);border:1px solid rgba(0,0,0,.2)}.sauces button.on{border-color:var(--ok)}
+.crcanvas{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(45deg,var(--card2),var(--card2) 10px,var(--card) 10px,var(--card) 20px);border-radius:12px;touch-action:none}
+.crsvg{width:100%;height:100%;max-height:100%;touch-action:none}.cron{cursor:grab}
+.crsave{display:flex;gap:6px}.crsave input{flex:1}
+@media (max-width:820px){ .crwrap{grid-template-columns:1fr;overflow-y:auto} .crcol{min-height:240px} .crcanvas{min-height:260px} }
+.crview{width:min(100%,460px);margin:0 auto;background:var(--card2);border-radius:12px}.crview svg{width:100%;height:auto;display:block}
+.rcbox{text-align:left;max-width:460px;margin:6px auto}.rcbox h4{margin:8px 0 4px}.rcbox ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.rcbox ul li{display:flex;align-items:center;gap:4px;background:var(--card2);border-radius:999px;padding:2px 10px 2px 2px;font-size:13px;font-weight:700}
+.rcbox ul li i{width:26px;height:26px;display:block}.rcbox ul li i svg{width:100%;height:100%;display:block}.rcbox ul li em{font-style:normal;color:#a77b16;font-size:11px}
+.rcbox ol{margin:0;padding-left:20px;font-size:14px;line-height:1.7}
+.rcov .ovcard{max-width:min(94vw,640px);max-height:92vh;overflow-y:auto}
+.crnote{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;max-height:60vh;overflow-y:auto;width:100%}
+.crn{display:flex;flex-direction:column;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:6px}
+.crn i{width:100%;display:block}.crn i svg{width:100%;height:auto;display:block}.crn small{color:var(--sub)}
 
 </style>
 </head>
@@ -1442,6 +1489,9 @@ body.s-reduce-motion #seasonBox b{display:none}
 <section class="screen" id="cshopscr"></section>
 <section class="screen" id="gachascr"></section>
 <section class="screen" id="timescr"></section>
+<section class="screen" id="recipescr"></section>
+<section class="screen" id="photoscr"></section>
+<section class="screen" id="createscr"></section>
 <!-- プレイ -->
 <section class="screen" id="play">
   <div class="hud" id="hud"></div>
@@ -7798,7 +7848,7 @@ $('#rank').addEventListener('click', e => {
 /* =====================================================================
    バージョンと再読み込み（タイトルのメニューの下）
    ===================================================================== */
-const APP_VER = '3.24.0';
+const APP_VER = '3.25.0';
 function hardReload(){
   sfx('tap');
   /* 古い保存を使わず、いちばん新しいものを読みこむ */
@@ -8070,6 +8120,219 @@ renderTitle = function(){
 };
 $('#title').addEventListener('click', e => { if (e.target.closest('[data-x="time"]')){ sfx('tap'); renderScreenTime(); } });
 welcomeBack();
+if (curScreen === 'title') renderTitle();
+
+/* =====================================================================
+   レシピ一覧・記念撮影・クリエイティブ（なんでも自由に料理を作る）
+   ===================================================================== */
+const ALL_STEPS = c => (ING[c].meas ? ['measure'] : []).concat(ING[c].steps);
+const STEP_JA2 = {measure:'計る', cut:'切る', cook:'焼く', mix:'混ぜる'};
+const STEP_ROLE2 = {measure:'hakaru', cut:'kiru', cook:'yaku', mix:'mazeru'};
+function artAt(c, s){ const g = ING[c], st = ALL_STEPS(c), last = st[s - 1]; const k = s >= st.length ? g.ready : s === 0 ? g.raw : (g.art && g.art[last]) || g.mid || g.ready; return (A[k] || A[g.raw])(); }
+const amountOf = c => { const m = ING[c].meas; return m ? (m.k === 'spoon' ? `${m.u}${m.b}` : `${m.b}${m.u}`) : ''; };
+const svgInner = s => s.replace(/^<svg[^>]*>|<\/svg>$/g, '');
+
+/* ---------- レシピ一覧 ---------- */
+let rcShop = '', rcQ = '';
+function renderRecipes(){
+  rcShop = rcShop || weekInfo().shop.id;
+  const tabs = SHOPS.map(s => [s.id, s.name]).concat([['ev', '季節'], ['orig', 'オリジナル']]);
+  $('#recipescr').innerHTML = `<div class="topbar"><button class="btn round" data-rc="back" aria-label="戻る"><span class="ic mono">${ICON.back()}</span></button><h2>レシピ一覧</h2><span class="starcount">${ALL_DISHES().length}品</span></div>
+    <div class="rcwrap"><input id="rcq" type="search" class="rkq" placeholder="料理や材料の名前でさがす" value="${esc(rcQ)}"><div class="btabs gtabs">${tabs.map(([k, t]) => `<button data-rcs="${k}" class="${k === rcShop && !rcQ ? 'on' : ''}">${esc(t)}</button>`).join('')}</div><div class="rclist" id="rcl"></div></div>`;
+  rcList(); show('recipescr');
+}
+function rcDishes(){
+  const q = rcQ.trim();
+  const pool = q ? SHOPS.flatMap(s => s.dishes.map(d => [s, d])).concat(EVENT_DISHES.filter(d => !d.orig).map(d => [null, d]))
+    : rcShop === 'ev' ? EVENT_DISHES.filter(d => !d.orig).map(d => [null, d]) : rcShop === 'orig' ? Object.entries(ORIG()).flatMap(([sid, l]) => l.map(d => [shopOf(sid), d])) : shopOf(rcShop).dishes.map(d => [shopOf(rcShop), d]);
+  return pool.filter(([s, d]) => !q || (d.name + d.comps.map(c => ING[c].name).join('')).includes(q));
+}
+function rcList(){
+  const box = $('#rcl'); if (!box) return; const book = BOOK(), list = rcDishes();
+  box.innerHTML = list.length ? list.slice(0, 120).map(([s, d]) => `<div class="rccard"><div class="rchead"><i>${D[d.id] ? D[d.id]() : ''}</i><div><b>${esc(d.name)}</b><small>${s ? esc(s.name) : '季節メニュー'}${book[d.id] ? `・作った ${book[d.id]}回` : ''}</small></div></div>
+    <ol class="rcsteps">${d.comps.map(c => `<li><i>${A[ING[c].raw]()}</i><b>${esc(ING[c].name)}</b>${amountOf(c) ? `<em>${amountOf(c)}</em>` : ''}<span>${ALL_STEPS(c).map(k => `<u style="--rc:${roleOf(STEP_ROLE2[k]).color}">${STEP_JA2[k]}</u>`).join('›') || 'そのまま'}</span></li>`).join('')}<li class="fin"><i>${ROLE_ART.recipe()}</i><b>お皿に盛りつけて完成</b></li></ol></div>`).join('') + (list.length > 120 ? `<div class="loading">ほか${list.length - 120}品。さがすでしぼってね</div>` : '') : '<div class="loading">見つからない</div>';
+}
+$('#recipescr').addEventListener('input', e => { if (e.target.id === 'rcq'){ rcQ = e.target.value; $$('#recipescr [data-rcs]').forEach(b => b.classList.toggle('on', !rcQ && b.dataset.rcs === rcShop)); rcList(); } });
+$('#recipescr').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; sfx('tap'); if (b.dataset.rc === 'back'){ renderTitle(); return; } if (b.dataset.rcs){ rcShop = b.dataset.rcs; rcQ = ''; renderRecipes(); } });
+
+/* ---------- 記念撮影 ---------- */
+const PH_BG = [
+  {id:'kitchen', n:'キッチン', s:'<rect width="400" height="300" fill="#fff3df"/><rect y="200" width="400" height="100" fill="#f2c79a"/><rect x="20" y="30" width="110" height="80" rx="8" fill="#cfe9f7" stroke="#4a3428" stroke-width="3"/><path d="M75 30 v80 M20 70 h110" stroke="#4a3428" stroke-width="3"/>'},
+  {id:'sky', n:'青空', s:'<rect width="400" height="300" fill="#bfe6ff"/><circle cx="330" cy="60" r="30" fill="#ffd34d"/><ellipse cx="90" cy="70" rx="45" ry="16" fill="#fff"/><ellipse cx="200" cy="40" rx="35" ry="12" fill="#fff"/><rect y="230" width="400" height="70" fill="#8cc663"/>'},
+  {id:'night', n:'夜空', s:'<rect width="400" height="300" fill="#2b2f4a"/>' + [[40, 40], [120, 70], [210, 30], [300, 80], [360, 40], [80, 120], [250, 110]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.5" fill="#fff"/>`).join('') + '<circle cx="330" cy="70" r="26" fill="#ffe59a"/><rect y="240" width="400" height="60" fill="#3d3566"/>'},
+  {id:'flower', n:'お花畑', s:'<rect width="400" height="300" fill="#e6f6ee"/><rect y="210" width="400" height="90" fill="#9fd88a"/>' + Array.from({length:18}, (_, i) => `<circle cx="${12 + i * 22}" cy="${230 + (i % 3) * 18}" r="7" fill="${['#ff9db0', '#ffd34d', '#fff'][i % 3]}"/>`).join('')},
+  {id:'party', n:'パーティー', s:'<rect width="400" height="300" fill="#fff0f4"/>' + Array.from({length:12}, (_, i) => `<path d="M${i * 34} 0 l17 30 l17 -30z" fill="${['#e8413a', '#ffd34d', '#4fa3ff', '#4cc38a'][i % 4]}"/>`).join('') + '<rect y="230" width="400" height="70" fill="#f3c6d3"/>'},
+  {id:'beach', n:'海', s:'<rect width="400" height="300" fill="#bfe6ff"/><rect y="150" width="400" height="80" fill="#4fa3ff"/><path d="M0 150 q25 -8 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0" fill="#9fd8ff"/><rect y="230" width="400" height="70" fill="#f4e0b0"/>'}
+];
+let PH = {bg:'kitchen', mood:'happy', dishes:[], cap:''};
+function photoSVG(p, me = ME){
+  const bg = PH_BG.find(b => b.id === p.bg) || PH_BG[0], c = chef({color:me.color, hat:me.hat, skin:me.skin, cloth:me.cloth, mood:p.mood, acc:me.acc, hold:me.hold, pat:me.pat});
+  const ds = (p.dishes || []).filter(id => D[id] || anyDish(id)).slice(0, 3);
+  const pos = [[250, 175, 1.6], [320, 200, 1.3], [195, 210, 1.2]];
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">${bg.s}<g transform="translate(40 70) scale(2.3)">${svgInner(c)}</g>${ds.map((id, i) => { dishOf('pan', id); const [x, y, s] = pos[i]; return `<g transform="translate(${x - 32 * s} ${y - 32 * s}) scale(${s})">${D[id] ? svgInner(D[id]()) : ''}</g>`; }).join('')}
+    ${p.cap ? `<rect x="20" y="258" width="360" height="32" rx="10" fill="rgba(255,255,255,.85)"/><text x="200" y="280" text-anchor="middle" font-size="18" font-weight="900" fill="#2b2520" font-family="sans-serif">${esc(p.cap)}</text>` : ''}
+    <text x="388" y="16" text-anchor="end" font-size="10" fill="rgba(43,37,32,.45)" font-family="sans-serif">なかよしキッチン ${new Date().getMonth() + 1}/${new Date().getDate()}</text></svg>`;
+}
+function renderPhoto(){
+  const book = BOOK(), made = ALL_DISHES().filter(id => book[id]);
+  const pool = (made.length ? made : weekInfo().shop.dishes.map(d => d.id)).slice(0, 60);
+  $('#photoscr').innerHTML = `<div class="topbar"><button class="btn round" data-ph="back" aria-label="戻る"><span class="ic mono">${ICON.back()}</span></button><h2>記念撮影</h2><button class="btn sm green" data-ph="save">アルバムに保存</button><button class="btn sm" data-ph="png">画像にする</button></div>
+    <div class="phwrap"><div class="phframe" id="phf">${photoSVG(PH)}</div>
+      <div class="phopts"><div><small>背景</small><div class="trpick">${PH_BG.map(b => `<button data-phbg="${b.id}" class="${PH.bg === b.id ? 'on' : ''}"><i>${`<svg viewBox="0 0 400 300">${b.s}</svg>`}</i>${b.n}</button>`).join('')}</div></div>
+        <div><small>顔</small><div class="seg sm">${[['happy', 'にっこり'], ['normal', 'ふつう']].map(([k, t]) => `<button data-phm="${k}" class="${PH.mood === k ? 'on' : ''}">${t}</button>`).join('')}</div></div>
+        <div><small>料理（3つまで）${made.length ? '・作ったことがある料理' : ''}</small><div class="trpick small">${pool.map(id => `<button data-phd="${id}" class="${PH.dishes.includes(id) ? 'on' : ''}"><i>${dishArt(id)}</i>${esc((anyDish(id) || {}).name || '')}</button>`).join('')}</div></div>
+        <div><small>ひとこと</small><input id="phcap" class="rkq" maxlength="16" placeholder="例：はじめての★3" value="${esc(PH.cap)}"></div></div></div>`;
+  show('photoscr');
+}
+function photoPng(svgStr, done){
+  const img = new Image(), url = URL.createObjectURL(new Blob([svgStr], {type:'image/svg+xml'}));
+  img.onload = () => { const cv = document.createElement('canvas'); cv.width = 1200; cv.height = 900; const x = cv.getContext('2d'); x.drawImage(img, 0, 0, 1200, 900); URL.revokeObjectURL(url); done(cv.toDataURL('image/png')); };
+  img.onerror = () => { URL.revokeObjectURL(url); done(null); };
+  img.src = url;
+}
+$('#photoscr').addEventListener('input', e => { if (e.target.id === 'phcap'){ PH.cap = e.target.value; $('#phf').innerHTML = photoSVG(PH); } });
+$('#photoscr').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; sfx('tap');
+  if (b.dataset.ph === 'back'){ renderTitle(); return; }
+  if (b.dataset.ph === 'save'){ albumAdd({k:'photo', p:Object.assign({}, PH), me:{color:ME.color, hat:ME.hat, skin:ME.skin, cloth:ME.cloth, acc:ME.acc, hold:ME.hold, pat:ME.pat}}); sfx('star'); toastMsg('アルバムに保存した'); return; }
+  if (b.dataset.ph === 'png'){ photoPng(photoSVG(PH), u => { if (!u){ toastMsg('画像にできなかった'); return; }
+    const o = overlay(`<h3>写真</h3><img class="phimg" src="${u}" alt="写真"><div class="lead small">画像を長押しで保存できる</div><div class="ov-btns"><a class="btn green" href="${u}" download="nakayoshi-kitchen.png">ダウンロード</a><button class="btn" data-pc="x">閉じる</button></div>`, 'phov');
+    o.onclick = ev => { if (ev.target.closest('[data-pc]')) closeOv(); }; }); return; }
+  if (b.dataset.phbg){ PH.bg = b.dataset.phbg; }
+  if (b.dataset.phm){ PH.mood = b.dataset.phm; }
+  if (b.dataset.phd){ const id = b.dataset.phd, i = PH.dishes.indexOf(id); if (i >= 0) PH.dishes.splice(i, 1); else if (PH.dishes.length < 3) PH.dishes.push(id); else { toastMsg('3つまで'); return; } }
+  const y = $('#photoscr .phopts') ? $('#photoscr .phopts').scrollTop : 0; renderPhoto(); const o = $('#photoscr .phopts'); if (o) o.scrollTop = y;
+});
+
+/* ---------- クリエイティブ：なんでも自由に料理を作る ---------- */
+const PLATES = {
+  plate:{n:'お皿', s:'<ellipse cx="200" cy="170" rx="180" ry="80" fill="#e9eef5" stroke="#4a3428" stroke-width="4"/><ellipse cx="200" cy="165" rx="140" ry="58" fill="#fff"/>'},
+  bowl:{n:'どんぶり', s:'<path d="M30 120 h340 c0 80 -70 130 -170 130 c-100 0 -170 -50 -170 -130z" fill="#3a2a22" stroke="#4a3428" stroke-width="4"/><ellipse cx="200" cy="120" rx="170" ry="44" fill="#fffdf6" stroke="#4a3428" stroke-width="4"/>'},
+  board:{n:'木の板', s:'<rect x="20" y="80" width="360" height="150" rx="20" fill="#d9a26a" stroke="#4a3428" stroke-width="4"/><path d="M40 120 h320 M40 170 h320" stroke="#b8814b" stroke-width="3"/>'},
+  tray:{n:'ざる', s:'<rect x="20" y="150" width="360" height="70" rx="12" fill="#2b2b33" stroke="#4a3428" stroke-width="4"/><ellipse cx="200" cy="155" rx="170" ry="50" fill="#e8d2a0" stroke="#4a3428" stroke-width="4"/>'},
+  glass:{n:'パフェグラス', s:'<path d="M110 40 h180 l-30 150 h-120z" fill="rgba(220,238,250,.6)" stroke="#4a3428" stroke-width="4"/><rect x="185" y="190" width="30" height="40" fill="#e9eef5" stroke="#4a3428" stroke-width="3"/><ellipse cx="200" cy="235" rx="60" ry="12" fill="#e9eef5" stroke="#4a3428" stroke-width="3"/>'}
+};
+const SAUCES = [['#6b3a22', 'チョコ'], ['#d9342b', 'ケチャップ'], ['#fffaf0', 'クリーム'], ['#f2b232', 'はちみつ'], ['#6b4420', 'たれ'], ['#4cc38a', '抹茶']];
+let CR = null;
+const crNew = () => ({plate:'plate', work:[], on:[], sauce:[], sc:SAUCES[0][0], name:'', tab:'all', q:'', mode:'move'});
+const CREATIONS = () => LSJ.get('nk:create', []);
+function crItemsHTML(){
+  const tabs = {all:ALLING, veg:G.veg, fruit:G.fruit, sea:G.sea, sweet:G.sweet};
+  const list = (tabs[CR.tab] || ALLING).filter(c => !CR.q || ING[c].name.includes(CR.q));
+  return list.map(c => `<button data-crt="${c}"><i>${A[ING[c].raw]()}</i>${esc(ING[c].name)}</button>`).join('') || '<span class="loading">見つからない</span>';
+}
+function crWorkHTML(){
+  return CR.work.length ? CR.work.map((w, i) => { const st = ALL_STEPS(w.c), next = st[w.s], done = w.s >= st.length;
+    return `<div class="crw ${done ? 'done' : ''}"><i class="crart" id="crw${i}">${artAt(w.c, w.s)}</i><b>${esc(ING[w.c].name)}</b>${done ? `<button class="btn sm green" data-crput="${i}">お皿へ</button>` : `<button class="btn sm" data-crdo="${i}" style="--rc:${roleOf(STEP_ROLE2[next]).color}"><span class="ic">${ROLE_ART[STEP_ROLE2[next]]()}</span>${STEP_JA2[next]}</button>`}<button class="x" data-crdel="${i}" aria-label="消す">×</button></div>`; }).join('') : '<div class="loading">左から材料を選ぶ</div>';
+}
+function crPlateSVG(cr = CR, edit = true){
+  return `<svg viewBox="0 0 400 260" class="crsvg" id="crsvg">${PLATES[cr.plate].s}${cr.on.map((o, i) => `<g class="cron" data-cron="${i}" transform="translate(${o.x - 32 * o.s} ${o.y - 32 * o.s}) scale(${o.s})">${svgInner(artAt(o.c, 99))}</g>`).join('')}
+    ${cr.sauce.map(p => `<polyline points="${p.pts.map(q => q.join(',')).join(' ')}" fill="none" stroke="${p.c}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}</svg>`;
+}
+function renderCreate(){
+  if (!CR) CR = crNew();
+  $('#createscr').innerHTML = `<div class="topbar"><button class="btn round" data-cr="back" aria-label="戻る"><span class="ic mono">${ICON.back()}</span></button><h2>クリエイティブ</h2><button class="btn sm" data-cr="note">つくった料理ノート ${CREATIONS().length}</button><button class="btn sm" data-cr="new">新しく作る</button></div>
+    <div class="crwrap">
+      <div class="crcol crpick"><input class="rkq" id="crq" placeholder="材料をさがす" value="${esc(CR.q)}"><div class="btabs gtabs">${[['all', 'すべて'], ['veg', '野菜'], ['fruit', 'くだもの'], ['sea', '海'], ['sweet', 'おかし']].map(([k, t]) => `<button data-crtab="${k}" class="${CR.tab === k ? 'on' : ''}">${t}</button>`).join('')}</div><div class="critems" id="cri">${crItemsHTML()}</div></div>
+      <div class="crcol crwork"><h4>作業台</h4><div id="crw">${crWorkHTML()}</div></div>
+      <div class="crcol crplate"><div class="crtools"><div class="seg sm">${Object.entries(PLATES).map(([k, p]) => `<button data-crpl="${k}" class="${CR.plate === k ? 'on' : ''}">${p.n}</button>`).join('')}</div>
+        <div class="seg sm"><button data-crmode="move" class="${CR.mode === 'move' ? 'on' : ''}">動かす</button><button data-crmode="sauce" class="${CR.mode === 'sauce' ? 'on' : ''}">ソースでかく</button><button data-crmode="big">大きく</button><button data-crmode="small">小さく</button><button data-crmode="undo">ひとつ戻す</button></div>
+        ${CR.mode === 'sauce' ? `<div class="sauces">${SAUCES.map(([c, t]) => `<button data-crsc="${c}" class="${CR.sc === c ? 'on' : ''}" style="--sc:${c}">${t}</button>`).join('')}</div>` : ''}</div>
+        <div class="crcanvas" id="crc">${crPlateSVG()}</div>
+        <div class="crsave"><input class="rkq" id="crname" maxlength="12" placeholder="料理の名前" value="${esc(CR.name)}"><button class="btn green" data-cr="save" ${CR.on.length ? '' : 'disabled'}>完成</button></div></div></div>`;
+  show('createscr');
+}
+const crRefresh = () => { $('#crw').innerHTML = crWorkHTML(); $('#crc').innerHTML = crPlateSVG(); const s = $('#createscr [data-cr="save"]'); if (s) s.disabled = !CR.on.length; };
+$('#createscr').addEventListener('input', e => { if (e.target.id === 'crq'){ CR.q = e.target.value; $('#cri').innerHTML = crItemsHTML(); } if (e.target.id === 'crname') CR.name = e.target.value; });
+$('#createscr').addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.cr === 'back'){ sfx('tap'); renderTitle(); return; }
+  if (b.dataset.cr === 'new'){ sfx('tap'); if (CR.on.length && !(await ask('今の料理をやめて新しく作る？', '新しく'))) return; CR = crNew(); renderCreate(); return; }
+  if (b.dataset.cr === 'note'){ sfx('tap'); renderNote(); return; }
+  if (b.dataset.crtab){ sfx('tap'); CR.tab = b.dataset.crtab; $$('#createscr [data-crtab]').forEach(x => x.classList.toggle('on', x === b)); $('#cri').innerHTML = crItemsHTML(); return; }
+  if (b.dataset.crt){ if (CR.work.length >= 8){ toastMsg('作業台は8つまで'); return; } CR.work.push({c:b.dataset.crt, s:0}); sfx('take'); crRefresh(); return; }
+  if (b.dataset.crdo){ const w = CR.work[+b.dataset.crdo], k = ALL_STEPS(w.c)[w.s]; w.s++; sfx(k === 'cut' ? 'cut' : k === 'cook' ? 'cooked' : k === 'mix' ? 'chop' : 'plate'); crRefresh(); const a = $('#crw' + b.dataset.crdo); if (a){ a.classList.remove('pp'); void a.offsetWidth; a.classList.add('pp'); } return; }
+  if (b.dataset.crdel){ CR.work.splice(+b.dataset.crdel, 1); sfx('trash'); crRefresh(); return; }
+  if (b.dataset.crput){ const w = CR.work.splice(+b.dataset.crput, 1)[0], n = CR.on.length; CR.on.push({c:w.c, x:140 + (n % 4) * 40, y:120 + Math.floor(n / 4) * 30 + (n % 2) * 12, s:1.4}); sfx('plate'); crRefresh(); return; }
+  if (b.dataset.crpl){ sfx('tap'); CR.plate = b.dataset.crpl; renderCreate(); return; }
+  if (b.dataset.crsc){ sfx('tap'); CR.sc = b.dataset.crsc; renderCreate(); return; }
+  if (b.dataset.crmode){ sfx('tap'); const m = b.dataset.crmode;
+    if (m === 'big' || m === 'small'){ const o = CR.on[CR.sel != null ? CR.sel : CR.on.length - 1]; if (o){ o.s = Math.max(.6, Math.min(3, o.s * (m === 'big' ? 1.2 : .83))); crRefresh(); } else toastMsg('お皿に材料をのせてね'); return; }
+    if (m === 'undo'){ if (CR.sauce.length && (CR.mode === 'sauce' || !CR.on.length)) CR.sauce.pop(); else if (CR.on.length){ const o = CR.on.pop(); CR.work.push({c:o.c, s:99}); } crRefresh(); return; }
+    CR.mode = m; renderCreate(); return; }
+  if (b.dataset.cr === 'save'){
+    if (!CR.on.length) return;
+    const name = (CR.name || '').trim() || `${ING[CR.on[0].c].name}の${PLATES[CR.plate].n}`;
+    const list = CREATIONS(); const rec = {id:'cr' + Date.now().toString(36), name:name.slice(0, 12), plate:CR.plate, on:CR.on.map(o => ({c:o.c, x:Math.round(o.x), y:Math.round(o.y), s:Math.round(o.s * 100) / 100})), sauce:CR.sauce.map(p => ({c:p.c, pts:p.pts.filter((_, i) => i % 2 === 0).map(q => q.map(Math.round))})), at:Date.now()};
+    list.unshift(rec); LSJ.set('nk:create', list.slice(0, 40)); sfx('clear'); CR = crNew(); showRecipeOf(rec); }
+});
+/* お皿の上：ドラッグで動かす・ソースでかく */
+let CRD = null;
+const crPt = e => { const s = $('#crsvg'), r = s.getBoundingClientRect(), k = 400 / r.width; return [(e.clientX - r.left) * k, (e.clientY - r.top) * (260 / r.height)]; };
+$('#createscr').addEventListener('pointerdown', e => {
+  if (!e.target.closest('#crsvg')) return; e.preventDefault();
+  const p = crPt(e);
+  if (CR.mode === 'sauce'){ CRD = {k:'s', path:{c:CR.sc, pts:[p]}}; CR.sauce.push(CRD.path); return; }
+  const g = e.target.closest('[data-cron]'); if (!g) return;
+  const i = +g.dataset.cron; CR.sel = i; CRD = {k:'m', i, dx:CR.on[i].x - p[0], dy:CR.on[i].y - p[1]};
+});
+window.addEventListener('pointermove', e => {
+  if (!CRD || curScreen !== 'createscr') return; const p = crPt(e);
+  if (CRD.k === 's'){ CRD.path.pts.push(p.map(v => Math.round(v))); }
+  else { const o = CR.on[CRD.i]; o.x = Math.max(10, Math.min(390, p[0] + CRD.dx)); o.y = Math.max(10, Math.min(250, p[1] + CRD.dy)); }
+  $('#crc').innerHTML = crPlateSVG();
+});
+window.addEventListener('pointerup', () => { if (CRD){ if (CRD.k === 's' && CRD.path.pts.length < 2) CR.sauce.pop(); CRD = null; } });
+/* レシピ（自動で作る） */
+function recipeText(rec){
+  const cs = [...new Set(rec.on.map(o => o.c))], lines = [];
+  const TE = {measure:'計って', cut:'切って', cook:'焼いて', mix:'混ぜて'};
+  cs.forEach(c => { const st = ALL_STEPS(c); lines.push(st.length ? `${ING[c].name}を${st.map(k => TE[k]).join('、')}おく。` : `${ING[c].name}を用意する。`); });
+  lines.push(`${PLATES[rec.plate].n}に、きれいに盛りつける。`);
+  if (rec.sauce.length) lines.push(`ソースで${rec.sauce.length}本、かざりをかく。`);
+  lines.push('できあがり。');
+  return {cs, lines};
+}
+function showRecipeOf(rec){
+  const {cs, lines} = recipeText(rec);
+  const shops = SHOPS.filter(s => cs.length >= 2 && cs.length <= 4 && cs.every(c => s.ings.includes(c)));
+  const o = overlay(`<h3>${esc(rec.name)}</h3><div class="crview">${crPlateSVG(rec, false)}</div>
+    <div class="rcbox"><h4>材料</h4><ul>${cs.map(c => `<li><i>${A[ING[c].raw]()}</i>${esc(ING[c].name)}${amountOf(c) ? `<em>${amountOf(c)}</em>` : ''}</li>`).join('')}</ul>
+    <h4>作り方</h4><ol>${lines.map(l => `<li>${esc(l)}</li>`).join('')}</ol></div>
+    <div class="ov-btns">${shops.length ? `<button class="btn" data-rv="orig" data-sid="${shops[0].id}">${esc(shops[0].name)}のオリジナルメニューに出す</button>` : ''}<button class="btn" data-rv="photo">アルバムに入れる</button><button class="btn green" data-rv="x">閉じる</button></div>`, 'rcov');
+  o.onclick = e => { const b = e.target.closest('[data-rv]'); if (!b) return; sfx('tap');
+    if (b.dataset.rv === 'orig'){ const all = ORIG(), l = all[b.dataset.sid] = all[b.dataset.sid] || []; if (l.length >= 5){ toastMsg('オリジナルは5つまで'); return; } const d = {id:'o_' + PID.slice(1, 6) + Date.now().toString(36).slice(-5), name:rec.name.slice(0, 10), comps:cs}; l.push(d); LSJ.set('nk:orig', all); origRegister([d]); toastMsg('お店に出した'); b.disabled = true; return; }
+    if (b.dataset.rv === 'photo'){ albumAdd({k:'create', rec}); toastMsg('アルバムに入れた'); b.disabled = true; return; }
+    closeOv(); if (curScreen === 'createscr') renderCreate(); };
+}
+function renderNote(){
+  const list = CREATIONS();
+  const o = overlay(`<h3>つくった料理ノート</h3><div class="crnote">${list.length ? list.map((r, i) => `<button class="crn" data-crn="${i}"><i>${crPlateSVG(r, false)}</i><b>${esc(r.name)}</b><small>${new Date(r.at).getMonth() + 1}/${new Date(r.at).getDate()}</small></button>`).join('') : '<div class="loading">まだない</div>'}</div><div class="ov-btns"><button class="btn" data-crnx="1">閉じる</button></div>`, 'rcov');
+  o.onclick = async e => { const b = e.target.closest('button'); if (!b) return; sfx('tap'); if (b.dataset.crnx){ closeOv(); return; } if (b.dataset.crn != null){ showRecipeOf(list[+b.dataset.crn]); } };
+}
+
+/* ---------- アルバムに写真・作った料理も ---------- */
+const _renderAlbum19 = renderAlbum;
+renderAlbum = function(){
+  const all = ALBUM(), keep = all;
+  _renderAlbum19();
+  /* 写真・作った料理のカードを描き直す */
+  $$('#albumscr .photo').forEach((card, i) => {
+    const x = keep[i]; if (!x || (x.k !== 'photo' && x.k !== 'create')) return;
+    const d = new Date(x.at);
+    card.className = 'photo pic2';
+    card.innerHTML = `<div class="pic">${x.k === 'photo' ? photoSVG(x.p, x.me || ME) : crPlateSVG(x.rec, false)}</div><b>${x.k === 'photo' ? esc(x.p.cap || '記念撮影') : esc(x.rec.name)}</b><small>${d.getMonth() + 1}/${d.getDate()}・${x.k === 'photo' ? '記念撮影' : '作った料理'}</small><button class="del" data-aldel="${i}" aria-label="消す">×</button>`;
+  });
+};
+
+/* ---------- タイトルにボタン ---------- */
+const _renderTitle19 = renderTitle;
+renderTitle = function(){
+  _renderTitle19();
+  const tb = $('#title .tbtns'); if (!tb || $('[data-x="create"]', tb)) return;
+  tb.append(elm(`<button class="btn hot" data-x="create"><span class="ic">${ROLE_ART.mazeru()}</span>クリエイティブ</button>`), elm(`<button class="btn" data-x="recipes"><span class="ic">${ROLE_ART.recipe()}</span>レシピ一覧</button>`), elm(`<button class="btn" data-x="photo"><span class="ic">${ICON.star()}</span>記念撮影</button>`));
+};
+$('#title').addEventListener('click', e => { const b = e.target.closest('[data-x="create"],[data-x="recipes"],[data-x="photo"]'); if (!b) return; sfx('tap'); if (b.dataset.x === 'create') renderCreate(); if (b.dataset.x === 'recipes') renderRecipes(); if (b.dataset.x === 'photo') renderPhoto(); });
 if (curScreen === 'title') renderTitle();
 
 </script>
