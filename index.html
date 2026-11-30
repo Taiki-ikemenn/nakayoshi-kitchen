@@ -1458,6 +1458,25 @@ body.s-reduce-motion #seasonBox b{display:none}
 .crnote{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;max-height:60vh;overflow-y:auto;width:100%}
 .crn{display:flex;flex-direction:column;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:6px}
 .crn i{width:100%;display:block}.crn i svg{width:100%;height:auto;display:block}.crn small{color:var(--sub)}
+/* ---------- ヘルプ・コインラッシュ ---------- */
+.hpwrap{flex:1;min-height:0;overflow-y:auto;padding:4px max(3vw,14px) 40px;max-width:860px;margin:0 auto;width:100%;display:flex;flex-direction:column;gap:10px}
+.hptoc{display:flex;flex-wrap:wrap;gap:6px}.hptoc button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700}
+.hpsec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px;scroll-margin-top:10px}
+.hpsec h3{margin:0 0 4px;font-size:17px}.hpsec p{margin:0;font-size:15px;line-height:1.8}.hpsec mark{background:#ffe59a;border-radius:4px;padding:0 2px}
+.rushrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px auto 0}
+.rushbtn{background:linear-gradient(135deg,#ffd34d,#e0913a);color:#4a3428;border-color:#e0913a}
+.rushbtn small,.helpbtn small{display:block;font-size:11px;font-weight:700;opacity:.8}
+.rushbtn,.helpbtn{flex-direction:column;gap:0;min-width:180px}
+.rutop{display:flex;align-items:center;justify-content:center;gap:14px;margin:4px 0 8px}
+.rusc{display:inline-flex;align-items:center;gap:6px;font-size:40px;font-weight:900}.rusc i{width:40px;height:40px;display:block}.rusc i svg{width:100%;height:100%;display:block}
+.ruc{font-size:18px;font-weight:900;color:#e2456f;min-width:100px}.ru2{font-style:normal;font-size:12px;font-weight:900;color:#fff;background:#e2456f;border-radius:999px;padding:2px 10px}
+.rufield{position:relative;flex:1;min-height:0;margin:0 max(3vw,14px) 14px;border-radius:22px;background:radial-gradient(circle at 50% 40%,#fff8e6,#f5e2bf);border:1px solid var(--line);overflow:hidden;touch-action:none}
+.rufield.fever{background:radial-gradient(circle at 50% 40%,#fff0f6,#ffd0e0);box-shadow:inset 0 0 0 4px #ff9db0}
+.rucoin{position:absolute;width:clamp(56px,9vw,84px);height:clamp(56px,9vw,84px);border:none;background:none;padding:0;animation:rupop .18s ease-out}
+.rucoin svg{width:100%;height:100%;display:block}.rucoin .burnt{display:block;width:100%;height:100%}
+.rucoin.rb{animation:rupop .18s ease-out,rbspin 1s linear infinite}
+@keyframes rupop{from{transform:scale(0)}}@keyframes rbspin{50%{transform:scale(1.12)}}
+.rupop{position:absolute;font-size:22px;font-weight:900;color:#e0913a;pointer-events:none;animation:wfl .7s ease-out forwards}.rupop.bad{color:var(--bad)}
 
 </style>
 </head>
@@ -1492,6 +1511,8 @@ body.s-reduce-motion #seasonBox b{display:none}
 <section class="screen" id="recipescr"></section>
 <section class="screen" id="photoscr"></section>
 <section class="screen" id="createscr"></section>
+<section class="screen" id="helpscr"></section>
+<section class="screen" id="rushscr"></section>
 <!-- プレイ -->
 <section class="screen" id="play">
   <div class="hud" id="hud"></div>
@@ -7848,7 +7869,7 @@ $('#rank').addEventListener('click', e => {
 /* =====================================================================
    バージョンと再読み込み（タイトルのメニューの下）
    ===================================================================== */
-const APP_VER = '3.25.0';
+const APP_VER = '3.26.0';
 function hardReload(){
   sfx('tap');
   /* 古い保存を使わず、いちばん新しいものを読みこむ */
@@ -8333,6 +8354,111 @@ renderTitle = function(){
   tb.append(elm(`<button class="btn hot" data-x="create"><span class="ic">${ROLE_ART.mazeru()}</span>クリエイティブ</button>`), elm(`<button class="btn" data-x="recipes"><span class="ic">${ROLE_ART.recipe()}</span>レシピ一覧</button>`), elm(`<button class="btn" data-x="photo"><span class="ic">${ICON.star()}</span>記念撮影</button>`));
 };
 $('#title').addEventListener('click', e => { const b = e.target.closest('[data-x="create"],[data-x="recipes"],[data-x="photo"]'); if (!b) return; sfx('tap'); if (b.dataset.x === 'create') renderCreate(); if (b.dataset.x === 'recipes') renderRecipes(); if (b.dataset.x === 'photo') renderPhoto(); });
+if (curScreen === 'title') renderTitle();
+
+/* =====================================================================
+   ヘルプ（ゼロからぜんぶ）と、コインラッシュ（20秒でコインをかせぐ）
+   ===================================================================== */
+const HELP = [
+  ['はじめに', 'なかよしキッチンは、1〜4人で力を合わせて、お客さんに料理を作って渡すゲーム。係を分けて、材料を出す・計る・切る・混ぜる・焼く・盛りつけて渡す・飾る・お皿を洗う・お会計をする。全員でお客を笑顔にすると、コインと★がもらえる。'],
+  ['遊びはじめる', 'タイトルの「ひとりで」は全部の係を1人で（NPCに任せることもできる）。「みんなで」は1人が「部屋を作る」、ほかの人は4けたの合言葉かQRコードで「部屋に入る」。部屋では係を選んで、ホストが「開始」を押す。'],
+  ['ステージの流れ', '最初にメニューと作り方が出る。お客が来たら、注文の料理を作って渡す。待てる時間（緑のバー）がなくなるとお客は帰ってしまう。全員のお客が終わると結果。笑顔の割合で★1〜3。次のステージに進むほど、メニュー・お客・係が増える。'],
+  ['材料係', '箱を「送り口」へドラッグ。数字が出ている箱が、今いる材料。待ちがいっぱいの材料は出せない。'],
+  ['計る係（ステージ4から）', '粉・液体・調味料・めん・ごはん・生地などを計る。はかりは数字が目標くらいで指を離す（ちょうどいいと数字が緑）。計量カップは緑の帯まで注ぐ。計量スプーンは「大さじ・小さじ」の正しい方をタップかボウルへドラッグ。同じ材料が待っていたら、1回でまとめて計れる。'],
+  ['切る係', 'まな板を連打。速くたたくとコンボ。'],
+  ['混ぜる係（ステージ3から）', 'ボウルの上を指でぐるぐる回す。'],
+  ['焼く係', '待っている材料を空いているコンロ（オーブン）へドラッグ。焼けたら長押しで取り出す。放っておくと焦げる（焦げたら捨てるしかない）。'],
+  ['渡す係', 'できた材料をお皿へドラッグ。料理がそろったら、お客へドラッグして渡す。リクエストの札（「〇〇抜き」「〇〇大盛り」）があるお客は、その通りに。'],
+  ['飾る係（ステージ7から）', 'できた料理を、大きい丸から点を順になぞって飾る。きれいだとコインが増える。'],
+  ['洗う係（ステージ5から）', '汚れたお皿を左右にゴシゴシ。きれいなお皿がないと盛りつけられない。'],
+  ['レジ係（ステージ6から）', '料理を渡したお客がお会計に並ぶ。現金なら「払ったお金−合計」のお釣りを数字で入力（画面の数字・端末のキーボード・電卓が使える）。カードなら4けたの番号を入力。お会計が終わるとコインが入る。'],
+  ['お客さん', '急ぎ（待てる時間が短い・コイン1.5倍）、ラッシュ（続けて来る）、団体（3人いっしょ）、コース料理（3品を順番に）、リクエスト（抜き・大盛り、+10コイン）、予約（決まった時間に来る。先に準備しておくとボーナス）。'],
+  ['天気と時間帯', '晴れはお客多め、雨と雪はお客少なめでのんびり。お昼と夕方はラッシュ、夜はコイン1割増し、おやつの時間は甘いものが人気。'],
+  ['お店とメニュー', 'お店は13店。3日ごとに次のお店に変わる（「カレンダー」で確認）。メニューはお店ごとに30品以上。看板メニュー（部屋で決める）はよく注文されて、コインが2割増し。季節のイベント中は季節メニューも出る。'],
+  ['部屋の設定', 'やさしい・ふつう、お客の人数（5人・時間で・全部）、モード（ゆっくり・1人ずつ・待ち時間なし・団体なし）、使う係（ON・OFF）、NPCに任せる係、看板メニュー、対戦。ホストが決める。'],
+  ['NPCにおまかせ', '部屋の「NPCに任せる」で係ごとに人かNPCかを選ぶ。やりたい係だけ自分でやれる。NPCの速さは設定で変えられる。'],
+  ['コインと強化', 'ステージ・ミニゲーム・ミッションなどでコインがたまる。「強化」で焼き場・まな板・ボウル・計る台・包丁・強火・タイマー・お皿・椅子・送り口・絞り袋・スポンジ・はかり・レジ・チップ箱・貯金箱などを買える。自分で買った強化は、みんなで遊ぶときも効く。'],
+  ['着せ替え', '★を集めると帽子と服が増える（それぞれ150種類）。エプロンの色・肌の色・名前も変えられる。'],
+  ['コインのお店', 'アクセサリー・持ち物・エフェクト（料理を渡したときの演出）をコインで買って、つけられる。'],
+  ['ガチャとトレード', '50コインで1回（500で10回）。エプロンの柄が44種類（ノーマル・レア・スーパーレア・でんせつ）。柄はつける・売る・トレードできる。トレードは、いつものメンバーかトレードコードを選んで「あげる」か「交換」。届いたトレードは「もらう・交換する・ことわる」。1時間遊ぶごとにガチャ無料券ももらえる。'],
+  ['ミニゲーム', '100こ。タッチ・記憶・クイズ・計算・料理・さがすのジャンルと検索で探せる。最高記録で★が最大3つ。ゲームごとにランキングがある（10秒ごとに更新）。'],
+  ['コインラッシュ', '20秒でコインをタッチして集める。金・にじ色のコインは高い。焦げたものはさわると減る。続けてタッチするとコンボで2倍・3倍。その日はじめての1回は2倍。6回目からは半分になる。'],
+  ['毎日のごほうび', 'ログインボーナス（7日目に★1）、今日のミッション（3つ、全部で★1）、スタンプ（1日1回、7つでおまけ）、プレイ時間ボーナス（15分ごとにコイン、1時間ごとにガチャ無料券）、帰ってきたらごほうび（いない間もお店がかせぐ）。'],
+  ['集める', '図鑑（作った料理）、称号（いろいろな記録）、アルバム（飾った料理・大成功・記念撮影・作った料理）、成績グラフ（コイン・笑顔・ステージ数）。'],
+  ['作る', 'オリジナルメニュー（材料を選んでお店に出す）、クリエイティブ（どの材料でも自由に作って盛りつけ、レシピが自動でできる）、レシピ一覧（全部の料理の作り方）、記念撮影。'],
+  ['みんなと', 'ひとこと（吹き出しボタン、自由に入力も）、みんなのお店（ひとりで遊んでいる人を見る・幽霊で手伝う。見ているとコイン2倍）、いつものメンバー（招待）、今週のランキング、対戦（2つの部屋で同じステージを同時に）。'],
+  ['内装とペット', '内装でお店の壁・看板・飾りを変えられる。看板ペットは遊ぶほど育って、コインが少し増える。'],
+  ['練習モード', '1つの係だけ自分でやって、ほかはNPC。お客は帰らない。記録には残らない。'],
+  ['設定', 'タイトルの「設定」。音、見た目（暗い画面・文字を大きく・左手モード）、プレイ中の表示、そうさ、お店のルール（焦げる・リクエスト・天気・NPCの速さなど）、そのほか。50こ。'],
+  ['スクリーンタイムとおやすみタイマー', 'タイトルの「スクリーンタイム」で遊んだ時間を見られる。おやすみタイマーで「今から○分」「1日○分まで」を決めると、時間になったら知らせる。おうちの人の長押しでしか閉じられないようにもできる。'],
+  ['こまったとき', '画面が変わらない・新しくならない → タイトルの下の「再読み込み」。上に「通信待ち」→ ホストの通信を待っている（ホストが抜けると、ほかの人が引きつぐ）。ランキングや対戦はインターネットが必要。コインや記録は、この端末に保存されている。バージョンはタイトルのいちばん下に出ている。']
+];
+function renderHelp(q = ''){
+  const list = HELP.map(([t, b], i) => ({t, b, i})).filter(x => !q || (x.t + x.b).includes(q));
+  $('#helpscr').innerHTML = `<div class="topbar"><button class="btn round" data-hp="back" aria-label="戻る"><span class="ic mono">${ICON.back()}</span></button><h2>ヘルプ</h2><span class="starcount">v${typeof APP_VER !== 'undefined' ? APP_VER : ''}</span></div>
+    <div class="hpwrap"><input id="hpq" class="rkq" type="search" placeholder="さがす（例：レジ、ガチャ、焦げる）" value="${esc(q)}">
+      ${q ? '' : `<div class="hptoc">${HELP.map(([t], i) => `<button data-hpgo="${i}">${esc(t)}</button>`).join('')}</div>`}
+      <div class="hplist">${list.length ? list.map(x => `<section class="hpsec" id="hp${x.i}"><h3>${esc(x.t)}</h3><p>${q ? esc(x.b).split(esc(q)).join(`<mark>${esc(q)}</mark>`) : esc(x.b)}</p></section>`).join('') : '<div class="loading">見つからない</div>'}</div></div>`;
+  show('helpscr');
+}
+showHelp = function(){ renderHelp(); };
+$('#helpscr').addEventListener('input', e => { if (e.target.id === 'hpq'){ const v = e.target.value; renderHelp(v.trim()); const i = $('#hpq'); i.focus(); i.setSelectionRange(v.length, v.length); } });
+$('#helpscr').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; sfx('tap'); if (b.dataset.hp === 'back'){ renderTitle(); return; } if (b.dataset.hpgo){ const s = $('#hp' + b.dataset.hpgo); if (s) s.scrollIntoView({behavior:'smooth', block:'start'}); } });
+
+/* ---------- コインラッシュ ---------- */
+const RUSH_COIN = [{k:'c1', v:1, w:50, c:'#c9794a', life:1500}, {k:'c5', v:5, w:30, c:'#dfe4e9', life:1300}, {k:'c20', v:20, w:12, c:'#ffc53d', life:1050}, {k:'c50', v:50, w:3, c:'rainbow', life:850}, {k:'bad', v:-10, w:12, c:'', life:1400}];
+let RU = null;
+const rushCoinSVG = t => t.k === 'bad' ? `<span class="burnt">${A.patty_ready()}</span>` : svg(`${t.c === 'rainbow' ? '<defs><linearGradient id="rgb" x1="0" x2="1"><stop offset="0" stop-color="#ff6b81"/><stop offset=".33" stop-color="#ffd34d"/><stop offset=".66" stop-color="#4cc38a"/><stop offset="1" stop-color="#4fa3ff"/></linearGradient></defs>' : ''}<circle cx="32" cy="32" r="24" fill="${t.c === 'rainbow' ? 'url(#rgb)' : t.c}" ${L}/><circle cx="32" cy="32" r="17" fill="none" stroke="rgba(0,0,0,.2)" stroke-width="2"/><text x="32" y="${t.v >= 10 ? 39 : 40}" font-size="${t.v >= 10 ? 18 : 22}" font-weight="900" text-anchor="middle" fill="#4a3428">${t.v}</text>`);
+function startRush(){
+  const first = LSJ.get('nk:rushDay', '') !== dayKey();
+  RU = {score:0, combo:0, last:0, end:performance.now() + 20000, to:[], fever:0, first};
+  $('#rushscr').innerHTML = `<div class="topbar"><button class="btn round" data-ru="back" aria-label="戻る"><span class="ic mono">${ICON.back()}</span></button><h2>コインラッシュ</h2><span class="mg-time" id="ruT">20.0秒</span></div>
+    <div class="rutop"><span class="rusc"><i>${ICON.coin()}</i><b id="ruS">0</b></span><span class="ruc" id="ruC"></span>${first ? '<em class="ru2">今日はじめて：2倍</em>' : ''}</div>
+    <div class="rufield" id="ruF"></div>`;
+  show('rushscr'); sfx('start');
+  const field = $('#ruF');
+  const spawn = () => { if (!RU) return; const fev = performance.now() < RU.fever, tot = RUSH_COIN.reduce((a, t) => a + (fev && t.k === 'bad' ? 0 : t.w), 0); let r = Math.random() * tot, t = RUSH_COIN[0];
+    for (const x of RUSH_COIN){ const w = fev && x.k === 'bad' ? 0 : x.w; if (r < w){ t = x; break; } r -= w; }
+    const el = document.createElement('button'); el.className = 'rucoin' + (t.k === 'c50' ? ' rb' : ''); el.dataset.v = t.v; el.innerHTML = rushCoinSVG(t);
+    el.style.left = (4 + Math.random() * 84) + '%'; el.style.top = (4 + Math.random() * 80) + '%'; field.append(el);
+    const id = setTimeout(() => el.remove(), t.life * (fev ? .9 : 1)); RU.to.push(id);
+    RU.to.push(setTimeout(spawn, fev ? 110 : Math.max(220, 420 - RU.score / 4))); };
+  spawn();
+  RU.tick = setInterval(() => { if (!RU) return; const left = Math.max(0, (RU.end - performance.now()) / 1000); const t = $('#ruT'); if (t) t.textContent = left.toFixed(1) + '秒'; if (left <= 0) endRush(); }, 100);
+}
+function rushTap(el){
+  if (!RU) return; const v = +el.dataset.v, now = performance.now(); el.remove();
+  if (v < 0){ RU.combo = 0; RU.score = Math.max(0, RU.score + v); sfx('nope'); rushPop(el, `${v}`, true); }
+  else { RU.combo = now - RU.last < 800 ? RU.combo + 1 : 1; RU.last = now; const mul = RU.combo >= 10 ? 3 : RU.combo >= 5 ? 2 : 1; RU.score += v * mul; sfx(v >= 20 ? 'star' : 'pop'); rushPop(el, `+${v * mul}`);
+    if (v === 50){ RU.fever = now + 3000; banner('フィーバー', 'small'); } }
+  $('#ruS').textContent = RU.score; const c = $('#ruC'); c.textContent = RU.combo >= 2 ? `${RU.combo}コンボ${RU.combo >= 10 ? '・3倍' : RU.combo >= 5 ? '・2倍' : ''}` : '';
+  $('#ruF').classList.toggle('fever', now < RU.fever);
+}
+function rushPop(el, t, bad){ const f = elm(`<div class="rupop ${bad ? 'bad' : ''}">${t}</div>`); f.style.left = el.style.left; f.style.top = el.style.top; $('#ruF').append(f); setTimeout(() => f.remove(), 700); }
+function stopRush(){ if (!RU) return; RU.to.forEach(clearTimeout); clearInterval(RU.tick); }
+function endRush(){
+  const r = RU; stopRush(); RU = null; if (!r) return;
+  const rc = LSJ.get('nk:rushCnt', {d:'', n:0}); if (rc.d !== dayKey()){ rc.d = dayKey(); rc.n = 0; } rc.n++; LSJ.set('nk:rushCnt', rc);
+  const tired = rc.n > 5;
+  const pay = Math.round(r.score * (r.first ? 2 : 1) * (tired ? .5 : 1) * (1 + .2 * (UP().piggy || 0)));
+  WALLET.add(pay); LSJ.set('nk:rushDay', dayKey()); const best = LSJ.get('nk:rushBest', 0), isBest = r.score > best; if (isBest) LSJ.set('nk:rushBest', r.score);
+  dailyAdd({coins:0}); sfx('clear');
+  const o = overlay(`<h3>${r.score}コイン集めた</h3>${isBest ? '<div class="newrec">新記録</div>' : `<div class="lead">最高 ${best}</div>`}<div class="ptgain"><span><i>${ICON.coin()}</i>+${pay}</span></div>${r.first ? '<div class="lead small">今日はじめてなので2倍</div>' : ''}${tired ? '<div class="lead small">今日6回目から半分</div>' : ''}
+    <div class="ov-btns"><button class="btn" data-rr="x">おわる</button><button class="btn big green" data-rr="again">もう一度</button></div>`);
+  o.onclick = e => { const b = e.target.closest('[data-rr]'); if (!b) return; sfx('tap'); closeOv(); if (b.dataset.rr === 'again') startRush(); else renderTitle(); };
+}
+$('#rushscr').addEventListener('pointerdown', e => { const c = e.target.closest('.rucoin'); if (c){ e.preventDefault(); rushTap(c); } });
+$('#rushscr').addEventListener('click', e => { if (e.target.closest('[data-ru="back"]')){ sfx('tap'); stopRush(); RU = null; renderTitle(); } });
+
+/* ---------- タイトル ---------- */
+const _renderTitle20 = renderTitle;
+renderTitle = function(){
+  _renderTitle20();
+  const t = $('#title'); if (!t || $('.rushbtn', t)) return;
+  const first = LSJ.get('nk:rushDay', '') !== dayKey();
+  const btns = $('.title-btns', t); if (btns) btns.after(elm(`<div class="rushrow"><button class="btn big rushbtn" data-x="rush"><span class="ic">${ICON.coin()}</span>コインラッシュ<small>20秒でかせぐ${first ? '・今日は2倍' : ''}</small></button><button class="btn big helpbtn" data-x="help2"><span class="ic">${ICON.check ? ICON.check() : ICON.star()}</span>ヘルプ<small>ぜんぶの説明</small></button></div>`));
+};
+$('#title').addEventListener('click', e => { const b = e.target.closest('[data-x="rush"],[data-x="help2"]'); if (!b) return; sfx('tap'); if (b.dataset.x === 'rush') startRush(); else renderHelp(); });
 if (curScreen === 'title') renderTitle();
 
 </script>
