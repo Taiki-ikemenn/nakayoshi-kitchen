@@ -1507,6 +1507,74 @@ body.s-reduce-motion #seasonBox b{display:none}
 .spdcus{grid-column:1/-1;display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:2px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--card2)}
 .spdcus label{display:flex;align-items:center;gap:4px;font-weight:700;font-size:13px}
 .spdcus input{width:80px;font-size:18px;font-weight:800;text-align:center;border:1px solid var(--line);border-radius:8px;padding:4px}
+/* ---------- 連打チャレンジ ---------- */
+.rdbtn{background:linear-gradient(135deg,#ff9db0,#e2456f);color:#fff;border-color:#e2456f}
+.rdN{font-size:16px;font-weight:900;color:var(--sub)}
+.rdField{position:relative;flex:1;min-height:0;margin:0 max(3vw,14px) 14px;border-radius:22px;background:radial-gradient(circle at 50% 40%,#fff8e6,#f0d7aa);border:1px solid var(--line);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+.rdField.fever{background:radial-gradient(circle at 50% 40%,#fff0f6,#ffc9da);box-shadow:inset 0 0 0 4px #ff9db0}
+.rdField.shake{animation:rdshake .12s}@keyframes rdshake{30%{transform:translate(2px,-1px)}60%{transform:translate(-2px,1px)}}
+.rdBoard{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:min(70vw,420px);aspect-ratio:1.5;border-radius:24px;background:#e3b57a;border:4px solid #4a3428;box-shadow:inset 0 -10px 0 #c99558;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.rdIng{position:relative;width:58%;aspect-ratio:1;animation:rdin .2s ease-out}.rdIng i,.rdIng i svg{display:block;width:100%;height:100%}
+.rdIng.gold{filter:drop-shadow(0 0 10px #ffd34d)}
+.rdIng.hit{animation:rdhit .1s}@keyframes rdhit{50%{transform:scale(.92) rotate(-3deg)}}
+.rdIng.fly{animation:rdfly .2s ease-in forwards}@keyframes rdfly{to{transform:translate(160%,40%) scale(.3);opacity:0}}
+@keyframes rdin{from{transform:translateX(-140%) rotate(-40deg);opacity:0}}
+.rdCuts{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.cutln{filter:drop-shadow(0 0 2px rgba(0,0,0,.35));animation:cutin .12s ease-out}@keyframes cutin{from{stroke-dasharray:0 200}to{stroke-dasharray:200 0}}
+.rdName{font-weight:900;font-size:16px;color:#4a3428;margin-top:4px}.rdName em{font-style:normal;font-size:11px;background:#ffd34d;border-radius:999px;padding:1px 8px;margin-left:6px}
+.rdHp{width:60%;height:8px;border-radius:4px;background:rgba(74,52,40,.25);overflow:hidden;margin-top:4px}.rdHp em{display:block;height:100%;background:#e2456f;transition:width .08s}
+.rdKnife{position:absolute;right:12%;top:12%;width:90px;height:90px;transform-origin:80% 80%;transform:rotate(20deg);pointer-events:none}.rdKnife svg{width:100%;height:100%}
+.rdKnife.chop{animation:rdchop .12s}@keyframes rdchop{50%{transform:rotate(-25deg) translate(-30px,30px)}}
+.rdBowl{position:absolute;right:6%;bottom:6%;width:90px;height:90px;pointer-events:none}.rdBowl svg{width:100%;height:100%}.rdBowl.got{animation:rdgot .3s}@keyframes rdgot{40%{transform:scale(1.2)}}
+.rdTap{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:12px;font-weight:700;color:var(--sub);pointer-events:none}
+.rdBit{position:absolute;width:8px;height:8px;border-radius:50%;pointer-events:none;border:1.5px solid rgba(74,52,40,.5);animation:rdbit .6s ease-out forwards}@keyframes rdbit{to{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0}}
+.rupop.big{font-size:30px;color:#e2456f}
+/* ---------- アップデートのログ ---------- */
+.uplog{max-height:60vh;overflow-y:auto;display:flex;flex-direction:column;gap:8px;text-align:left}
+.upl{border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--card2)}.upl.new{border-color:#4cc38a;background:#f0fbf5}
+.uplh{display:flex;align-items:center;gap:8px}.uplh small{color:var(--sub)}.uplh em{font-style:normal;font-size:11px;color:#fff;background:#4cc38a;border-radius:999px;padding:1px 8px}
+.upl ul,.newver{margin:4px 0 0;padding-left:20px;font-size:13px;line-height:1.7;text-align:left}
+/* ---------- 運営 ---------- */
+.offi{display:inline-flex;align-items:center;margin-left:4px;padding:1px 6px;border-radius:999px;background:linear-gradient(135deg,#4fa3ff,#2a6fd6);color:#fff;font-size:10px;font-weight:900;line-height:1.5;white-space:nowrap;vertical-align:middle;letter-spacing:0}
+.admbtn{background:#2a6fd6;color:#fff;border-color:#2a6fd6}
+.admpin{font-size:22px;text-align:center;letter-spacing:6px;margin:6px auto;display:block;max-width:240px}
+.admwrap{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:10px;padding:4px max(2vw,10px) 12px}
+.admcol{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+.admlist{display:flex;flex-direction:column;gap:4px}
+.admu{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;text-align:left;border:1px solid var(--line);background:var(--card2);border-radius:10px;padding:6px 10px}
+.admu.on{border-color:#2a6fd6;box-shadow:0 0 0 2px #2a6fd6 inset}.admu.ban{opacity:.7}
+.admu b{font-size:14px}.admu small{width:100%;font-size:11px;color:var(--sub)}.admu em{font-style:normal;font-size:10px;background:#eadfcf;border-radius:999px;padding:0 6px}
+.bn{color:#fff!important;background:var(--bad)!important;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:800}
+.admbox{display:flex;flex-direction:column;gap:6px}.admbox h3{margin:0;display:flex;align-items:center;gap:4px}.admbox h4{margin:8px 0 0;font-size:13px;color:var(--sub)}
+.admrow{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.admrow input,.admbox textarea{flex:1;min-width:120px;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff}
+.admbox textarea{min-height:80px;resize:vertical}
+.btn.red{background:var(--bad);color:#fff;border-color:var(--bad)}
+.cmdl{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:13px}.cmdl code{display:inline-block;min-width:70px;font-weight:900;background:#2b2520;color:#fff;border-radius:6px;padding:1px 6px;margin-right:6px}
+.admnote{position:fixed;right:12px;top:12px;z-index:9000;display:flex;flex-direction:column;gap:8px;max-width:min(360px,90vw)}
+.admn{background:#fff;border:2px solid #2a6fd6;border-radius:14px;padding:8px 12px;box-shadow:0 8px 24px rgba(0,0,0,.2);animation:rupop .2s ease-out}
+.admh{display:flex;align-items:center;gap:6px}.admh b{flex:1}.admh button{border:none;background:none;font-size:18px;color:var(--sub)}.admn p{margin:4px 0 0;font-size:14px;line-height:1.6;white-space:pre-wrap}
+.banscr{position:fixed;inset:0;z-index:9999;background:rgba(40,30,25,.92);display:flex;align-items:center;justify-content:center;padding:20px}
+.bancard{background:#fff;border-radius:20px;padding:24px;max-width:420px;text-align:center}.bancard h3{margin:10px 0}.bancard p{line-height:1.7}
+@media (max-width:820px){ .admwrap{grid-template-columns:1fr;overflow-y:auto} .admcol{min-height:260px} }
+/* ---------- お客として注文・デリバリー ---------- */
+.gorder{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:8px;background:#fff;border:2px solid #4cc38a;border-radius:999px;padding:4px 14px 4px 4px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.gorder:has(> button){background:none;border:none;box-shadow:none;padding:0}
+.gorder i{width:44px;height:44px;display:block}.gorder i svg{width:100%;height:100%}.gorder span{display:flex;flex-direction:column;font-size:12px;font-weight:700}.gorder b{color:#2f9e6a}
+.gogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;max-height:56vh;overflow-y:auto}
+.gogrid button{display:flex;flex-direction:column;align-items:center;gap:2px;border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:6px;font-size:11px}.gogrid i{width:56px;height:56px;display:block}.gogrid i svg{width:100%;height:100%}
+.order .gtag{position:absolute;left:4px;top:4px;max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:#4cc38a;color:#fff;font-size:10px;font-weight:800;border-radius:999px;padding:0 6px;z-index:2}
+.order .dvtag{position:absolute;right:4px;bottom:4px;background:#e2456f;color:#fff;font-size:10px;font-weight:800;border-radius:999px;padding:0 6px;z-index:2}
+.order.ride .pat,.order.ride .hearts{visibility:hidden}
+.rideov{position:absolute;inset:0;border-radius:inherit;background:rgba(255,240,246,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:3;font-size:12px;color:#e2456f}
+.rideov i{width:46px;height:46px;display:block;animation:dvgo .5s ease-in-out infinite alternate}.rideov i svg{width:100%;height:100%}@keyframes dvgo{to{transform:translateX(6px)}}
+.dvhud{display:inline-flex;gap:4px;align-items:center}
+.dvr{display:inline-flex;align-items:center;gap:3px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:1px 8px 1px 3px;font-size:10px;font-weight:800}
+.dvr i{width:24px;height:24px;display:block}.dvr i svg{width:100%;height:100%}.dvr.idle{opacity:.55}
+.dvbar{width:36px;height:5px;border-radius:3px;background:#eadfcf;overflow:hidden}.dvbar em{display:block;height:100%;background:#e2456f;transition:width .25s linear}
+.gorder.float{left:auto;right:12px;transform:none;bottom:calc(96px + env(safe-area-inset-bottom))}
+.gorder.inbar{position:static;transform:none;box-shadow:none}
+.rutop .ruc,.rutop .rdN,.rutop .ru2{white-space:nowrap}
+@media (max-width:500px){ .rutop{gap:8px;flex-wrap:wrap} .rutop .ruc{font-size:14px;min-width:0} .rusc{font-size:32px} }
+@media (max-width:500px){ .dvr{padding:1px 4px 1px 2px} .dvr small{display:none} .dvr i{width:20px;height:20px} .dvbar{width:18px} }
 
 </style>
 </head>
@@ -1543,6 +1611,8 @@ body.s-reduce-motion #seasonBox b{display:none}
 <section class="screen" id="createscr"></section>
 <section class="screen" id="helpscr"></section>
 <section class="screen" id="rushscr"></section>
+<section class="screen" id="rendascr"></section>
+<section class="screen" id="adminscr"></section>
 <!-- プレイ -->
 <section class="screen" id="play">
   <div class="hud" id="hud"></div>
@@ -3794,7 +3864,7 @@ function newRoomState(code, hostPid){
   return {v:1, code, host:hostPid, phase:'lobby', now:Date.now(), seq:0,
     week:wk.w, shop:wk.shop.id, theme:wk.theme.id, stage:1,
     players:{}, orders:[], items:[], queue:[], cfg:null, fx:[], fxSeq:0,
-    coins:0, served:0, missed:0, result:null, uid:1, diff:LSJ.get('nk:diff', 'normal'), off:LSJ.get('nk:off', []), quickN:LSJ.get('nk:quickN', 0), spd:+LSJ.get('nk:spd', 0) || 0, endAt:'', slow:!!LSJ.get('nk:mode', {}).slow, one:!!LSJ.get('nk:mode', {}).one, nowait:!!LSJ.get('nk:mode', {}).nowait, noboss:!!LSJ.get('nk:mode', {}).noboss, npc:LSJ.get('nk:npc', [])};
+    coins:0, served:0, missed:0, result:null, uid:1, diff:LSJ.get('nk:diff', 'normal'), off:LSJ.get('nk:off', []), quickN:LSJ.get('nk:quickN', 0), spd:+LSJ.get('nk:spd', 0) || 0, deliv:!!LSJ.get('nk:mode', {}).deliv, endAt:'', slow:!!LSJ.get('nk:mode', {}).slow, one:!!LSJ.get('nk:mode', {}).one, nowait:!!LSJ.get('nk:mode', {}).nowait, noboss:!!LSJ.get('nk:mode', {}).noboss, npc:LSJ.get('nk:npc', [])};
 }
 const nid = st => 'i' + (st.uid++).toString(36);
 const nextLoc = (st, c, s) => { const k = stepsOf(st, c)[s]; return k === 'measure' ? 'measq' : k === 'cut' ? 'cutq' : k === 'cook' ? 'cookq' : k === 'mix' ? 'mixq' : 'tray'; };
@@ -3958,7 +4028,7 @@ function apply(st, a, pid){
   if (a.t === 'roles' && P){ P.roles = (a.roles || []).filter(r => ROLE_IDS.includes(r)); return {ok:true}; }
   if (a.t === 'start' && pid === st.host && (st.phase === 'lobby' || st.phase === 'result')){ startStage(st, Math.max(1, a.stage | 0 || st.stage)); return {ok:true}; }
   if (a.t === 'off' && pid === st.host && st.phase !== 'play' && st.phase !== 'intro'){ const s = new Set(st.off || []); if (s.has(a.r)) s.delete(a.r); else if (!BASE_ROLES.includes(a.r)) s.add(a.r); st.off = [...s]; return {ok:true}; }
-  if (a.t === 'mode' && pid === st.host && st.phase !== 'play' && st.phase !== 'intro' && ['slow', 'one', 'nowait', 'noboss'].includes(a.k)){ st[a.k] = !!a.v; return {ok:true}; }
+  if (a.t === 'mode' && pid === st.host && st.phase !== 'play' && st.phase !== 'intro' && ['slow', 'one', 'nowait', 'noboss', 'deliv'].includes(a.k)){ st[a.k] = !!a.v; return {ok:true}; }
   if (a.t === 'npc' && pid === st.host && st.phase !== 'play' && st.phase !== 'intro' && ROLE_IDS.includes(a.r)){ const s2 = new Set(st.npc || []); if (s2.has(a.r)) s2.delete(a.r); else if (ROLE_IDS.filter(r => !s2.has(r)).length > 1) s2.add(a.r); else return {ok:false, why:'last'}; st.npc = [...s2]; return {ok:true}; }
   if (a.t === 'spd' && pid === st.host && st.phase !== 'play' && st.phase !== 'intro'){ st.spd = Math.max(0, Math.min(20, Math.round((+a.v || 0) * 10) / 10)); return {ok:true}; }
   if (a.t === 'quick' && pid === st.host && st.phase !== 'play' && st.phase !== 'intro'){ st.quickN = Math.max(0, Math.min(40, a.n | 0)); st.endAt = a.end || ''; return {ok:true}; }
@@ -4179,6 +4249,64 @@ const _tick2 = tick;
 tick = function(st, now){
   let ch = _tick2(st, now);
   if (st.phase === 'play') ch = npcTick(st, now) || ch;
+  return ch;
+};
+
+/* =====================================================================
+   エンジン追加：みんなのお店でお客として注文 ／ デリバリーモード
+   ===================================================================== */
+const RIDE_MS = 2600;              // 1km あたりの配達時間
+const ridersOf = st => 2 + (Object.values(st.players).filter(p => !p.watch && !p.ghost).length >= 3 ? 1 : 0);
+const _startStage3 = startStage;
+startStage = function(st, n){
+  _startStage3(st, n);
+  if (st.deliv){ st.cfg.patience = Math.round(st.cfg.patience * 1.4); st.riders = ridersOf(st); }
+  else delete st.riders;
+};
+const _apply3 = apply;
+apply = function(st, a, pid){
+  /* お客として注文（見ている人・幽霊） */
+  if (a && a.t === 'gorder'){
+    const p = st.players[pid]; if (!p || !(p.watch || p.ghost) || st.phase !== 'play' || !st.cfg || !(st.cfg.dishes || []).includes(a.dish)) return {ok:false};
+    if (st.orders.some(o => o.guest === pid && (o.state === 'wait' || o.state === 'ride'))) return {ok:false, why:'mine'};
+    if (st.orders.filter(o => o.guest && o.state === 'wait').length >= 3) return {ok:false, why:'full'};
+    const pat = Math.round(st.cfg.patience * 2);
+    const o = {id:nid(st), dish:a.dish, animal:ANIMAL_KEYS[Math.floor(Math.random() * ANIMAL_KEYS.length)], at:st.now, until:st.now + pat, pat, plate:[], state:'wait', guest:pid, gname:String(p.name || '').slice(0, 12)};
+    if (st.deliv) o.dv = 1 + Math.floor(Math.random() * 3);
+    st.orders.push(o); st.cfg.total++; fx(st, 'arrive', {o:o.id}); fx(st, 'gorder', {p:pid, o:o.id, name:o.gname, dish:a.dish});
+    return {ok:true};
+  }
+  /* デリバリー：渡す＝配達に出す */
+  if (a && a.t === 'serve' && st.deliv && !st._dvPass){
+    const o = st.orders.find(x => x.id === a.o);
+    if (!o || o.state !== 'wait' || !orderReady(st, o)) return {ok:false};
+    if (o.course && o.ci < o.course.length - 1) return _apply3(st, a, pid);       // コースの途中は店で出す
+    const riding = st.orders.filter(x => x.state === 'ride').length;
+    if (riding >= (st.riders || 2)){ fx(st, 'noride', {p:pid}); return {ok:false, why:'rider'}; }
+    o.dv = o.dv || 1 + Math.floor(Math.random() * 3);
+    o.state = 'ride'; o.rideAt = st.now; o.arrive = st.now + o.dv * RIDE_MS + 1200; o.leaveAt = o.arrive + 600000; o.rider = pid;
+    fx(st, 'ride', {o:o.id, p:pid}); dirty(st, o);
+    return {ok:true};
+  }
+  const o = a && a.t === 'serve' ? st.orders.find(x => x.id === a.o) : null;
+  const r = _apply3(st, a, pid);
+  if (r && r.ok && o && o.guest && o.state === 'happy') fx(st, 'gok', {p:o.guest, o:o.id, dish:o.dish, coins:o.coins || 0});
+  return r;
+};
+const _tick3 = tick;
+tick = function(st, now){
+  const gWait = st.phase === 'play' ? st.orders.filter(o => o.guest && o.state === 'wait').map(o => o.id) : [];
+  let ch = _tick3(st, now);
+  if (st.phase !== 'play') return ch;
+  /* 配達が着いた */
+  for (const o of st.orders){
+    if (o.state !== 'ride' || now < o.arrive) continue;
+    o.state = 'wait'; o.until += o.arrive - o.rideAt; st._dvPass = true;
+    const r = apply(st, {t:'serve', o:o.id}, o.rider); st._dvPass = false;
+    if (r && r.ok){ fx(st, 'dvok', {o:o.id, km:o.dv}); ch = true; } else { o.state = 'happy'; o.leaveAt = now + 1800; ch = true; }
+  }
+  if (st.deliv) for (const o of st.orders) if (o.state === 'wait' && !o.dv){ o.dv = 1 + (parseInt(String(o.id).replace(/\D/g, ''), 10) || 0) % 3; ch = true; }
+  gWait.forEach(id => { const o = st.orders.find(x => x.id === id); if (o && o.state === 'left'){ fx(st, 'gleft', {p:o.guest, o:o.id}); ch = true; } });
   return ch;
 };
 
@@ -4458,7 +4586,7 @@ let ME = Object.assign({name:'コック', color:COLORS[Math.floor(Math.random() 
 const saveMe = () => LSJ.set('nk:me', ME);
 let BESTS = LSJ.get('nk:bests', {});          // "週:ステージ" → 星の数
 const CHAL = LSJ.get('nk:chal', {});           // 週 → 達成
-const totalStars = () => Object.values(BESTS).reduce((a, b) => a + b, 0) + Object.keys(CHAL).length * 3 + Object.values(LSJ.get('nk:ministar', {})).reduce((a, b) => a + b, 0);
+const totalStars = () => Object.values(BESTS).reduce((a, b) => a + b, 0) + Object.keys(CHAL).length * 3 + Object.values(LSJ.get('nk:ministar', {})).reduce((a, b) => a + b, 0) + (+LSJ.get('nk:admstar', 0) || 0);
 const progOf = w => Object.keys(BESTS).filter(k => k.startsWith(w + ':')).reduce((m, k) => Math.max(m, +k.split(':')[1]), 0);
 const nextStageFor = w => progOf(w) + 1;
 const COINBEST = LSJ.get('nk:coinbest', {});
@@ -4683,7 +4811,7 @@ function renderLobby(){
           <div class="art">${ROLE_ART[r.id]()}</div><div><b>${esc(r.name)}${tagOf(r) ? `<em class="from">${tagOf(r)}</em>` : ''}</b><small>${esc(r.desc)}</small><span class="how">${esc(HOW[r.id])}</span>${solo ? '' : `<div class="who">${owners(r.id).map(([, p]) => `<i>${pArt(p)}</i>`).join('')}</div>`}</div><div class="chk">${CHECK_W()}</div></button>`).join('')}</div>
         ${host ? (() => { const sid = (LSJ.get('nk:sig', {}) || {})[st.shop], sd = sid && dishOf(st.shop, sid); return `<div class="sigbar"><small>看板メニュー</small>${sd ? `<i>${dishArt(sid)}</i><b>${esc(sd.name)}</b>` : '<b class="none">なし</b>'}<button class="btn sm" data-a="sig">${sd ? '変える' : '決める'}</button></div>`; })() : ''}
         ${spdBar(st, host)}
-        ${host || st.slow || st.one || st.nowait || st.noboss ? `<div class="usebar modebar"><small>モード</small>${[['slow', 'ゆっくり'], ['one', '1人ずつ'], ['nowait', '待ち時間なし'], ['noboss', '団体なし']].map(([k, t]) => host ? `<button data-a="mode" data-k="${k}" class="${st[k] ? 'on' : ''}" style="--rc:#2b2520">${t}<i>${st[k] ? 'ON' : 'OFF'}</i></button>` : (st[k] ? `<span class="mtag">${t}</span>` : '')).join('')}</div>` : ''}
+        ${host || st.slow || st.one || st.nowait || st.noboss || st.deliv ? `<div class="usebar modebar"><small>モード</small>${[['slow', 'ゆっくり'], ['one', '1人ずつ'], ['nowait', '待ち時間なし'], ['noboss', '団体なし'], ['deliv', 'デリバリー']].map(([k, t]) => host ? `<button data-a="mode" data-k="${k}" class="${st[k] ? 'on' : ''}" style="--rc:#2b2520">${t}<i>${st[k] ? 'ON' : 'OFF'}</i></button>` : (st[k] ? `<span class="mtag">${t}</span>` : '')).join('')}</div>` : ''}
         ${host ? `<div class="usebar"><small>使う係</small>${ROLES.filter(r => r.from).map(r => `<button data-a="off" data-r="${r.id}" class="${off.includes(r.id) ? '' : 'on'}" style="--rc:${r.color}">${esc(r.short)}<i>${off.includes(r.id) ? 'OFF' : 'ON'}</i></button>`).join('')}</div>` : ''}
         <div class="lb-hint">${solo ? '係はステージ3〜7で増える。ステージを選んで開始。' : '同じ係に複数人も可。誰も選ばない係は、係の少ない人へ自動で割り当て。係はステージ3〜7で増える。'}</div>
         <div class="lb-start">${host ? `<div class="seg" role="group"><button data-a="diff" data-v="easy" class="${st.diff === 'easy' ? 'on' : ''}">やさしい</button><button data-a="diff" data-v="normal" class="${st.diff !== 'easy' ? 'on' : ''}">ふつう</button></div>${quickSeg(st, lobbyStage)}<div class="stagepick"><button class="btn sm round" data-a="sp-" ${lobbyStage <= 1 ? 'disabled' : ''}>‹</button><b>ステージ ${lobbyStage}<small class="spbest">${BESTS[`${st.week}:${lobbyStage}`] ? '★'.repeat(BESTS[`${st.week}:${lobbyStage}`]) + '　' : ''}${COINBEST[`${st.week}:${lobbyStage}`] ? '最高 ' + COINBEST[`${st.week}:${lobbyStage}`] : '未プレイ'}</small></b><button class="btn sm round" data-a="sp+" ${lobbyStage >= maxStage ? 'disabled' : ''}>›</button></div>
@@ -5384,7 +5512,7 @@ function showIntro(){
     ${Object.keys(st.players).length > 1 ? `<div class="myroles"><small>担当</small>${mineSt.map(r => `<span style="--rc:${roleOf(r).color}">${esc(roleOf(r).short)}</span>`).join('')}</div>` : ''}
     ${list.length ? `<div class="lead">${st.stage === 1 ? 'メニュー' : '新メニュー'}</div><div class="menus">${list.map(recipeHTML).join('')}</div>` : ''}
     ${st.cfg && st.cfg.ev && st.cfg.ev.length ? `<div class="evline" style="--ec:${evById(st.ev).color}"><b>${esc(evById(st.ev).name)}</b>季節メニュー：${st.cfg.ev.map(id => esc(dishOf(st.shop, id).name)).join('、')}</div>` : ''}
-    <div class="lead">${isEasy(st) ? 'やさしい・' : ''}${st.slow ? 'ゆっくり・' : ''}${st.spd > 0 ? `${esc(spdLabel(st.spd))}・` : ''}${st.one ? '1人ずつ・' : ''}${st.nowait ? '待ち時間なし・' : ''}${st.noboss ? '団体なし・' : ''}お客 ${st.cfg ? st.cfg.total : ''}人${st.cfg && st.cfg.hurry ? `・急ぎ ${st.cfg.hurry}人` : ''}${st.cfg && st.cfg.rush ? '・ラッシュあり' : ''}</div><div class="countdown" id="cd"></div>`);
+    <div class="lead">${isEasy(st) ? 'やさしい・' : ''}${st.slow ? 'ゆっくり・' : ''}${st.spd > 0 ? `${esc(spdLabel(st.spd))}・` : ''}${st.deliv ? 'デリバリー・' : ''}${st.one ? '1人ずつ・' : ''}${st.nowait ? '待ち時間なし・' : ''}${st.noboss ? '団体なし・' : ''}お客 ${st.cfg ? st.cfg.total : ''}人${st.cfg && st.cfg.hurry ? `・急ぎ ${st.cfg.hurry}人` : ''}${st.cfg && st.cfg.rush ? '・ラッシュあり' : ''}</div><div class="countdown" id="cd"></div>`);
 }
 function statsHTML(st, r){
   const ids = Object.keys(st.players).filter(id => r.stats && r.stats[id]);
@@ -8069,7 +8197,7 @@ $('#rank').addEventListener('click', e => {
 /* =====================================================================
    バージョンと再読み込み（タイトルのメニューの下）
    ===================================================================== */
-const APP_VER = '3.28.0';
+const APP_VER = '3.29.0';
 function hardReload(){
   sfx('tap');
   /* 古い保存を使わず、いちばん新しいものを読みこむ */
@@ -8584,6 +8712,10 @@ const HELP = [
   ['ガチャとトレード', '50コインで1回（500で10回）。エプロンの柄が44種類（ノーマル・レア・スーパーレア・でんせつ）。柄はつける・売る・トレードできる。トレードは、いつものメンバーかトレードコードを選んで「あげる」か「交換」。届いたトレードは「もらう・交換する・ことわる」。1時間遊ぶごとにガチャ無料券ももらえる。'],
   ['ミニゲーム', '100こ。タッチ・記憶・クイズ・計算・料理・さがすのジャンルと検索で探せる。最高記録で★が最大3つ。ゲームごとにランキングがある（10秒ごとに更新）。'],
   ['コインラッシュ', '20秒でコインをタッチして集める。金・にじ色のコインは高い。焦げたものはさわると減る。続けてタッチするとコンボで2倍・3倍。その日はじめての1回は2倍。6回目からは半分になる。'],
+  ['連打チャレンジ', '15秒で、まな板に来る材料をタップで切りまくる。切るたびにコイン、1こ切り終わると+5（金の材料は+30）。速く続けるとコンボで2倍・3倍、8こごとにフィーバー。その日はじめての1回は2倍、6回目からは半分。'],
+  ['お客さんとして注文', 'みんなのお店で「見る」か「幽霊で手伝う」で入ると、プレイ中に「お客さんとして注文」ボタンが出る。食べたい料理を選ぶと、そのお店にお客として注文が入る。料理が届くとコインがもらえる（1人1つずつ）。'],
+  ['デリバリーモード', '部屋のモードで「デリバリー」をONにすると、料理をお客へドラッグしたときに配達に出る。配達の人は2人（3人以上で遊ぶと3人）で、上のバーで配達中のようすが見える。距離（1〜3km）が遠いほど時間がかかる。配達の人がみんな出かけていると、帰ってくるまで待つ。'],
+  ['アップデートのログ', 'タイトルのいちばん下の「アップデートのログ」で、今までに新しくなったことを全部見られる。新しくなったときは、はじめに1回だけお知らせが出る。'],
   ['毎日のごほうび', 'ログインボーナス（7日目に★1）、今日のミッション（3つ、全部で★1）、スタンプ（1日1回、7つでおまけ）、プレイ時間ボーナス（15分ごとにコイン、1時間ごとにガチャ無料券）、帰ってきたらごほうび（いない間もお店がかせぐ）。'],
   ['集める', '図鑑（作った料理）、称号（いろいろな記録）、アルバム（飾った料理・大成功・記念撮影・作った料理）、成績グラフ（コイン・笑顔・ステージ数）。'],
   ['作る', 'オリジナルメニュー（材料を選んでお店に出す）、クリエイティブ（どの材料でも自由に作って盛りつけ、レシピが自動でできる。作業台でできた物を2つ以上選んで「組み合わせる」と新しい料理になる。レシピにある組み合わせならその料理に。どの材料も100通り以上の組み合わせがあって、「組み合わせ図鑑」で集められる。新しい組み合わせは+5コイン、レシピの料理は+20コイン）、レシピ一覧（全部の料理の作り方）、記念撮影。'],
@@ -8890,6 +9022,363 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-a="s
 /* 終わる時間の目安にも速さを反映 */
 const _nextCfg22 = nextCfg;
 nextCfg = function(st, n){ const c = _nextCfg22(st, n); if (c && st && st.spd > 0) c.gap = Math.round(10000 / st.spd); return c; };
+
+/* =====================================================================
+   連打チャレンジ（切ってコインをかせぐ） ／ アップデートのログ
+   ===================================================================== */
+const CUT_INGS = () => Object.keys(ING).filter(c => (ING[c].steps || []).includes('cut') && hasArt(c));
+let RD = null;
+function rdNext(){
+  const pool = CUT_INGS(), c = pool[Math.floor(Math.random() * pool.length)];
+  const gold = Math.random() < .1, hp = gold ? 12 : 4 + Math.floor(Math.random() * 5);
+  RD.cur = {c, hp, max:hp, gold, cuts:[]};
+  const b = $('#rdBoard'); if (!b) return;
+  b.innerHTML = `<div class="rdIng ${gold ? 'gold' : ''}" id="rdIng"><i>${A[ING[c].raw]()}</i><svg class="rdCuts" viewBox="0 0 100 100" id="rdCuts"></svg></div><div class="rdName">${esc(ING[c].name)}${gold ? '<em>金の材料</em>' : ''}</div><div class="rdHp"><em id="rdHp" style="width:100%"></em></div>`;
+}
+function startRenda(){
+  const first = LSJ.get('nk:rendaDay', '') !== dayKey();
+  RD = {score:0, n:0, combo:0, last:0, end:performance.now() + 15000, first, fever:0};
+  $('#rendascr').innerHTML = `<div class="topbar"><button class="btn round" data-rd="back" aria-label="戻る"><span class="ic mono">${ICON.back()}</span></button><h2>連打チャレンジ</h2><span class="mg-time" id="rdT">15.0秒</span></div>
+    <div class="rutop"><span class="rusc"><i>${ICON.coin()}</i><b id="rdS">0</b></span><span class="ruc" id="rdC"></span><span class="rdN" id="rdN">0こ</span>${first ? '<em class="ru2">今日はじめて：2倍</em>' : ''}</div>
+    <div class="rdField" id="rdF"><div class="rdBoard" id="rdBoard"></div><div class="rdKnife" id="rdKnife">${ROLE_ART.kiru()}</div><div class="rdBowl" id="rdBowl">${BOWL ? BOWL() : ''}</div><div class="rdTap">どこでもタップで切る</div></div>`;
+  show('rendascr'); sfx('start'); rdNext();
+  RD.tick = setInterval(() => { if (!RD) return; const left = Math.max(0, (RD.end - performance.now()) / 1000); const t = $('#rdT'); if (t) t.textContent = left.toFixed(1) + '秒'; if (left <= 0) endRenda(); }, 100);
+}
+function rdTap(x, y){
+  if (!RD || !RD.cur) return; const now = performance.now(), cur = RD.cur;
+  RD.combo = now - RD.last < 450 ? RD.combo + 1 : 1; RD.last = now;
+  const fev = now < RD.fever, mul = (fev ? 2 : 1) * (RD.combo >= 30 ? 3 : RD.combo >= 12 ? 2 : 1);
+  cur.hp -= fev ? 2 : 1; RD.score += mul; sfx('cut');
+  if (navigator.vibrate && S('vibrate') !== false) try { navigator.vibrate(8); } catch(e){}
+  /* 切れ目・包丁・飛び散り */
+  const cuts = $('#rdCuts'); if (cuts){ const cx = 20 + Math.random() * 60, a = -30 + Math.random() * 60; cuts.insertAdjacentHTML('beforeend', `<line x1="${cx - 12}" y1="8" x2="${cx + 12}" y2="92" stroke="#fff" stroke-width="3.5" stroke-linecap="round" transform="rotate(${a} ${cx} 50)" class="cutln"/>`); }
+  const ing = $('#rdIng'); if (ing){ ing.classList.remove('hit'); void ing.offsetWidth; ing.classList.add('hit'); }
+  const kn = $('#rdKnife'); if (kn){ kn.classList.remove('chop'); void kn.offsetWidth; kn.classList.add('chop'); }
+  const f = $('#rdF'); if (f){ f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake'); }
+  rdBurst(x, y, cur.gold ? '#ffd34d' : '#fff', `+${mul}`);
+  const hp = $('#rdHp'); if (hp) hp.style.width = Math.max(0, cur.hp / cur.max * 100) + '%';
+  if (cur.hp <= 0) rdDone();
+  $('#rdS').textContent = RD.score;
+  $('#rdC').textContent = RD.combo >= 3 ? `${RD.combo}コンボ${mul > 1 ? `・${mul}倍` : ''}` : '';
+  $('#rdF').classList.toggle('fever', fev);
+}
+function rdDone(){
+  const cur = RD.cur, bonus = cur.gold ? 30 : 5; RD.score += bonus; RD.n++;
+  sfx(cur.gold ? 'star' : 'plate');
+  const ing = $('#rdIng'); if (ing){ ing.innerHTML = `<i>${artAt(cur.c, 99)}</i>`; ing.classList.add('fly'); }
+  const bw = $('#rdBowl'); if (bw){ bw.classList.remove('got'); void bw.offsetWidth; bw.classList.add('got'); }
+  rdBurst(null, null, '#ffc53d', `+${bonus}`, true);
+  $('#rdN').textContent = `${RD.n}こ`;
+  if (RD.n % 8 === 0){ RD.fever = performance.now() + 3000; banner('フィーバー', 'small'); }
+  RD.cur = null; setTimeout(() => { if (RD) rdNext(); }, 170);
+}
+function rdBurst(x, y, col, t, big){
+  const f = $('#rdF'); if (!f) return; const r = f.getBoundingClientRect();
+  const px = x == null ? r.width / 2 : x - r.left, py = y == null ? r.height * .45 : y - r.top;
+  for (let i = 0; i < (big ? 14 : 5); i++){ const d = document.createElement('i'); d.className = 'rdBit'; d.style.left = px + 'px'; d.style.top = py + 'px'; d.style.background = col;
+    const a = Math.random() * Math.PI * 2, v = (big ? 90 : 50) + Math.random() * 50; d.style.setProperty('--dx', Math.cos(a) * v + 'px'); d.style.setProperty('--dy', Math.sin(a) * v + 'px'); f.append(d); setTimeout(() => d.remove(), 600); }
+  const p = document.createElement('div'); p.className = 'rupop' + (big ? ' big' : ''); p.textContent = t; p.style.left = px + 'px'; p.style.top = py + 'px'; f.append(p); setTimeout(() => p.remove(), 700);
+}
+function stopRenda(){ if (RD) clearInterval(RD.tick); }
+function endRenda(){
+  const r = RD; stopRenda(); RD = null; if (!r) return;
+  const rc = LSJ.get('nk:rendaCnt', {d:'', n:0}); if (rc.d !== dayKey()){ rc.d = dayKey(); rc.n = 0; } rc.n++; LSJ.set('nk:rendaCnt', rc);
+  const tired = rc.n > 5, pay = Math.round(r.score * (r.first ? 2 : 1) * (tired ? .5 : 1) * (1 + .2 * (UP().piggy || 0)));
+  WALLET.add(pay); LSJ.set('nk:rendaDay', dayKey());
+  const best = LSJ.get('nk:rendaBest', 0), isBest = r.score > best; if (isBest) LSJ.set('nk:rendaBest', r.score);
+  sfx('clear');
+  const o = overlay(`<h3>${r.n}こ切った</h3>${isBest ? '<div class="newrec">新記録</div>' : `<div class="lead">最高 ${best}点</div>`}<div class="ptgain"><span><i>${ICON.coin()}</i>+${pay}</span></div>${r.first ? '<div class="lead small">今日はじめてなので2倍</div>' : ''}${tired ? '<div class="lead small">今日6回目から半分</div>' : ''}
+    <div class="ov-btns"><button class="btn" data-rr2="x">おわる</button><button class="btn big green" data-rr2="again">もう一度</button></div>`);
+  o.onclick = e => { const b = e.target.closest('[data-rr2]'); if (!b) return; sfx('tap'); closeOv(); if (b.dataset.rr2 === 'again') startRenda(); else renderTitle(); };
+}
+$('#rendascr').addEventListener('pointerdown', e => { if (e.target.closest('[data-rd]')) return; if (!RD || !e.target.closest('#rdF')) return; e.preventDefault(); rdTap(e.clientX, e.clientY); });
+$('#rendascr').addEventListener('click', e => { if (e.target.closest('[data-rd="back"]')){ sfx('tap'); stopRenda(); RD = null; renderTitle(); } });
+document.addEventListener('keydown', e => { if (curScreen === 'rendascr' && RD && (e.key === ' ' || e.key === 'Enter') && !e.repeat){ e.preventDefault(); rdTap(null, null); } });
+
+/* ---------- アップデートのログ ---------- */
+const CHANGELOG = [["3.29.0", "2026-11-30", "連打チャレンジ（切ってコインをかせぐ）、みんなのお店でお客さんとして注文、運営・公式マークと運営の画面、アップデートのログ、デリバリーモード"], ["3.28.0", "2026-11-30", "お客の速さ設定、キーボードがすぐ閉じるバグ修正"], ["3.27.0", "2026-11-30", "メニュー130品追加、クリエイティブの組み合わせ"], ["3.26.0", "2026-11-30", "ヘルプとコインラッシュ"], ["3.25.0", "2026-11-30", "レシピ一覧・記念撮影・クリエイティブ（自由に料理を作る）"], ["3.24.0", "2026-11-30", "スクリーンタイム・おやすみタイマー・帰ってきたらごほうび・豆知識・季節の飾りつけ"], ["3.23.0", "2026-11-30", "見ているときも自分のコインが2倍で増える"], ["3.22.0", "2026-11-30", "プレイ時間ボーナス（15分ごとにコイン、1時間ごとにガチャ無料券）"], ["3.21.0", "2026-11-30", "タイトルにバージョンと再読み込みボタン"], ["3.20.2", "2026-11-30", "iPadでミニゲーム一覧の星が大きく出るのを修正"], ["3.20.1", "2026-11-30", "みんなのお店に出てこないのを修正（軽い公開リストに分ける・通信の準備を待つ）"], ["3.20.0", "2026-11-30", "ミニゲーム100こ（ジャンル・検索）、ランキングを見やすく"], ["3.19.0", "2026-11-30", "コインのお店（アクセサリー・持ち物・エフェクト）、ガチャ（エプロンの柄・売る・トレード）"], ["3.18.0", "2026-11-30", "設定画面（50項目）"], ["3.17.2", "2026-11-30", "カード番号を4けたに"], ["3.17.1", "2026-11-30", "ミッションの表示バグ修正、部屋の係選びの見切れ修正、お釣りをキリのいい数に、レジで端末のキーボードを使えるように"], ["3.17.0", "2026-11-30", "計る係を短く（計る材料をしぼる・計る台3つ・同じ材料はまとめて）"], ["3.16.1", "2026-11-30", "iPadで計量スプーン・渡す係が見切れるのを修正"], ["3.16.0", "2026-11-30", "オリジナルメニュー・料理アルバム・練習モード・ログインボーナス・成績グラフ"], ["3.15.0", "2026-11-30", "今日のミッション・今週のランキング・いつものメンバー（招待）・対戦"], ["3.14.0", "2026-11-30", "NPCにおまかせ・お客のリクエスト・天気と時間帯・予約のお客"], ["3.13.0", "2026-11-30", "計る係をやさしく、レジのお釣りを数字入力に"], ["3.12.0", "2026-11-30", "お店カレンダーをゲーム内に追加"], ["3.11.0", "2026-11-30", "全13店にメニューを5品ずつ追加（計65品）"], ["3.10.0", "2026-11-30", "洋食屋を追加（25品）"], ["3.9.0", "2026-11-29", "クレープ屋を追加（25品）"], ["3.8.0", "2026-11-29", "うどん・そば屋を追加（25品）"], ["3.7.0", "2026-11-29", "計る係・レジ係を追加（全9係）"], ["3.6.0", "2026-11-29", "ひとりプレイの観戦・幽霊で手伝う、自由メッセージ"], ["3.5.0", "2026-11-29", "団体を3人組に、団体なしモード、ミニゲームでも★"], ["3.4.0", "2026-11-29", "メニュー追加（ステージごとに3品ずつ）、看板メニュー、内装、看板ペット、称号・実績"], ["3.3.0", "2026-11-29", "団体のお客、コース料理、協力ボーナス、観戦・応援モード"], ["3.2.0", "2026-11-29", "モード（ゆっくり・1人ずつ・待ち時間なし）"], ["3.1.0", "2026-11-29", "帽子150種類・服150種類、ランキングの不具合修正（サーバーから読む）と10秒ごとの更新"], ["3.0.0", "2026-11-29", "強化は自分で買ったものが効く、強化14種類、ミニゲーム13種類、ミニゲームごとのランキング"], ["2.12.0", "2026-11-26", "メニュー30品追加、ミニゲーム追加（料理さがし）"], ["2.11.0", "2026-11-26", "メニュー30品・新材料10種、ミニゲーム追加（材料おぼえ・注文おぼえ）"], ["2.10.0", "2026-11-26", "メニュー30品追加、ミニゲーム追加（なぞり飾り・焼き加減ストップ）"], ["2.9.0", "2026-11-25", "メニュー30品追加、ミニゲーム追加（お皿洗い・材料キャッチ）"], ["2.8.0", "2026-11-25", "○時○分までに終わる人数、あと約○分の表示"], ["2.7.0", "2026-11-25", "お客5人モード、ミニゲーム（連打・ぐるぐる・料理クイズ）"], ["2.6.0", "2026-11-25", "お店の強化、料理図鑑、結果のハイライト、スタンプカード、季節のイベント"], ["2.5.0", "2026-11-25", "全部のお店にメニュー追加（30品）、新しい材料5つ"], ["2.4.0", "2026-11-25", "全部のお店にメニュー追加（30品）"], ["2.3.0", "2026-11-25", "全部のお店にメニュー追加（31品）"], ["2.2.0", "2026-11-24", "新しいお店6つ（ラーメン・ピザ・カレー・パンケーキ・たこ焼き・ぎょうざ）、全部のお店のメニューを7つに"], ["2.1.0", "2026-11-24", "お店が3日ごとに交代"], ["2.0.1", "2026-11-24", "夜・祭り・雪のお店をなくす"], ["2.0.0", "2026-11-24", "混ぜる係・洗う係・飾る係を追加（ぐるぐる・ゴシゴシ・なぞる）、係の自動わりあて、ステージで係が増える、ホストが係をON/OFF"], ["1.9.0", "2026-11-24", "遊び方ページ"], ["1.8.0", "2026-11-24", "通信待ちの表示、ホスト交代のお知らせ"], ["1.7.0", "2026-11-24", "今週のチャレンジ（達成で★3）"], ["1.6.0", "2026-11-24", "難しさ（やさしい・ふつう）、ガイドのON/OFF、結果に一人ひとりの活躍"], ["1.5.0", "2026-11-23", "はじめての人向けガイド（次にやることを指でさす）"], ["1.4.0", "2026-11-23", "仲間にひとこと（ありがとう・ナイス・急いで・手伝って・待って・了解）"], ["1.3.0", "2026-11-23", "急ぎのお客、ラッシュ、連続ボーナス、ステージごとの最高記録"], ["1.2.0", "2026-11-23", "iPhone表示修正、お客を増量、切る・焼くの仕事量を均等に、パン生地に切る工程"], ["1.1.0", "2026-11-23", "大人も楽しめる見た目に、ドラッグ・連打・長押しの操作に"], ["1.0.0", "2026-11-23", "はじめての公開"]];
+function renderLog(){
+  const o = overlay(`<h3>アップデートのログ</h3><div class="lead small">いまのバージョン v${APP_VER}</div><div class="uplog">${CHANGELOG.map(([v, d, t], i) => `<div class="upl ${i === 0 ? 'new' : ''}"><div class="uplh"><b>v${esc(v)}</b><small>${esc(d.replace(/-/g, '/'))}</small>${i === 0 ? '<em>最新</em>' : ''}</div><ul>${t.split(/[、，,]/).map(x => x.trim()).filter(Boolean).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div><div class="ov-btns"><button class="btn green" data-ul="x">閉じる</button></div>`, 'logov');
+  o.onclick = e => { if (e.target.closest('[data-ul]')){ sfx('tap'); closeOv(); } };
+}
+/* 新しくなったら1回だけ知らせる */
+function checkNewVer(){
+  const seen = LSJ.get('nk:verSeen', ''); if (seen === APP_VER) return; LSJ.set('nk:verSeen', APP_VER);
+  if (!seen || !CHANGELOG.length || curScreen !== 'title' || $('#ov .overlay')) return;
+  const [v, , t] = CHANGELOG[0];
+  const o = overlay(`<h3>新しくなったよ</h3><div class="lead">v${esc(v)}</div><ul class="newver">${t.split(/[、，,]/).map(x => `<li>${esc(x.trim())}</li>`).join('')}</ul><div class="ov-btns"><button class="btn" data-nv="log">ログを見る</button><button class="btn green" data-nv="x">OK</button></div>`);
+  o.onclick = e => { const b = e.target.closest('[data-nv]'); if (!b) return; sfx('tap'); closeOv(); if (b.dataset.nv === 'log') renderLog(); };
+}
+
+/* ---------- タイトル ---------- */
+const _renderTitle23 = renderTitle;
+renderTitle = function(){
+  _renderTitle23();
+  const row = $('#title .rushrow'); if (row && !$('[data-x="renda"]', row)){
+    const first = LSJ.get('nk:rendaDay', '') !== dayKey();
+    $('.helpbtn', row).before(elm(`<button class="btn big rushbtn rdbtn" data-x="renda"><span class="ic">${ROLE_ART.kiru()}</span>連打チャレンジ<small>切ってかせぐ${first ? '・今日は2倍' : ''}</small></button>`));
+  }
+  const vb = $('#title .verline'); if (vb && !$('[data-x="uplog"]', vb)) vb.append(elm(`<button class="btn sm" data-x="uplog">アップデートのログ</button>`));
+  setTimeout(checkNewVer, 1200);
+};
+$('#title').addEventListener('click', e => { const b = e.target.closest('[data-x="renda"],[data-x="uplog"]'); if (!b) return; sfx('tap'); if (b.dataset.x === 'renda') startRenda(); else renderLog(); });
+if (curScreen === 'title') renderTitle();
+
+/* =====================================================================
+   運営・公式マーク と 運営の画面
+   - ニックネーム「おれ」の人には「運営・公式」マーク
+   - 運営の画面は、最初に決める暗証番号がないと開けない
+   - 操作は Firestore の nakayoshiAdmin/{PID}（全員あては _all）に書き、各端末が読んで反映する
+   - 「その他」は決まったコマンドだけ（好きなプログラムは動かせない）
+   ===================================================================== */
+const OFFI_NAME = 'おれ';
+const isOffi = name => String(name || '').trim() === OFFI_NAME;
+const ADM = {ok:false, users:[], sel:null, tab:'users', q:''};
+const OFFI_TAG = '<span class="offi" data-offi>運営・公式</span>';
+
+/* ---------- マーク：画面のどこでも「おれ」の横につける ---------- */
+function offiScan(root){
+  if (!root || root.nodeType !== 1 && root.nodeType !== 9) return;
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null); const hits = [];
+  for (let n = w.nextNode(); n; n = w.nextNode()){ if (n.nodeValue.trim() === OFFI_NAME){ const p = n.parentElement; if (p && !p.closest('input,textarea,[data-offi],script,style,svg,.noffi') && !(n.nextSibling && n.nextSibling.dataset && n.nextSibling.dataset.offi != null)) hits.push(n); } }
+  hits.forEach(n => n.after(elm(OFFI_TAG)));
+}
+let OFFI_PEND = new Set(), OFFI_RAF = 0;
+new MutationObserver(ms => {
+  ms.forEach(m => { if (m.type === 'characterData') OFFI_PEND.add(m.target.parentElement); else m.addedNodes.forEach(n => OFFI_PEND.add(n.nodeType === 3 ? n.parentElement : n)); });
+  if (!OFFI_RAF) OFFI_RAF = requestAnimationFrame(() => { OFFI_RAF = 0; const s = OFFI_PEND; OFFI_PEND = new Set(); s.forEach(offiScan); });
+}).observe(document.body, {childList:true, subtree:true, characterData:true});
+offiScan(document.body);
+
+/* ---------- みんなの名簿（運営の画面の一覧に使う） ---------- */
+function userBeat(){
+  if (!window.FBX) return;
+  FBX.setDoc(FBX.doc(FBX.db, 'nakayoshiUsers', PID), {name:ME.name || '', coins:WALLET.get(), stars:totalStars(), last:Date.now(), ver:APP_VER}, {merge:true}).catch(() => {});
+}
+whenFB().then(() => { userBeat(); setInterval(userBeat, 180000); admListen(); }).catch(() => {});
+
+/* ---------- 運営からの操作を受け取る ---------- */
+const ADM_DONE = () => LSJ.get('nk:admDone', []);
+/* 全員あてのお知らせ・プレゼントは、はじめて起動したときより後のものだけ */
+const ADM_SINCE = (() => { let t = LSJ.get('nk:admSince', 0); if (!t){ t = Date.now(); LSJ.set('nk:admSince', t); } return t; })();
+let BANNED = LSJ.get('nk:banned', null);
+function admListen(){
+  [PID, '_all'].forEach(id => FBX.onSnapshot(FBX.doc(FBX.db, 'nakayoshiAdmin', id), snap => {
+    const d = snap.exists() ? snap.data() : {};
+    if (id === PID){ const b = d.ban ? {msg:String(d.banMsg || '').slice(0, 120)} : null; if (JSON.stringify(b) !== JSON.stringify(BANNED)){ BANNED = b; LSJ.set('nk:banned', b); banShow(); } }
+    const since = id === '_all' ? ADM_SINCE : 0;
+    const done = new Set(ADM_DONE()), news = (Array.isArray(d.ops) ? d.ops : []).filter(o => o && o.id && !done.has(o.id) && (o.t || 0) >= since);
+    if (!news.length) return;
+    news.forEach(o => { done.add(o.id); try { admRun(o); } catch(e){} });
+    LSJ.set('nk:admDone', [...done].slice(-400));
+  }, () => {}));
+}
+const clampN = (v, lo, hi) => Math.max(lo, Math.min(hi, Math.round(+v || 0)));
+function admRun(o){
+  if (o.k === 'notice'){ admNotice(String(o.v || '').slice(0, 300)); return; }
+  if (o.k === 'gift'){ const n = clampN(o.v, 1, 100000); WALLET.add(n); admNotice(`運営からコインのプレゼント：${n}コイン`, true); return; }
+  if (o.k === 'set'){ const n = clampN(o.v, 0, 9999999); LSJ.set('nk:wallet', n); admNotice(`運営がコインを ${n} にしました`); return; }
+  if (o.k === 'cmd'){ const r = runCmd(String(o.v || '')); if (r.msg) admNotice(r.msg); }
+}
+/* 決まったコマンドだけ。ここにないものは何もしない */
+const CMDS = {
+  coins:{h:'coins 500 ／ coins +100 ／ coins -50', f:a => { const m = String(a[0] || '').match(/^([+-]?)(\d+)$/); if (!m) return; const n = +m[2]; LSJ.set('nk:wallet', clampN(m[1] === '+' ? WALLET.get() + n : m[1] === '-' ? WALLET.get() - n : n, 0, 9999999)); return `コインが ${WALLET.get()} になりました`; }},
+  stars:{h:'stars +10 ／ stars -5（ボーナスの★を足す・引く）', f:a => { const m = String(a[0] || '').match(/^([+-])(\d+)$/); if (!m) return; const n = clampN(+m[2], 0, 10000) * (m[1] === '-' ? -1 : 1); LSJ.set('nk:admstar', (+LSJ.get('nk:admstar', 0) || 0) + n); return `★が ${n > 0 ? '+' : ''}${n} されました`; }},
+  ticket:{h:'ticket +3（ガチャ無料券）', f:a => { const m = String(a[0] || '').match(/^\+?(\d+)$/); if (!m) return; LSJ.set('nk:ticket', TICKETS() + clampN(m[1], 0, 100)); return `ガチャ無料券が ${clampN(m[1], 0, 100)}まい届きました`; }},
+  pat:{h:'pat 柄のID（例：pat ' + (typeof PATS !== 'undefined' && PATS[0] ? PATS[0].id : 'a0') + '）', f:a => { const p = PATS.find(x => x.id === a[0]); if (!p) return; patAdd(p.id, 1); return `エプロンの柄「${p.n}」が届きました`; }},
+  name:{h:'name 新しい名前（8文字まで）', f:a => { const n = a.join(' ').trim().slice(0, 8); if (!n) return; ME.name = n; saveMe(); if (NET.st) updateMe(); return `名前が「${n}」になりました`; }},
+  msg:{h:'msg 伝えたいこと', f:a => a.join(' ').slice(0, 300) || undefined},
+  sleepoff:{h:'sleepoff（おやすみタイマーを止める）', f:() => { const v = SLEEP(); v.mode = 'off'; v.lock = false; LSJ.set('nk:sleep', v); return 'おやすみタイマーが止まりました'; }},
+  reload:{h:'reload（最新にして再読み込み）', f:() => { setTimeout(() => hardReload(), 1500); return '新しくするので、再読み込みします'; }}
+};
+function runCmd(line){
+  const [k, ...a] = line.trim().split(/\s+/), c = CMDS[(k || '').toLowerCase()];
+  if (!c) return {ok:false, msg:''};
+  const m = c.f(a); return {ok:m !== undefined, msg:m || ''};
+}
+function admNotice(t, gift){
+  if (!t) return; sfx(gift ? 'star' : 'pop');
+  const box = $('#admNote') || (() => { const b = elm('<div id="admNote" class="admnote"></div>'); document.body.append(b); return b; })();
+  const n = elm(`<div class="admn"><div class="admh">${OFFI_TAG}<b>お知らせ</b><button aria-label="閉じる">×</button></div><p>${esc(t)}</p></div>`);
+  n.querySelector('button').onclick = () => n.remove(); box.append(n);
+}
+function banShow(){
+  let s = $('#banscr');
+  if (!BANNED){ if (s) s.remove(); return; }
+  if (!s){ s = elm('<div id="banscr" class="banscr"></div>'); document.body.append(s); }
+  s.innerHTML = `<div class="bancard">${OFFI_TAG}<h3>このアカウントは止められています</h3>${BANNED.msg ? `<p>${esc(BANNED.msg)}</p>` : ''}<p class="small">運営が元にもどすと、また遊べるようになります。</p></div>`;
+  try { if (NET.st) stopNet(); } catch(e){}
+}
+banShow();
+
+/* ---------- 暗証番号 ---------- */
+async function sha(s){ const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('nk-admin:' + s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
+async function admGate(){
+  if (!isOffi(ME.name)){ toastMsg('運営だけが使える'); return; }
+  try { await whenFB(); } catch(e){ toastMsg('インターネットにつながっていない'); return; }
+  let cfg = {}; try { const s = await FBX.getDoc(FBX.doc(FBX.db, 'nakayoshiAdmin', '_cfg')); cfg = s.exists() ? s.data() : {}; } catch(e){}
+  const saved = LSJ.get('nk:admOK', '');
+  if (cfg.h && saved === cfg.h){ ADM.ok = true; renderAdmin(); return; }
+  const setup = !cfg.h;
+  const o = overlay(`<h3>${OFFI_TAG} 運営の画面</h3><div class="lead small">${setup ? 'はじめに暗証番号を決める（4〜12けたの数字）。この番号を知っている人だけが運営の操作をできる。' : '暗証番号を入れる'}</div>
+    <input id="admPin" class="rkq admpin" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="暗証番号">${setup ? '<input id="admPin2" class="rkq admpin" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="もう一度">' : ''}
+    <div class="ov-btns"><button class="btn" data-ag="x">やめる</button><button class="btn green" data-ag="ok">${setup ? '決める' : '開く'}</button></div>`);
+  setTimeout(() => { const i = $('#admPin'); if (i) i.focus(); }, 50);
+  const go = async () => {
+    const p = ($('#admPin').value || '').trim();
+    if (!/^\d{4,12}$/.test(p)){ toastMsg('4〜12けたの数字'); return; }
+    const h = await sha(p);
+    if (setup){ if (p !== ($('#admPin2').value || '').trim()){ toastMsg('2つがちがう'); return; } await FBX.setDoc(FBX.doc(FBX.db, 'nakayoshiAdmin', '_cfg'), {h, at:Date.now()}); }
+    else if (h !== cfg.h){ sfx('nope'); toastMsg('暗証番号がちがう'); return; }
+    LSJ.set('nk:admOK', h); ADM.ok = true; closeOv(); renderAdmin();
+  };
+  o.onclick = e => { const b = e.target.closest('[data-ag]'); if (!b) return; sfx('tap'); if (b.dataset.ag === 'x') closeOv(); else go(); };
+  o.onkeydown = e => { if (e.key === 'Enter'){ e.preventDefault(); go(); } };
+}
+
+/* ---------- 運営の画面 ---------- */
+async function admLoad(){
+  try {
+    const [us, ad] = await Promise.all([FBX.getDocsFromServer(FBX.query(FBX.collection(FBX.db, 'nakayoshiUsers'), FBX.orderBy('last', 'desc'), FBX.limit(300))), FBX.getDocsFromServer(FBX.collection(FBX.db, 'nakayoshiAdmin'))]);
+    const ban = {}; ad.forEach(x => { if (x.data().ban) ban[x.id] = x.data().banMsg || ''; });
+    ADM.users = []; us.forEach(x => ADM.users.push(Object.assign({id:x.id, ban:x.id in ban, banMsg:ban[x.id] || ''}, x.data())));
+  } catch(e){ toastMsg('読みこめなかった'); }
+}
+const agoTxt = t => { const m = Math.round((Date.now() - (t || 0)) / 60000); return m < 2 ? 'いま' : m < 60 ? `${m}分前` : m < 1440 ? `${Math.round(m / 60)}時間前` : `${Math.round(m / 1440)}日前`; };
+async function renderAdmin(reload = true){
+  if (!ADM.ok) return admGate();
+  if (reload){ $('#adminscr').innerHTML = '<div class="loading">読みこみ中</div>'; show('adminscr'); await admLoad(); }
+  const u = ADM.sel && ADM.users.find(x => x.id === ADM.sel);
+  const list = ADM.users.filter(x => !ADM.q || String(x.name || '').includes(ADM.q) || x.id.includes(ADM.q));
+  $('#adminscr').innerHTML = `<div class="topbar"><button class="btn round" data-ad="back" aria-label="戻る"><span class="ic mono">${ICON.back()}</span></button><h2>運営の画面</h2>${OFFI_TAG}<button class="btn sm" data-ad="reload">更新</button></div>
+    <div class="admwrap">
+      <div class="admcol"><div class="seg sm"><button data-adt="users" class="${ADM.tab === 'users' ? 'on' : ''}">ユーザー ${ADM.users.length}</button><button data-adt="all" class="${ADM.tab === 'all' ? 'on' : ''}">全員に送る</button><button data-adt="cmd" class="${ADM.tab === 'cmd' ? 'on' : ''}">コマンド一覧</button></div>
+        ${ADM.tab === 'users' ? `<input class="rkq" id="admq" placeholder="名前・IDでさがす" value="${esc(ADM.q)}"><div class="admlist">${list.map(x => `<button class="admu ${x.id === ADM.sel ? 'on' : ''} ${x.ban ? 'ban' : ''}" data-adu="${x.id}"><b>${esc(x.name || '（名前なし）')}</b>${x.id === PID ? '<em>自分</em>' : ''}${x.ban ? '<em class="bn">停止中</em>' : ''}<small>${x.coins || 0}コイン・★${x.stars || 0}・${agoTxt(x.last)}</small></button>`).join('') || '<div class="loading">いない</div>'}</div>`
+        : ADM.tab === 'all' ? `<div class="admbox"><h4>全員にお知らせ</h4><textarea id="admAllMsg" maxlength="300" placeholder="お知らせの内容"></textarea><button class="btn green" data-ad="allnotice">全員に送る</button>
+            <h4>全員にコインのプレゼント</h4><div class="admrow"><input id="admAllGift" type="text" inputmode="numeric" placeholder="コイン"><button class="btn green" data-ad="allgift">全員に送る</button></div></div>`
+        : `<div class="admbox"><h4>その他（コマンド）で使えるもの</h4><ul class="cmdl">${Object.entries(CMDS).map(([k, c]) => `<li><code>${k}</code>${esc(c.h)}</li>`).join('')}</ul><p class="small">ここにないコマンドは動かない（安全のため、好きなプログラムは動かせない）。</p></div>`}
+      </div>
+      <div class="admcol">${u ? `<div class="admbox"><h3><span class="noffi">${esc(u.name || '（名前なし）')}</span>${isOffi(u.name) ? OFFI_TAG : ''}</h3><div class="small">ID ${esc(u.id)}・${u.coins || 0}コイン・★${u.stars || 0}・v${esc(u.ver || '?')}・${agoTxt(u.last)}</div>
+          <h4>アカウント</h4><div class="admrow">${u.ban ? `<span class="bn">停止中${u.banMsg ? `：${esc(u.banMsg)}` : ''}</span><button class="btn green" data-ad="unban">アカウントを復元</button>` : `<input id="admBanMsg" maxlength="120" placeholder="停止の理由（相手に出る）"><button class="btn red" data-ad="ban">アカウントを停止</button>`}</div>
+          <h4>お知らせを送る</h4><div class="admrow"><input id="admMsg" maxlength="300" placeholder="お知らせの内容"><button class="btn green" data-ad="notice">送る</button></div>
+          <h4>コインのプレゼント</h4><div class="admrow"><input id="admGift" type="text" inputmode="numeric" placeholder="あげるコイン"><button class="btn green" data-ad="gift">プレゼント</button></div>
+          <h4>コインの変更</h4><div class="admrow"><input id="admSet" type="text" inputmode="numeric" placeholder="何コインにするか"><button class="btn" data-ad="set">変更</button></div>
+          <h4>その他（コマンド）</h4><div class="admrow"><input id="admCmd" maxlength="120" placeholder="例：coins +100 ／ stars +5 ／ reload"><button class="btn" data-ad="cmd">実行</button></div><div class="small">使えるコマンドは左の「コマンド一覧」</div></div>`
+        : '<div class="loading">左からユーザーを選ぶ</div>'}</div></div>`;
+  show('adminscr');
+}
+async function admPush(id, op, patch){
+  const ref = FBX.doc(FBX.db, 'nakayoshiAdmin', id); let d = {};
+  try { const s = await FBX.getDoc(ref); d = s.exists() ? s.data() : {}; } catch(e){}
+  const ops = (Array.isArray(d.ops) ? d.ops : []).slice(-60);
+  if (op) ops.push(Object.assign({id:'o' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), t:Date.now(), by:PID}, op));
+  await FBX.setDoc(ref, Object.assign({}, d, patch || {}, {ops}));
+}
+$('#adminscr').addEventListener('input', e => { if (e.target.id === 'admq'){ ADM.q = e.target.value; const v = e.target.value; renderAdmin(false); const i = $('#admq'); i.focus(); i.setSelectionRange(v.length, v.length); } });
+$('#adminscr').addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return; sfx('tap');
+  if (b.dataset.ad === 'back'){ renderTitle(); return; }
+  if (b.dataset.ad === 'reload'){ renderAdmin(); return; }
+  if (b.dataset.adt){ ADM.tab = b.dataset.adt; renderAdmin(false); return; }
+  if (b.dataset.adu){ ADM.sel = b.dataset.adu; ADM.tab = 'users'; renderAdmin(false); return; }
+  const k = b.dataset.ad, val = id => ($('#' + id) ? $('#' + id).value : '').trim(), u = ADM.users.find(x => x.id === ADM.sel);
+  const done = async (p, msg) => { b.disabled = true; try { await p; toastMsg(msg); } catch(err){ toastMsg('送れなかった'); } await renderAdmin(); };
+  if (k === 'allnotice'){ const m = val('admAllMsg'); if (!m) return toastMsg('内容を入れて'); if (!(await ask(`全員に「${m.slice(0, 20)}」を送る？`, '送る'))) return; return done(admPush('_all', {k:'notice', v:m}), '全員に送った'); }
+  if (k === 'allgift'){ const n = clampN(val('admAllGift'), 0, 100000); if (!n) return toastMsg('数字を入れて'); if (!(await ask(`全員に${n}コインを送る？`, '送る'))) return; return done(admPush('_all', {k:'gift', v:n}), '全員に送った'); }
+  if (!u) return;
+  if (k === 'ban'){ if (!(await ask(`「${u.name}」を停止する？`, '停止'))) return; return done(admPush(u.id, null, {ban:true, banMsg:val('admBanMsg')}), '停止した'); }
+  if (k === 'unban') return done(admPush(u.id, null, {ban:false, banMsg:''}), '復元した');
+  if (k === 'notice'){ const m = val('admMsg'); if (!m) return toastMsg('内容を入れて'); return done(admPush(u.id, {k:'notice', v:m}), '送った'); }
+  if (k === 'gift'){ const n = clampN(val('admGift'), 0, 100000); if (!n) return toastMsg('数字を入れて'); return done(admPush(u.id, {k:'gift', v:n}), `${n}コイン送った`); }
+  if (k === 'set'){ const t = val('admSet'); if (!/^\d+$/.test(t)) return toastMsg('数字を入れて'); return done(admPush(u.id, {k:'set', v:clampN(t, 0, 9999999)}), '変更した'); }
+  if (k === 'cmd'){ const c = val('admCmd'), w = (c.split(/\s+/)[0] || '').toLowerCase(); if (!CMDS[w]) return toastMsg('そのコマンドはない'); return done(admPush(u.id, {k:'cmd', v:c}), '実行した'); }
+});
+
+/* ---------- タイトル：運営ボタン ---------- */
+const _renderTitle24 = renderTitle;
+renderTitle = function(){
+  _renderTitle24();
+  const vb = $('#title .verline'); if (vb && isOffi(ME.name) && !$('[data-x="admin"]', vb)) vb.append(elm(`<button class="btn sm admbtn" data-x="admin">運営の画面</button>`));
+  userBeat();
+};
+$('#title').addEventListener('click', e => { if (e.target.closest('[data-x="admin"]')){ sfx('tap'); admGate(); } });
+if (curScreen === 'title') renderTitle();
+
+/* =====================================================================
+   みんなのお店でお客として注文 ／ デリバリーモードの画面
+   ===================================================================== */
+const SCOOTER = () => svg(`<circle cx="16" cy="48" r="8" fill="#3a2a22" ${L}/><circle cx="48" cy="48" r="8" fill="#3a2a22" ${L}/><circle cx="16" cy="48" r="3" fill="#ddd"/><circle cx="48" cy="48" r="3" fill="#ddd"/>
+  <path d="M14 40 h22 l6 -14 h6 l4 14 c3 2 4 5 4 8 h-10 c0 -6 -6 -8 -10 -6 h-22z" fill="#e2456f" ${L}/><rect x="6" y="20" width="18" height="16" rx="3" fill="#ffc53d" ${L}/><path d="M9 28 h12" stroke="#4a3428" stroke-width="2"/><path d="M44 26 l-2 -10 h6" fill="none" stroke="#4a3428" stroke-width="3" stroke-linecap="round"/>`);
+const myGuestOrder = st => st && st.orders.find(o => o.guest === PID && (o.state === 'wait' || o.state === 'ride'));
+const canGuest = st => st && st.phase === 'play' && st.players[PID] && (st.players[PID].watch || st.players[PID].ghost) && NET.mode === 'room';
+
+function gorderPick(){
+  const st = NET.st; if (!canGuest(st)) return;
+  const ds = (st.cfg.dishes || []).filter((d, i, a) => a.indexOf(d) === i);
+  const o = overlay(`<h3>お客さんとして注文</h3><div class="lead small">${esc((st.players[st.host] || {}).name || '')}のお店。食べたい料理を選んでね（料理が届くとコインがもらえる）</div>
+    <div class="gogrid">${ds.map(id => `<button data-go="${id}"><i>${dishArt(id)}</i><b>${esc(dishOf(st.shop, id).name)}</b></button>`).join('')}</div><div class="ov-btns"><button class="btn" data-go="x">やめる</button></div>`, 'goov');
+  o.onclick = e => { const b = e.target.closest('[data-go]'); if (!b) return; sfx('tap'); closeOv(); if (b.dataset.go === 'x') return;
+    send({t:'gorder', dish:b.dataset.go}); toastMsg(`「${dishOf(NET.st.shop, b.dataset.go).name}」を注文した`); };
+}
+function guestBar(st){
+  let g = $('#gorder');
+  if (!canGuest(st)){ if (g) g.remove(); return; }
+  const cb = $('#cheerbar');
+  if (g && (cb ? g.parentElement !== cb : g.parentElement !== document.body)){ g.remove(); g = null; }
+  if (!g){ g = elm(`<div id="gorder" class="gorder ${cb ? 'inbar' : 'float'}"></div>`); if (cb) cb.prepend(g); else document.body.append(g); }
+  const mine = myGuestOrder(st), k = mine ? mine.id + mine.state : 'none';
+  if (g.dataset.k === k) return; g.dataset.k = k;
+  g.innerHTML = mine ? `<i>${dishArt(mine.dish)}</i><span><b>${mine.state === 'ride' ? '配達中' : '注文中'}</b>${esc(dishOf(st.shop, mine.dish).name)}</span>` : `<button class="btn green" data-a="gorder"><span class="ic">${ICON.coin()}</span>お客さんとして注文</button>`;
+}
+document.addEventListener('click', e => { if (e.target.closest('[data-a="gorder"]')){ sfx('tap'); gorderPick(); } });
+
+/* デリバリー：上のバーに配達の人 */
+function dvHud(st){
+  const hud = $('#hud'); if (!hud) return;
+  let d = $('.dvhud', hud);
+  if (!st.deliv || st.phase !== 'play'){ if (d) d.remove(); return; }
+  if (!d){ d = elm('<span class="dvhud"></span>'); const c = $('.coins', hud); if (c) c.before(d); else hud.append(d); }
+  const rides = st.orders.filter(o => o.state === 'ride').sort((a, b) => a.rideAt - b.rideAt), n = st.riders || 2, now = hostNow();
+  d.innerHTML = Array.from({length:n}, (_, i) => { const o = rides[i]; if (!o) return `<span class="dvr idle"><i>${SCOOTER()}</i><small>待機</small></span>`;
+    const p = Math.max(0, Math.min(1, (now - o.rideAt) / (o.arrive - o.rideAt))); return `<span class="dvr go"><i>${SCOOTER()}</i><span class="dvbar"><em style="width:${Math.round(p * 100)}%"></em></span><small>${o.dv}km</small></span>`; }).join('');
+}
+let DV_T = 0;
+const _renderPlay25 = renderPlay;
+renderPlay = function(){
+  _renderPlay25();
+  const st = NET.st; if (!st) return;
+  /* お客のカードに、注文した人の名前・配達の距離・配達中 */
+  $$('#orders .order').forEach(e => {
+    const o = st.orders.find(x => x.id === e.dataset.cust); if (!o) return;
+    let gt = $('.gtag', e);
+    if (o.guest && !gt){ gt = elm(`<span class="gtag">${esc(o.gname || 'お客さん')}</span>`); e.append(gt); }
+    let dt = $('.dvtag', e);
+    if (st.deliv && o.dv && !dt){ dt = elm(`<span class="dvtag">配達 ${o.dv}km</span>`); e.append(dt); }
+    e.classList.toggle('ride', o.state === 'ride');
+    let rd = $('.rideov', e);
+    if (o.state === 'ride' && !rd){ rd = elm(`<div class="rideov"><i>${SCOOTER()}</i><b>配達中</b></div>`); e.append(rd); }
+    if (o.state !== 'ride' && rd) rd.remove();
+  });
+  dvHud(st); guestBar(st);
+  if (st.deliv && st.phase === 'play' && !DV_T) DV_T = setInterval(() => { if (curScreen !== 'play' || !NET.st || !NET.st.deliv){ clearInterval(DV_T); DV_T = 0; return; } dvHud(NET.st); }, 250);
+};
+const _show25 = show;
+show = function(id){ _show25(id); if (id !== 'play'){ const g = $('#gorder'); if (g) g.remove(); } };
+
+/* ---------- 新しいできごと ---------- */
+const _handleFx25 = handleFx;
+handleFx = function(st){
+  for (const f of st.fx || []){
+    if (f.id <= lastFx) continue;
+    if (f.type === 'gorder'){ if (f.p === PID) sfx('pop'); else { sfx('arrive'); banner(`${f.name || 'お客さん'}から注文`, 'small'); } }
+    if (f.type === 'gok' && f.p === PID){ const gain = 30 + Math.round((f.coins || 0) / 2); WALLET.add(gain); sfx('star'); banner(`注文した料理が届いた　+${gain}コイン`, 'small'); }
+    if (f.type === 'gleft' && f.p === PID) toastMsg('お店がいそがしくて、料理が来なかった');
+    if (f.type === 'noride' && f.p === PID){ sfx('nope'); toastMsg('配達の人がみんな出かけてる'); }
+    if (f.type === 'ride'){ sfx('serve'); if (f.p === PID) toastMsg('配達に出発'); }
+    if (f.type === 'intro' && st.deliv) setTimeout(() => banner('デリバリー：できた料理をお客へドラッグすると配達に出る', 'small'), 900);
+  }
+  _handleFx25(st);
+};
 
 </script>
 </body>
