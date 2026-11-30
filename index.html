@@ -1116,6 +1116,34 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .roles .rolecard > div > small{display:none}
 .roles .rolecard .how{margin-top:3px}
 .roles .rolecard .who{margin-top:3px;min-height:0}
+/* ---------- ミッション・今週・メンバー・対戦 ---------- */
+.tbtns .btn.hot{border-color:#e0913a;box-shadow:0 0 0 2px rgba(224,145,58,.25)}
+.mlist{display:flex;flex-direction:column;gap:8px;margin:8px 0;text-align:left}
+.mrow{position:relative;background:var(--card2);border-radius:14px;padding:8px 12px}
+.mrow b{font-size:15px}.mrow span{float:right;font-weight:900;font-variant-numeric:tabular-nums}
+.mrow .bar{height:6px;border-radius:3px;background:rgba(43,37,32,.1);margin-top:6px;overflow:hidden}.mrow .bar i{display:block;height:100%;background:#e0913a}
+.mrow.ok{background:#e6f6ee}.mrow.ok .bar i{background:#2e9a6b}
+.mrow em{position:absolute;right:10px;top:-8px;font-style:normal;font-size:11px;background:#2e9a6b;color:#fff;border-radius:999px;padding:1px 8px}
+.mdone{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0}
+.mdone span{background:#fff3df;border:1px solid #f0c890;border-radius:12px;padding:3px 10px;font-weight:700;font-size:13px}
+.mdone small{display:block;font-size:10px;color:#e0913a}
+.weekwrap{flex:1;min-height:0;overflow-y:auto;padding:4px max(3vw,14px) 30px}
+.wkme{padding:12px 16px;margin-bottom:10px}
+.wkn{display:flex;gap:16px;margin-top:6px}.wkn span{font-size:22px;font-weight:900}.wkn small{display:block;font-size:11px;color:var(--sub);font-weight:700}
+.wkroles{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px;align-items:center}.wkroles small{color:var(--sub);margin-right:4px}
+.wkroles span{background:var(--card2);border-radius:999px;padding:1px 9px;font-size:12px;font-weight:700}.wkroles span.mvp{background:#e0913a;color:#fff}
+.wkmvp{font-style:normal;font-size:10px;background:#e0913a;color:#fff;border-radius:999px;padding:1px 7px;margin-left:6px}
+.rrow .sc2{font-size:11px;color:var(--sub);margin-left:6px;white-space:nowrap}
+.frlist{display:flex;flex-direction:column;gap:6px;margin:8px 0;max-height:50vh;overflow-y:auto}
+.frrow{display:flex;align-items:center;gap:8px;background:var(--card2);border-radius:14px;padding:4px 10px}
+.frrow i{width:40px;height:44px;flex:none}.frrow b{flex:1;text-align:left}.frrow b small{display:block;font-size:11px;color:var(--sub)}
+.vsbox{background:var(--card2);border-radius:16px;padding:10px;margin:8px 0}
+.vscode small{display:block;font-size:11px;color:var(--sub)}.vscode b{font-size:30px;letter-spacing:.15em}
+.vsvs{display:flex;align-items:center;justify-content:center;gap:12px;font-weight:900;font-size:17px;margin-top:6px}.vsvs em{font-style:normal;color:#c0392b}
+.vschip{display:inline-flex;align-items:center;gap:4px;font-size:12px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.vschip b{color:#c0392b}.vschip em{font-style:normal;font-weight:900;border-radius:999px;padding:0 6px;color:#fff}.vschip em.win{background:#2e9a6b}.vschip em.lose{background:#c0392b}
+.vsres{font-size:18px;font-weight:900;margin:6px 0}.vsres .win{color:#2e9a6b;font-size:26px}.vsres .lose{color:#c0392b;font-size:26px}
+.socialbar button{white-space:nowrap}
 
 </style>
 </head>
@@ -1139,6 +1167,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
 <section class="screen" id="petscr"></section>
 <section class="screen" id="achscr"></section>
 <section class="screen" id="calscr"></section>
+<section class="screen" id="weekscr"></section>
 <!-- プレイ -->
 <section class="screen" id="play">
   <div class="hud" id="hud"></div>
@@ -6162,6 +6191,267 @@ $('#lobby').addEventListener('click', e => {
   if (s.has(r)) s.delete(r); else { if (ROLE_IDS.filter(x => !s.has(x)).length <= 1){ toastMsg('1つは自分でやる'); return; } s.add(r); }
   LSJ.set('nk:npc', [...s]); send({t:'npc', r}); if (NET.isHost) renderLobby();
 });
+
+/* =====================================================================
+   みんなで：デイリーミッション・いつものメンバー・今週のランキング・対戦
+   （日ごとの記録は成績グラフでも使う）
+   ===================================================================== */
+const dayKey = (t = new Date()) => `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
+const weekKey = (t = new Date()) => { const d = new Date(t); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return dayKey(d).replace(/-/g, ''); };
+const DAILY = () => LSJ.get('nk:daily', {});
+function dailyAdd(patch){
+  const all = DAILY(), k = dayKey(), d = all[k] = all[k] || {coins:0, served:0, stages:0, stars3:0, mini:0, req:0, roles:{}};
+  Object.entries(patch).forEach(([key, v]) => { if (key === 'roles') Object.entries(v).forEach(([r, n]) => { d.roles[r] = (d.roles[r] || 0) + n; }); else d[key] = (d[key] || 0) + v; });
+  const keys = Object.keys(all).sort(); while (keys.length > 120) delete all[keys.shift()];
+  LSJ.set('nk:daily', all); return d;
+}
+
+/* ---------- デイリーミッション ---------- */
+const MISSIONS = [
+  {id:'serve', t:n => `お客を${n}人笑顔に`, n:[10, 15, 20], v:d => d.served},
+  {id:'coins', t:n => `コインを${n}枚集める`, n:[200, 300, 500], v:d => d.coins},
+  {id:'stages', t:n => `ステージを${n}回クリア`, n:[2, 3, 4], v:d => d.stages},
+  {id:'star3', t:() => '★3で1回クリア', n:[1], v:d => d.stars3},
+  {id:'mini', t:n => `ミニゲームを${n}回遊ぶ`, n:[1, 2, 3], v:d => d.mini},
+  {id:'req', t:n => `リクエストに${n}回こたえる`, n:[1, 2, 3], v:d => d.req},
+  {id:'cut', t:n => `切る作業を${n}回`, n:[10, 20], v:d => d.roles.cut || 0},
+  {id:'take', t:n => `材料を${n}回出す`, n:[10, 20], v:d => d.roles.take || 0},
+  {id:'cook', t:n => `焼く作業を${n}回`, n:[5, 10], v:d => d.roles.cook || 0},
+  {id:'plate', t:n => `盛り付けを${n}回`, n:[10, 15], v:d => d.roles.plate || 0},
+  {id:'meas', t:n => `計る作業を${n}回`, n:[5, 10], v:d => d.roles.meas || 0},
+  {id:'pay', t:n => `お会計を${n}回`, n:[3, 5], v:d => d.roles.pay || 0}
+];
+function todayMissions(){
+  const k = dayKey(); let h = hashStr('m' + k); const pool = MISSIONS.slice(), out = [];
+  while (out.length < 3){ const m = pool.splice(h % pool.length, 1)[0]; out.push({m, n:m.n[(h >> 3) % m.n.length]}); h = Math.imul(h ^ (h >>> 13), 2654435761) >>> 0; }
+  return out;
+}
+function missionCheck(){
+  const d = DAILY()[dayKey()] || {roles:{}}, got = LSJ.get('nk:mgot', {}), k = dayKey(), now = [];
+  d.roles = d.roles || {};
+  todayMissions().forEach(({m, n}, i) => { const id = k + ':' + i; if (!got[id] && m.v(d) >= n){ got[id] = 1; WALLET.add(50); now.push(m.t(n)); } });
+  if (todayMissions().every((_, i) => got[k + ':' + i]) && !got[k + ':all']){ got[k + ':all'] = 1; const ms = LSJ.get('nk:ministar', {}); ms['daily:' + k] = 1; LSJ.set('nk:ministar', ms); now.push('全部達成 ★1'); }
+  LSJ.set('nk:mgot', got); return now;
+}
+function showMissions(){
+  const d = DAILY()[dayKey()] || {roles:{}}, got = LSJ.get('nk:mgot', {}), k = dayKey(); d.roles = d.roles || {};
+  const o = overlay(`<h3>今日のミッション</h3><div class="lead">1つ達成でコイン50。3つ全部で★1。毎日0時に変わる。</div>
+    <div class="mlist">${todayMissions().map(({m, n}, i) => { const v = Math.min(n, m.v(d)), ok = got[k + ':' + i]; return `<div class="mrow ${ok ? 'ok' : ''}"><b>${esc(m.t(n))}</b><span>${v}/${n}</span><div class="bar"><i style="width:${v / n * 100}%"></i></div>${ok ? '<em>達成</em>' : ''}</div>`; }).join('')}</div>
+    ${got[k + ':all'] ? '<div class="chalok"><small>全部達成</small><b>今日はばっちり</b><span>★1</span></div>' : ''}
+    <button class="btn green" data-mx="x">閉じる</button>`);
+  o.onclick = e => { if (e.target.closest('[data-mx]') || e.target === o){ sfx('tap'); closeOv(); } };
+}
+
+/* ---------- ステージの記録（自分の分） ---------- */
+let lastMissions = [];
+const _recordResult10 = recordResult;
+recordResult = function(r){
+  const out = _recordResult10(r);
+  const me = (r.stats || {})[PID] || {}, inCrew = !!(NET.st && NET.st.players[PID] && !NET.st.players[PID].watch);
+  if (inCrew){
+    dailyAdd({coins:r.coins, served:r.served, stages:1, stars3:r.stars >= 3 ? 1 : 0, req:r.reqDone || 0, roles:me});
+    const wk = LSJ.get('nk:weekly', {}), k = weekKey(), w = wk[k] = wk[k] || {coins:0, served:0, stages:0, roles:{}};
+    w.coins += r.coins; w.served += r.served; w.stages++; Object.entries(me).forEach(([a, n]) => { w.roles[a] = (w.roles[a] || 0) + n; });
+    Object.keys(wk).sort().slice(0, -8).forEach(x => delete wk[x]); LSJ.set('nk:weekly', wk);
+    weekSubmit(w);
+    /* いつものメンバー */
+    if (NET.mode === 'room' && NET.st){
+      const fr = LSJ.get('nk:friends', {});
+      Object.entries(NET.st.players).forEach(([id, p]) => { if (id !== PID && !p.watch) fr[id] = {name:p.name, color:p.color, hat:p.hat, skin:p.skin, cloth:p.cloth, last:Date.now(), n:((fr[id] || {}).n || 0) + 1}; });
+      const ids = Object.keys(fr).sort((a, b) => fr[b].last - fr[a].last); ids.slice(12).forEach(id => delete fr[id]); LSJ.set('nk:friends', fr);
+    }
+  }
+  lastMissions = missionCheck();
+  return out;
+};
+const _showResult10 = showResult;
+showResult = function(){
+  _showResult10();
+  const c = $('#ov .ovcard'); if (!c || !lastMissions.length) return;
+  c.insertBefore(elm(`<div class="mdone">${lastMissions.map(t => `<span><small>ミッション達成</small>${esc(t)}</span>`).join('')}</div>`), $('.ov-btns', c));
+  lastMissions = [];
+};
+if (typeof miniEnd === 'function'){ const _miniEnd10 = miniEnd; miniEnd = function(g, score){ dailyAdd({mini:1}); const m = missionCheck(); _miniEnd10(g, score); if (m.length) toastMsg('ミッション達成：' + m[0]); }; }
+
+/* ---------- 今週のランキング（オンライン） ---------- */
+function weekSubmit(w){
+  if (!window.FBX || !w.coins) return;
+  FBX.setDoc(FBX.doc(FBX.db, RANK_ROOT, 'week-' + weekKey(), 's', PID), {name:ME.name, color:ME.color, hat:ME.hat, skin:ME.skin, cloth:ME.cloth || 'basic', score:w.coins, served:w.served, stages:w.stages, at:Date.now()}).catch(() => {});
+}
+const ROLE_K = [['take', '材料'], ['meas', '計る'], ['cut', '切る'], ['mix', '混ぜる'], ['cook', '焼く'], ['plate', '盛る'], ['deco', '飾る'], ['serve', '渡す'], ['wash', '洗う'], ['pay', 'レジ']];
+let weekTimer = null;
+function renderWeek(){
+  const w = (LSJ.get('nk:weekly', {}))[weekKey()] || {coins:0, served:0, stages:0, roles:{}};
+  const top = ROLE_K.filter(([k]) => w.roles[k]).sort((a, b) => w.roles[b[0]] - w.roles[a[0]]);
+  $('#weekscr').innerHTML = `<div class="topbar"><button class="btn round" data-wk="back" aria-label="戻る"><span class="ic mono">${ICON.back()}</span></button><h2>今週のランキング</h2><span class="starcount">月曜にリセット</span></div>
+    <div class="weekwrap"><div class="card wkme"><b>今週の自分</b><div class="wkn"><span><small>コイン</small>${w.coins}</span><span><small>笑顔</small>${w.served}</span><span><small>ステージ</small>${w.stages}</span></div>
+      ${top.length ? `<div class="wkroles"><small>よくやった係</small>${top.slice(0, 5).map(([k, t], i) => `<span class="${i === 0 ? 'mvp' : ''}">${t} ${w.roles[k]}回</span>`).join('')}</div>` : ''}</div>
+      <div class="rankcd" id="weekCd">読み込み中</div><div class="ranklist" id="weekList"></div></div>`;
+  show('weekscr');
+  const load = () => rankFetch('week-' + weekKey()).then(list => {
+    const box = $('#weekList'); if (!box || curScreen !== 'weekscr') return;
+    $('#weekCd').textContent = '10秒ごとに更新';
+    if (!list){ box.innerHTML = '<div class="loading">オフライン</div>'; return; }
+    if (!list.length){ box.innerHTML = '<div class="loading">まだ記録なし。ステージを遊ぶと載る</div>'; return; }
+    box.innerHTML = list.map((x, i) => `<div class="rrow ${x.id === PID ? 'me' : ''} ${i < 3 ? 'top' + (i + 1) : ''}"><span class="no">${i + 1}</span><i>${chef({color:x.color || COLORS[0], hat:x.hat || 'chef', skin:x.skin || 0, cloth:x.cloth || 'basic', mood:'happy'})}</i><b>${esc(x.name || 'コック')}${i === 0 ? '<em class="wkmvp">今週のMVP</em>' : ''}</b><span class="sc">${x.score}<small>コイン</small></span><span class="sc2">笑顔 ${x.served || 0}</span></div>`).join('');
+  });
+  load(); clearInterval(weekTimer); weekTimer = setInterval(() => { if (curScreen !== 'weekscr'){ clearInterval(weekTimer); return; } load(); }, 10000);
+}
+$('#weekscr').addEventListener('click', e => { if (e.target.closest('[data-wk="back"]')){ sfx('tap'); renderTitle(); } });
+
+/* ---------- いつものメンバー：招待 ---------- */
+const INV_ROOT = 'nakayoshiInvite';
+function showFriends(){
+  const fr = LSJ.get('nk:friends', {}), ids = Object.keys(fr).sort((a, b) => fr[b].last - fr[a].last), inRoom = NET.mode === 'room' && NET.code && !(NET.st && NET.st.soloPub);
+  const o = overlay(`<h3>いつものメンバー</h3><div class="lead">${inRoom ? `一緒に遊んだ人を、この部屋（${esc(NET.code)}）に呼べる。` : '「みんなで」で部屋を作ると、ここから呼べる。'}</div>
+    <div class="frlist">${ids.length ? ids.map(id => `<div class="frrow"><i>${chef({color:fr[id].color, hat:fr[id].hat || 'chef', skin:fr[id].skin || 0, cloth:fr[id].cloth || 'basic', mood:'happy'})}</i><b>${esc(fr[id].name)}<small>${fr[id].n || 1}回</small></b>${inRoom ? `<button class="btn sm green" data-inv="${id}">呼ぶ</button>` : ''}<button class="btn sm" data-frdel="${id}" aria-label="消す">×</button></div>`).join('') : '<div class="loading">まだいない。みんなで遊ぶと増える</div>'}</div>
+    <button class="btn" data-fx="x">閉じる</button>`);
+  o.onclick = async e => {
+    const b = e.target.closest('button'); if (!b && e.target !== o) return; sfx('tap');
+    if (!b || b.dataset.fx){ closeOv(); return; }
+    if (b.dataset.frdel){ const f = LSJ.get('nk:friends', {}); delete f[b.dataset.frdel]; LSJ.set('nk:friends', f); showFriends(); return; }
+    if (b.dataset.inv && window.FBX){ try{ await FBX.setDoc(FBX.doc(FBX.db, INV_ROOT, b.dataset.inv), {code:NET.code, from:ME.name, fromPid:PID, at:Date.now()}); b.textContent = '呼んだ'; b.disabled = true; }catch(err){ toastMsg('送れなかった'); } }
+  };
+}
+let invSeen = LSJ.get('nk:invSeen', 0);
+(function invListen(){
+  whenFB().then(() => {
+    FBX.onSnapshot(FBX.doc(FBX.db, INV_ROOT, PID), snap => {
+      const v = snap.exists() && snap.data(); if (!v || !v.at || v.at <= invSeen || Date.now() - v.at > 10 * 60e3) return;
+      invSeen = v.at; LSJ.set('nk:invSeen', invSeen);
+      if (NET.mode === 'room' && NET.code === v.code) return;
+      if (curScreen === 'play' && NET.st && NET.st.phase === 'play'){ toastMsg(`${v.from}から招待（合言葉 ${v.code}）`); return; }
+      sfx('arrive');
+      const o = overlay(`<h3>${esc(v.from)}から招待</h3><div class="lead">合言葉 <b style="font-size:24px;letter-spacing:.1em">${esc(v.code)}</b> の部屋で一緒に遊ぼう</div><div class="ov-btns"><button class="btn" data-iv="0">あとで</button><button class="btn green" data-iv="1">入る</button></div>`, 'dialog');
+      o.onclick = async e => { const b = e.target.closest('[data-iv]'); if (!b) return; sfx('tap'); closeOv(); if (b.dataset.iv === '1'){ try{ if (NET.mode) await leaveRoom(); }catch(err){} renderJoin(v.code); } };
+    }, () => {});
+  }).catch(() => {});
+})();
+
+/* ---------- 対戦（2つの部屋で同じステージを同時に。コインが多い方の勝ち） ---------- */
+const VS_ROOT = 'nakayoshiVs';
+let VS = null;   // {code, side, unsub, data}
+const vsRef = c => FBX.doc(FBX.db, VS_ROOT, c);
+async function vsCreate(){
+  await whenFB();
+  let code = ''; for (let i = 0; i < 10; i++){ const c = String(1000 + Math.floor(Math.random() * 9000)), s = await FBX.getDoc(vsRef(c)); if (!s.exists() || Date.now() - (s.data().at || 0) > 3 * 3600e3){ code = c; break; } }
+  if (!code) throw new Error('vs');
+  await FBX.setDoc(vsRef(code), {at:Date.now(), a:{name:vsName(), served:0, coins:0, done:0}, b:null, stage:lobbyStage, shop:NET.st.shop, startAt:0});
+  vsWatch(code, 'a'); return code;
+}
+async function vsJoin(code){
+  await whenFB();
+  const s = await FBX.getDoc(vsRef(code)); if (!s.exists() || Date.now() - (s.data().at || 0) > 3 * 3600e3) throw new Error('nf');
+  const d = s.data(); if (d.b && d.b.name) throw new Error('full');
+  await FBX.setDoc(vsRef(code), Object.assign({}, d, {b:{name:vsName(), served:0, coins:0, done:0}}));
+  vsWatch(code, 'b');
+}
+const vsName = () => { const ps = Object.values((NET.st || {}).players || {}).filter(p => !p.watch); return ps.length > 1 ? `${ps[0].name}チーム` : (ps[0] ? ps[0].name : ME.name); };
+function vsWatch(code, side){
+  vsStop();
+  VS = {code, side, data:null, started:0};
+  VS.unsub = FBX.onSnapshot(vsRef(code), snap => {
+    if (!VS || VS.code !== code) return;
+    VS.data = snap.data() || null; if (!VS.data) return;
+    const st = NET.st; if (!st || !NET.isHost) return;
+    const opp = VS.data[side === 'a' ? 'b' : 'a'];
+    st.vs = {code, side, opp:opp ? {name:opp.name, served:opp.served, coins:opp.coins, done:opp.done} : null, startAt:VS.data.startAt || 0};
+    /* 開始の合図 */
+    if (VS.data.startAt && VS.data.startAt !== VS.started && (st.phase === 'lobby' || st.phase === 'result')){
+      VS.started = VS.data.startAt;
+      setTimeout(() => { if (NET.st && NET.isHost && VS && VS.code === code){ NET.st.vsRun = VS.data.startAt; send({t:'start', stage:VS.data.stage || 1}); } }, Math.max(0, VS.data.startAt - Date.now()));
+    }
+    netChanged();
+    if (curScreen === 'lobby') renderLobby();
+  }, () => {});
+}
+function vsStop(){ if (VS && VS.unsub) VS.unsub(); VS = null; if (NET.st && NET.isHost){ delete NET.st.vs; delete NET.st.vsRun; } }
+let vsLastPush = 0, vsLastKey = '';
+function vsPush(){
+  if (!VS || !NET.st || !NET.isHost || !window.FBX) return;
+  const st = NET.st; if (st.vsRun !== VS.data?.startAt) return;
+  const me = {name:vsName(), served:st.phase === 'result' && st.result ? st.result.served : st.served, coins:st.phase === 'result' && st.result ? st.result.coins : st.coins, done:st.phase === 'result' ? 1 : 0};
+  const key = JSON.stringify(me); if (key === vsLastKey || (Date.now() - vsLastPush < 1500 && !me.done)) return;
+  vsLastKey = key; vsLastPush = Date.now();
+  const upd = {}; upd[VS.side] = me;
+  FBX.setDoc(vsRef(VS.code), Object.assign({}, VS.data, upd)).catch(() => {});
+}
+setInterval(vsPush, 700);
+/* 開始前は天気をそろえる */
+const _applyWeather10 = applyWeather;
+applyWeather = function(st, n){ _applyWeather10(st, n); if (st.vsRun){ st.wx = 'hare'; st.tod = 'hiru'; } };
+
+function showVs(){
+  const st = NET.st; if (!st) return;
+  const d = VS && VS.data, me = d && d[VS.side], opp = d && d[VS.side === 'a' ? 'b' : 'a'];
+  const o = overlay(`<h3>対戦</h3><div class="lead">ほかの部屋と、同じステージで同時に勝負。コインが多い方の勝ち。</div>
+    ${VS ? `<div class="vsbox"><div class="vscode"><small>対戦の合言葉</small><b>${esc(VS.code)}</b></div>
+      <div class="vsvs"><span>${esc(me ? me.name : '')}</span><em>VS</em><span>${opp ? esc(opp.name) : '待っている…'}</span></div>
+      ${VS.side === 'a' ? `<div class="lead">ステージ ${lobbyStage}（部屋の画面で選んだステージ）</div>` : ''}</div>
+      <div class="ov-btns"><button class="btn" data-vs="stop">やめる</button>${VS.side === 'a' ? `<button class="btn big green" data-vs="go" ${opp ? '' : 'disabled'}>対戦開始</button>` : '<div class="waitmsg">相手の開始待ち</div>'}</div>`
+    : `<div class="ov-btns"><button class="btn big green" data-vs="make">対戦を作る</button><button class="btn big" data-vs="join">対戦に入る</button></div><button class="btn sm" data-vs="x">閉じる</button>`}`);
+  o.onclick = async e => {
+    const b = e.target.closest('[data-vs]'); if (!b) return; sfx('tap');
+    const a = b.dataset.vs;
+    if (a === 'x'){ closeOv(); return; }
+    if (a === 'make'){ try{ await vsCreate(); showVs(); }catch(err){ toastMsg('作れなかった'); } return; }
+    if (a === 'join'){ const c = (prompt('対戦の合言葉（4けた）') || '').trim(); if (!/^\d{4}$/.test(c)) return; try{ await vsJoin(c); showVs(); }catch(err){ toastMsg(err.message === 'full' ? 'もう相手がいる' : '見つからない'); } return; }
+    if (a === 'stop'){ vsStop(); closeOv(); renderLobby(); return; }
+    if (a === 'go' && VS && VS.data){ const at = Date.now() + 4000; await FBX.setDoc(vsRef(VS.code), Object.assign({}, VS.data, {startAt:at, stage:lobbyStage, a:Object.assign({}, VS.data.a, {served:0, coins:0, done:0}), b:Object.assign({}, VS.data.b, {served:0, coins:0, done:0})})).catch(() => {}); closeOv(); toastMsg('まもなく開始'); }
+  };
+}
+
+/* 部屋の画面にボタン */
+const _renderLobby10 = renderLobby;
+renderLobby = function(){
+  _renderLobby10();
+  const st = NET.st; if (!st || curScreen !== 'lobby') return;
+  const hint = $('#lobby .lb-hint'); if (!hint) return;
+  const opp = st.vs && st.vs.opp;
+  hint.insertAdjacentHTML('beforebegin', `<div class="usebar socialbar">${NET.mode === 'room' && !st.soloPub ? '<button data-a="friends" style="--rc:#2e9a6b">いつものメンバーを呼ぶ</button>' : ''}${NET.isHost ? `<button data-a="vs" class="${st.vs ? 'on' : ''}" style="--rc:#c0392b">${st.vs ? `対戦中 ${esc(st.vs.code)}${opp ? `・相手 ${esc(opp.name)}` : '・相手待ち'}` : '対戦する'}</button>` : st.vs ? `<span class="mtag">対戦 ${esc(st.vs.code)}</span>` : ''}</div>`);
+};
+$('#lobby').addEventListener('click', e => {
+  if (e.target.closest('[data-a="friends"]')){ sfx('tap'); showFriends(); }
+  if (e.target.closest('[data-a="vs"]')){ sfx('tap'); showVs(); }
+});
+/* プレイ中：相手の進み */
+const _renderPlay10 = renderPlay;
+renderPlay = function(){
+  _renderPlay10();
+  const st = NET.st; if (!st || curScreen !== 'play' || !st.vs || !st.vsRun) return;
+  const hud = $('#hud'), o = st.vs.opp; if (!hud || !o) return;
+  let c = $('.vschip', hud); if (!c){ hud.querySelector('.coins').insertAdjacentHTML('afterend', '<span class="vschip"></span>'); c = $('.vschip', hud); }
+  const lead = st.coins - o.coins, h = `<b>VS</b>${esc(o.name)} ${o.coins}${o.done ? '（終了）' : ''}<em class="${lead >= 0 ? 'win' : 'lose'}">${lead >= 0 ? '勝ち' : '負け'}中</em>`;
+  if (c.innerHTML !== h) c.innerHTML = h;
+};
+const _showResult10b = showResult;
+showResult = function(){
+  _showResult10b();
+  const st = NET.st; if (!st || !st.vs || !st.vsRun) return;
+  const c = $('#ov .ovcard'); if (!c) return;
+  const box = elm('<div class="vsres"></div>'); c.insertBefore(box, $('.ov-btns', c));
+  const draw = () => { const s = NET.st; if (!s || !s.vs || !document.body.contains(box)) return; const o = s.vs.opp || {}, me = s.result ? s.result.coins : s.coins;
+    box.innerHTML = !o.done ? `<b>${esc(o.name || '相手')}</b> ${o.coins || 0}コイン・まだ遊んでいる…` : me > o.coins ? `<span class="win">勝ち</span> ${me} 対 ${o.coins}` : me < o.coins ? `<span class="lose">負け</span> ${me} 対 ${o.coins}` : `<span>引き分け</span> ${me} 対 ${o.coins}`;
+    if (!o.done) setTimeout(draw, 1000); };
+  draw();
+};
+
+/* ---------- タイトル：ミッション・ランキング・メンバー ---------- */
+const _renderTitle10 = renderTitle;
+renderTitle = function(){
+  _renderTitle10();
+  const tb = $('#title .tbtns'); if (!tb || $('[data-x="mis"]', tb)) return;
+  const got = LSJ.get('nk:mgot', {}), k = dayKey(), n = [0, 1, 2].filter(i => got[k + ':' + i]).length;
+  tb.prepend(elm(`<button class="btn ${n < 3 ? 'hot' : ''}" data-x="mis"><span class="ic">${ICON.check ? ICON.check() : ICON.star()}</span>今日のミッション<small>${n}/3</small></button>`));
+  tb.append(elm(`<button class="btn" data-x="week"><span class="ic">${ICON.star()}</span>今週のランキング</button>`), elm(`<button class="btn" data-x="friends"><span class="ic">${ICON.people()}</span>いつものメンバー</button>`));
+};
+$('#title').addEventListener('click', e => {
+  const b = e.target.closest('[data-x="mis"],[data-x="week"],[data-x="friends"]'); if (!b) return; sfx('tap');
+  if (b.dataset.x === 'mis') showMissions(); if (b.dataset.x === 'week') renderWeek(); if (b.dataset.x === 'friends') showFriends();
+});
+if (curScreen === 'title') renderTitle();
+/* ふつうに開始したときは対戦の印を消す */
+document.addEventListener('click', e => { if (!NET.st || !NET.isHost) return; if (e.target.closest('#lobby [data-a="start"], #ov [data-r="next"], #ov [data-r="again"]')) delete NET.st.vsRun; }, true);
 
 </script>
 </body>
