@@ -1575,6 +1575,29 @@ body.s-reduce-motion #seasonBox b{display:none}
 .rutop .ruc,.rutop .rdN,.rutop .ru2{white-space:nowrap}
 @media (max-width:500px){ .rutop{gap:8px;flex-wrap:wrap} .rutop .ruc{font-size:14px;min-width:0} .rusc{font-size:32px} }
 @media (max-width:500px){ .dvr{padding:1px 4px 1px 2px} .dvr small{display:none} .dvr i{width:20px;height:20px} .dvbar{width:18px} }
+/* ---------- 運営：写真・カスタム ---------- */
+.admimg{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.admimg small{font-size:11px;color:var(--sub);flex:1;min-width:140px}
+.admth{position:relative;display:inline-block}.admth img{width:72px;height:72px;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block}
+.admth button{position:absolute;right:-6px;top:-6px;width:22px;height:22px;border-radius:50%;border:none;background:#2b2520;color:#fff;font-size:13px;line-height:22px;padding:0}
+.admimgv{margin-top:6px;cursor:zoom-in}.admimgv img{max-width:100%;max-height:240px;border-radius:10px;display:block}
+.admu em.old{background:#ffe59a}
+.pattab summary{cursor:pointer;font-weight:800;font-size:13px;margin-top:8px}
+.patgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px;margin-top:6px}
+.patgrid span{display:flex;align-items:center;gap:5px;font-size:11px;background:var(--card2);border-radius:8px;padding:3px 6px}.patgrid i{width:16px;height:16px;border-radius:4px;flex:none;border:1px solid var(--line)}
+.patgrid b{font-family:ui-monospace,monospace}.patgrid small{margin-left:auto;color:var(--sub)}
+.admcode{min-height:160px;font-family:ui-monospace,Menlo,monospace;font-size:14px;line-height:1.5;background:#2b2520!important;color:#f8f1e6;border-radius:12px!important}
+.admres{display:flex;flex-direction:column;gap:6px}.admr{border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--card2)}
+.admr pre{margin:4px 0 0;white-space:pre-wrap;word-break:break-all;font-size:12px;background:#fff;border-radius:6px;padding:4px 6px}
+.verbar{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translateX(-50%);z-index:8000;display:flex;align-items:center;gap:8px;background:#fff;border:2px solid #4cc38a;border-radius:999px;padding:4px 6px 4px 14px;box-shadow:0 6px 18px rgba(0,0,0,.18);font-weight:800;font-size:13px}
+.verbar .x{border:none;background:none;font-size:18px;color:var(--sub)}
+.notebtn{position:relative}.notebtn em{position:absolute;right:-6px;top:-6px;min-width:20px;height:20px;border-radius:10px;background:var(--bad);color:#fff;font-style:normal;font-size:11px;font-weight:900;line-height:20px;padding:0 5px}
+.ntwrap{flex:1;min-height:0;overflow-y:auto;padding:4px max(3vw,14px) 30px;max-width:760px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:8px}
+.ntc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px}.ntc.new{border-color:#2a6fd6;box-shadow:0 0 0 2px rgba(42,111,214,.15)}
+.nth{display:flex;align-items:center;gap:6px}.nth b{font-size:14px}.nth em{font-style:normal;font-size:10px;color:#fff;background:#2a6fd6;border-radius:999px;padding:0 6px}.nth small{margin-left:auto;color:var(--sub);font-size:11px}.nth .x{border:none;background:none;color:var(--sub);font-size:18px}
+.ntc p{margin:6px 0 0;font-size:15px;line-height:1.7;white-space:pre-wrap}
+.verbar{top:auto;bottom:calc(12px + env(safe-area-inset-bottom));max-width:94vw;white-space:nowrap}.verbar span{overflow:hidden;text-overflow:ellipsis}
+@media (max-width:500px){ .verbar{font-size:12px;padding-left:10px} }
+.admwrap .seg.sm{flex-wrap:wrap}
 
 </style>
 </head>
@@ -1613,6 +1636,7 @@ body.s-reduce-motion #seasonBox b{display:none}
 <section class="screen" id="rushscr"></section>
 <section class="screen" id="rendascr"></section>
 <section class="screen" id="adminscr"></section>
+<section class="screen" id="notescr"></section>
 <!-- プレイ -->
 <section class="screen" id="play">
   <div class="hud" id="hud"></div>
@@ -1627,7 +1651,7 @@ body.s-reduce-motion #seasonBox b{display:none}
 <script type="module">
 /* オンラインで遊ぶときだけ使います（たいアカウントと同じ Firebase。ログインは不要です） */
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-app.js";
-import { getFirestore, doc, collection, setDoc, getDoc, deleteDoc, onSnapshot, query, orderBy, limit, getDocs, getDocsFromServer } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
+import { getFirestore, doc, collection, setDoc, getDoc, deleteDoc, onSnapshot, query, orderBy, limit, getDocs, getDocsFromServer, collectionGroup } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
 const app = initializeApp({
   apiKey: "AIzaSyDNKPM8KCe6RGWuaQOUDorBtjCD3IGoe1E",
   authDomain: "tai-account.firebaseapp.com",
@@ -1636,7 +1660,7 @@ const app = initializeApp({
   messagingSenderId: "579819210756",
   appId: "1:579819210756:web:7eba19a9d4c2ac7697cd51"
 });
-window.FBX = { db:getFirestore(app), doc, collection, setDoc, getDoc, deleteDoc, onSnapshot, query, orderBy, limit, getDocs, getDocsFromServer };
+window.FBX = { db:getFirestore(app), doc, collection, setDoc, getDoc, deleteDoc, onSnapshot, query, orderBy, limit, getDocs, getDocsFromServer, collectionGroup };
 window.dispatchEvent(new Event('fbx-ready'));
 </script>
 <script>
@@ -8197,7 +8221,7 @@ $('#rank').addEventListener('click', e => {
 /* =====================================================================
    バージョンと再読み込み（タイトルのメニューの下）
    ===================================================================== */
-const APP_VER = '3.29.0';
+const APP_VER = '3.30.0';
 function hardReload(){
   sfx('tap');
   /* 古い保存を使わず、いちばん新しいものを読みこむ */
@@ -9096,7 +9120,7 @@ $('#rendascr').addEventListener('click', e => { if (e.target.closest('[data-rd="
 document.addEventListener('keydown', e => { if (curScreen === 'rendascr' && RD && (e.key === ' ' || e.key === 'Enter') && !e.repeat){ e.preventDefault(); rdTap(null, null); } });
 
 /* ---------- アップデートのログ ---------- */
-const CHANGELOG = [["3.29.0", "2026-11-30", "連打チャレンジ（切ってコインをかせぐ）、みんなのお店でお客さんとして注文、運営・公式マークと運営の画面、アップデートのログ、デリバリーモード"], ["3.28.0", "2026-11-30", "お客の速さ設定、キーボードがすぐ閉じるバグ修正"], ["3.27.0", "2026-11-30", "メニュー130品追加、クリエイティブの組み合わせ"], ["3.26.0", "2026-11-30", "ヘルプとコインラッシュ"], ["3.25.0", "2026-11-30", "レシピ一覧・記念撮影・クリエイティブ（自由に料理を作る）"], ["3.24.0", "2026-11-30", "スクリーンタイム・おやすみタイマー・帰ってきたらごほうび・豆知識・季節の飾りつけ"], ["3.23.0", "2026-11-30", "見ているときも自分のコインが2倍で増える"], ["3.22.0", "2026-11-30", "プレイ時間ボーナス（15分ごとにコイン、1時間ごとにガチャ無料券）"], ["3.21.0", "2026-11-30", "タイトルにバージョンと再読み込みボタン"], ["3.20.2", "2026-11-30", "iPadでミニゲーム一覧の星が大きく出るのを修正"], ["3.20.1", "2026-11-30", "みんなのお店に出てこないのを修正（軽い公開リストに分ける・通信の準備を待つ）"], ["3.20.0", "2026-11-30", "ミニゲーム100こ（ジャンル・検索）、ランキングを見やすく"], ["3.19.0", "2026-11-30", "コインのお店（アクセサリー・持ち物・エフェクト）、ガチャ（エプロンの柄・売る・トレード）"], ["3.18.0", "2026-11-30", "設定画面（50項目）"], ["3.17.2", "2026-11-30", "カード番号を4けたに"], ["3.17.1", "2026-11-30", "ミッションの表示バグ修正、部屋の係選びの見切れ修正、お釣りをキリのいい数に、レジで端末のキーボードを使えるように"], ["3.17.0", "2026-11-30", "計る係を短く（計る材料をしぼる・計る台3つ・同じ材料はまとめて）"], ["3.16.1", "2026-11-30", "iPadで計量スプーン・渡す係が見切れるのを修正"], ["3.16.0", "2026-11-30", "オリジナルメニュー・料理アルバム・練習モード・ログインボーナス・成績グラフ"], ["3.15.0", "2026-11-30", "今日のミッション・今週のランキング・いつものメンバー（招待）・対戦"], ["3.14.0", "2026-11-30", "NPCにおまかせ・お客のリクエスト・天気と時間帯・予約のお客"], ["3.13.0", "2026-11-30", "計る係をやさしく、レジのお釣りを数字入力に"], ["3.12.0", "2026-11-30", "お店カレンダーをゲーム内に追加"], ["3.11.0", "2026-11-30", "全13店にメニューを5品ずつ追加（計65品）"], ["3.10.0", "2026-11-30", "洋食屋を追加（25品）"], ["3.9.0", "2026-11-29", "クレープ屋を追加（25品）"], ["3.8.0", "2026-11-29", "うどん・そば屋を追加（25品）"], ["3.7.0", "2026-11-29", "計る係・レジ係を追加（全9係）"], ["3.6.0", "2026-11-29", "ひとりプレイの観戦・幽霊で手伝う、自由メッセージ"], ["3.5.0", "2026-11-29", "団体を3人組に、団体なしモード、ミニゲームでも★"], ["3.4.0", "2026-11-29", "メニュー追加（ステージごとに3品ずつ）、看板メニュー、内装、看板ペット、称号・実績"], ["3.3.0", "2026-11-29", "団体のお客、コース料理、協力ボーナス、観戦・応援モード"], ["3.2.0", "2026-11-29", "モード（ゆっくり・1人ずつ・待ち時間なし）"], ["3.1.0", "2026-11-29", "帽子150種類・服150種類、ランキングの不具合修正（サーバーから読む）と10秒ごとの更新"], ["3.0.0", "2026-11-29", "強化は自分で買ったものが効く、強化14種類、ミニゲーム13種類、ミニゲームごとのランキング"], ["2.12.0", "2026-11-26", "メニュー30品追加、ミニゲーム追加（料理さがし）"], ["2.11.0", "2026-11-26", "メニュー30品・新材料10種、ミニゲーム追加（材料おぼえ・注文おぼえ）"], ["2.10.0", "2026-11-26", "メニュー30品追加、ミニゲーム追加（なぞり飾り・焼き加減ストップ）"], ["2.9.0", "2026-11-25", "メニュー30品追加、ミニゲーム追加（お皿洗い・材料キャッチ）"], ["2.8.0", "2026-11-25", "○時○分までに終わる人数、あと約○分の表示"], ["2.7.0", "2026-11-25", "お客5人モード、ミニゲーム（連打・ぐるぐる・料理クイズ）"], ["2.6.0", "2026-11-25", "お店の強化、料理図鑑、結果のハイライト、スタンプカード、季節のイベント"], ["2.5.0", "2026-11-25", "全部のお店にメニュー追加（30品）、新しい材料5つ"], ["2.4.0", "2026-11-25", "全部のお店にメニュー追加（30品）"], ["2.3.0", "2026-11-25", "全部のお店にメニュー追加（31品）"], ["2.2.0", "2026-11-24", "新しいお店6つ（ラーメン・ピザ・カレー・パンケーキ・たこ焼き・ぎょうざ）、全部のお店のメニューを7つに"], ["2.1.0", "2026-11-24", "お店が3日ごとに交代"], ["2.0.1", "2026-11-24", "夜・祭り・雪のお店をなくす"], ["2.0.0", "2026-11-24", "混ぜる係・洗う係・飾る係を追加（ぐるぐる・ゴシゴシ・なぞる）、係の自動わりあて、ステージで係が増える、ホストが係をON/OFF"], ["1.9.0", "2026-11-24", "遊び方ページ"], ["1.8.0", "2026-11-24", "通信待ちの表示、ホスト交代のお知らせ"], ["1.7.0", "2026-11-24", "今週のチャレンジ（達成で★3）"], ["1.6.0", "2026-11-24", "難しさ（やさしい・ふつう）、ガイドのON/OFF、結果に一人ひとりの活躍"], ["1.5.0", "2026-11-23", "はじめての人向けガイド（次にやることを指でさす）"], ["1.4.0", "2026-11-23", "仲間にひとこと（ありがとう・ナイス・急いで・手伝って・待って・了解）"], ["1.3.0", "2026-11-23", "急ぎのお客、ラッシュ、連続ボーナス、ステージごとの最高記録"], ["1.2.0", "2026-11-23", "iPhone表示修正、お客を増量、切る・焼くの仕事量を均等に、パン生地に切る工程"], ["1.1.0", "2026-11-23", "大人も楽しめる見た目に、ドラッグ・連打・長押しの操作に"], ["1.0.0", "2026-11-23", "はじめての公開"]];
+const CHANGELOG = [["3.30.0", "2026-11-30", "お知らせに写真（選ぶ・はりつけ）、運営の画面に遊んでいる人を全員表示、カスタム（コード）をパスキーで、新しいバージョンのお知らせ"], ["3.29.0", "2026-11-30", "連打チャレンジ（切ってコインをかせぐ）、みんなのお店でお客さんとして注文、運営・公式マークと運営の画面、アップデートのログ、デリバリーモード"], ["3.28.0", "2026-11-30", "お客の速さ設定、キーボードがすぐ閉じるバグ修正"], ["3.27.0", "2026-11-30", "メニュー130品追加、クリエイティブの組み合わせ"], ["3.26.0", "2026-11-30", "ヘルプとコインラッシュ"], ["3.25.0", "2026-11-30", "レシピ一覧・記念撮影・クリエイティブ（自由に料理を作る）"], ["3.24.0", "2026-11-30", "スクリーンタイム・おやすみタイマー・帰ってきたらごほうび・豆知識・季節の飾りつけ"], ["3.23.0", "2026-11-30", "見ているときも自分のコインが2倍で増える"], ["3.22.0", "2026-11-30", "プレイ時間ボーナス（15分ごとにコイン、1時間ごとにガチャ無料券）"], ["3.21.0", "2026-11-30", "タイトルにバージョンと再読み込みボタン"], ["3.20.2", "2026-11-30", "iPadでミニゲーム一覧の星が大きく出るのを修正"], ["3.20.1", "2026-11-30", "みんなのお店に出てこないのを修正（軽い公開リストに分ける・通信の準備を待つ）"], ["3.20.0", "2026-11-30", "ミニゲーム100こ（ジャンル・検索）、ランキングを見やすく"], ["3.19.0", "2026-11-30", "コインのお店（アクセサリー・持ち物・エフェクト）、ガチャ（エプロンの柄・売る・トレード）"], ["3.18.0", "2026-11-30", "設定画面（50項目）"], ["3.17.2", "2026-11-30", "カード番号を4けたに"], ["3.17.1", "2026-11-30", "ミッションの表示バグ修正、部屋の係選びの見切れ修正、お釣りをキリのいい数に、レジで端末のキーボードを使えるように"], ["3.17.0", "2026-11-30", "計る係を短く（計る材料をしぼる・計る台3つ・同じ材料はまとめて）"], ["3.16.1", "2026-11-30", "iPadで計量スプーン・渡す係が見切れるのを修正"], ["3.16.0", "2026-11-30", "オリジナルメニュー・料理アルバム・練習モード・ログインボーナス・成績グラフ"], ["3.15.0", "2026-11-30", "今日のミッション・今週のランキング・いつものメンバー（招待）・対戦"], ["3.14.0", "2026-11-30", "NPCにおまかせ・お客のリクエスト・天気と時間帯・予約のお客"], ["3.13.0", "2026-11-30", "計る係をやさしく、レジのお釣りを数字入力に"], ["3.12.0", "2026-11-30", "お店カレンダーをゲーム内に追加"], ["3.11.0", "2026-11-30", "全13店にメニューを5品ずつ追加（計65品）"], ["3.10.0", "2026-11-30", "洋食屋を追加（25品）"], ["3.9.0", "2026-11-29", "クレープ屋を追加（25品）"], ["3.8.0", "2026-11-29", "うどん・そば屋を追加（25品）"], ["3.7.0", "2026-11-29", "計る係・レジ係を追加（全9係）"], ["3.6.0", "2026-11-29", "ひとりプレイの観戦・幽霊で手伝う、自由メッセージ"], ["3.5.0", "2026-11-29", "団体を3人組に、団体なしモード、ミニゲームでも★"], ["3.4.0", "2026-11-29", "メニュー追加（ステージごとに3品ずつ）、看板メニュー、内装、看板ペット、称号・実績"], ["3.3.0", "2026-11-29", "団体のお客、コース料理、協力ボーナス、観戦・応援モード"], ["3.2.0", "2026-11-29", "モード（ゆっくり・1人ずつ・待ち時間なし）"], ["3.1.0", "2026-11-29", "帽子150種類・服150種類、ランキングの不具合修正（サーバーから読む）と10秒ごとの更新"], ["3.0.0", "2026-11-29", "強化は自分で買ったものが効く、強化14種類、ミニゲーム13種類、ミニゲームごとのランキング"], ["2.12.0", "2026-11-26", "メニュー30品追加、ミニゲーム追加（料理さがし）"], ["2.11.0", "2026-11-26", "メニュー30品・新材料10種、ミニゲーム追加（材料おぼえ・注文おぼえ）"], ["2.10.0", "2026-11-26", "メニュー30品追加、ミニゲーム追加（なぞり飾り・焼き加減ストップ）"], ["2.9.0", "2026-11-25", "メニュー30品追加、ミニゲーム追加（お皿洗い・材料キャッチ）"], ["2.8.0", "2026-11-25", "○時○分までに終わる人数、あと約○分の表示"], ["2.7.0", "2026-11-25", "お客5人モード、ミニゲーム（連打・ぐるぐる・料理クイズ）"], ["2.6.0", "2026-11-25", "お店の強化、料理図鑑、結果のハイライト、スタンプカード、季節のイベント"], ["2.5.0", "2026-11-25", "全部のお店にメニュー追加（30品）、新しい材料5つ"], ["2.4.0", "2026-11-25", "全部のお店にメニュー追加（30品）"], ["2.3.0", "2026-11-25", "全部のお店にメニュー追加（31品）"], ["2.2.0", "2026-11-24", "新しいお店6つ（ラーメン・ピザ・カレー・パンケーキ・たこ焼き・ぎょうざ）、全部のお店のメニューを7つに"], ["2.1.0", "2026-11-24", "お店が3日ごとに交代"], ["2.0.1", "2026-11-24", "夜・祭り・雪のお店をなくす"], ["2.0.0", "2026-11-24", "混ぜる係・洗う係・飾る係を追加（ぐるぐる・ゴシゴシ・なぞる）、係の自動わりあて、ステージで係が増える、ホストが係をON/OFF"], ["1.9.0", "2026-11-24", "遊び方ページ"], ["1.8.0", "2026-11-24", "通信待ちの表示、ホスト交代のお知らせ"], ["1.7.0", "2026-11-24", "今週のチャレンジ（達成で★3）"], ["1.6.0", "2026-11-24", "難しさ（やさしい・ふつう）、ガイドのON/OFF、結果に一人ひとりの活躍"], ["1.5.0", "2026-11-23", "はじめての人向けガイド（次にやることを指でさす）"], ["1.4.0", "2026-11-23", "仲間にひとこと（ありがとう・ナイス・急いで・手伝って・待って・了解）"], ["1.3.0", "2026-11-23", "急ぎのお客、ラッシュ、連続ボーナス、ステージごとの最高記録"], ["1.2.0", "2026-11-23", "iPhone表示修正、お客を増量、切る・焼くの仕事量を均等に、パン生地に切る工程"], ["1.1.0", "2026-11-23", "大人も楽しめる見た目に、ドラッグ・連打・長押しの操作に"], ["1.0.0", "2026-11-23", "はじめての公開"]];
 function renderLog(){
   const o = overlay(`<h3>アップデートのログ</h3><div class="lead small">いまのバージョン v${APP_VER}</div><div class="uplog">${CHANGELOG.map(([v, d, t], i) => `<div class="upl ${i === 0 ? 'new' : ''}"><div class="uplh"><b>v${esc(v)}</b><small>${esc(d.replace(/-/g, '/'))}</small>${i === 0 ? '<em>最新</em>' : ''}</div><ul>${t.split(/[、，,]/).map(x => x.trim()).filter(Boolean).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div><div class="ov-btns"><button class="btn green" data-ul="x">閉じる</button></div>`, 'logov');
   o.onclick = e => { if (e.target.closest('[data-ul]')){ sfx('tap'); closeOv(); } };
@@ -9133,7 +9157,7 @@ if (curScreen === 'title') renderTitle();
    ===================================================================== */
 const OFFI_NAME = 'おれ';
 const isOffi = name => String(name || '').trim() === OFFI_NAME;
-const ADM = {ok:false, users:[], sel:null, tab:'users', q:''};
+const ADM = {ok:false, users:[], sel:null, tab:'users', q:'', img:{}, cfg:{}};
 const OFFI_TAG = '<span class="offi" data-offi>運営・公式</span>';
 
 /* ---------- マーク：画面のどこでも「おれ」の横につける ---------- */
@@ -9169,13 +9193,14 @@ function admListen(){
     const since = id === '_all' ? ADM_SINCE : 0;
     const done = new Set(ADM_DONE()), news = (Array.isArray(d.ops) ? d.ops : []).filter(o => o && o.id && !done.has(o.id) && (o.t || 0) >= since);
     if (!news.length) return;
-    news.forEach(o => { done.add(o.id); try { admRun(o); } catch(e){} });
+    news.forEach(o => { done.add(o.id); try { admRun(o, id); } catch(e){} });
     LSJ.set('nk:admDone', [...done].slice(-400));
   }, () => {}));
 }
 const clampN = (v, lo, hi) => Math.max(lo, Math.min(hi, Math.round(+v || 0)));
-function admRun(o){
-  if (o.k === 'notice'){ admNotice(String(o.v || '').slice(0, 300)); return; }
+function admRun(o, docId){
+  if (o.k === 'notice'){ admNotice(String(o.v || '').slice(0, 300), false, o.img); return; }
+  if (o.k === 'code'){ codeOp(o, docId); return; }
   if (o.k === 'gift'){ const n = clampN(o.v, 1, 100000); WALLET.add(n); admNotice(`運営からコインのプレゼント：${n}コイン`, true); return; }
   if (o.k === 'set'){ const n = clampN(o.v, 0, 9999999); LSJ.set('nk:wallet', n); admNotice(`運営がコインを ${n} にしました`); return; }
   if (o.k === 'cmd'){ const r = runCmd(String(o.v || '')); if (r.msg) admNotice(r.msg); }
@@ -9196,11 +9221,12 @@ function runCmd(line){
   if (!c) return {ok:false, msg:''};
   const m = c.f(a); return {ok:m !== undefined, msg:m || ''};
 }
-function admNotice(t, gift){
-  if (!t) return; sfx(gift ? 'star' : 'pop');
+function admNotice(t, gift, img){
+  if (!t && !img) return; sfx(gift ? 'star' : 'pop');
   const box = $('#admNote') || (() => { const b = elm('<div id="admNote" class="admnote"></div>'); document.body.append(b); return b; })();
-  const n = elm(`<div class="admn"><div class="admh">${OFFI_TAG}<b>お知らせ</b><button aria-label="閉じる">×</button></div><p>${esc(t)}</p></div>`);
+  const n = elm(`<div class="admn"><div class="admh">${OFFI_TAG}<b>お知らせ</b><button aria-label="閉じる">×</button></div>${t ? `<p>${esc(t)}</p>` : ''}${img ? '<div class="admimgv loading">写真を読みこみ中</div>' : ''}</div>`);
   n.querySelector('button').onclick = () => n.remove(); box.append(n);
+  if (img) admImgLoad(img).then(d => { const v = $('.admimgv', n); if (!v) return; if (!d){ v.textContent = '写真を読みこめなかった'; return; } v.className = 'admimgv'; v.innerHTML = `<img src="${d}" alt="お知らせの写真">`; v.onclick = () => { const o = overlay(`<img class="phimg" src="${d}" alt="写真"><div class="ov-btns"><button class="btn green" data-iv="x">閉じる</button></div>`); o.onclick = e => { if (e.target.closest('[data-iv]')) closeOv(); }; }; });
 }
 function banShow(){
   let s = $('#banscr');
@@ -9218,6 +9244,7 @@ async function admGate(){
   try { await whenFB(); } catch(e){ toastMsg('インターネットにつながっていない'); return; }
   let cfg = {}; try { const s = await FBX.getDoc(FBX.doc(FBX.db, 'nakayoshiAdmin', '_cfg')); cfg = s.exists() ? s.data() : {}; } catch(e){}
   const saved = LSJ.get('nk:admOK', '');
+  ADM.cfg = cfg;
   if (cfg.h && saved === cfg.h){ ADM.ok = true; renderAdmin(); return; }
   const setup = !cfg.h;
   const o = overlay(`<h3>${OFFI_TAG} 運営の画面</h3><div class="lead small">${setup ? 'はじめに暗証番号を決める（4〜12けたの数字）。この番号を知っている人だけが運営の操作をできる。' : '暗証番号を入れる'}</div>
@@ -9242,6 +9269,7 @@ async function admLoad(){
     const [us, ad] = await Promise.all([FBX.getDocsFromServer(FBX.query(FBX.collection(FBX.db, 'nakayoshiUsers'), FBX.orderBy('last', 'desc'), FBX.limit(300))), FBX.getDocsFromServer(FBX.collection(FBX.db, 'nakayoshiAdmin'))]);
     const ban = {}; ad.forEach(x => { if (x.data().ban) ban[x.id] = x.data().banMsg || ''; });
     ADM.users = []; us.forEach(x => ADM.users.push(Object.assign({id:x.id, ban:x.id in ban, banMsg:ban[x.id] || ''}, x.data())));
+    await admMoreUsers(ban);
   } catch(e){ toastMsg('読みこめなかった'); }
 }
 const agoTxt = t => { const m = Math.round((Date.now() - (t || 0)) / 60000); return m < 2 ? 'いま' : m < 60 ? `${m}分前` : m < 1440 ? `${Math.round(m / 60)}時間前` : `${Math.round(m / 1440)}日前`; };
@@ -9252,15 +9280,16 @@ async function renderAdmin(reload = true){
   const list = ADM.users.filter(x => !ADM.q || String(x.name || '').includes(ADM.q) || x.id.includes(ADM.q));
   $('#adminscr').innerHTML = `<div class="topbar"><button class="btn round" data-ad="back" aria-label="戻る"><span class="ic mono">${ICON.back()}</span></button><h2>運営の画面</h2>${OFFI_TAG}<button class="btn sm" data-ad="reload">更新</button></div>
     <div class="admwrap">
-      <div class="admcol"><div class="seg sm"><button data-adt="users" class="${ADM.tab === 'users' ? 'on' : ''}">ユーザー ${ADM.users.length}</button><button data-adt="all" class="${ADM.tab === 'all' ? 'on' : ''}">全員に送る</button><button data-adt="cmd" class="${ADM.tab === 'cmd' ? 'on' : ''}">コマンド一覧</button></div>
-        ${ADM.tab === 'users' ? `<input class="rkq" id="admq" placeholder="名前・IDでさがす" value="${esc(ADM.q)}"><div class="admlist">${list.map(x => `<button class="admu ${x.id === ADM.sel ? 'on' : ''} ${x.ban ? 'ban' : ''}" data-adu="${x.id}"><b>${esc(x.name || '（名前なし）')}</b>${x.id === PID ? '<em>自分</em>' : ''}${x.ban ? '<em class="bn">停止中</em>' : ''}<small>${x.coins || 0}コイン・★${x.stars || 0}・${agoTxt(x.last)}</small></button>`).join('') || '<div class="loading">いない</div>'}</div>`
-        : ADM.tab === 'all' ? `<div class="admbox"><h4>全員にお知らせ</h4><textarea id="admAllMsg" maxlength="300" placeholder="お知らせの内容"></textarea><button class="btn green" data-ad="allnotice">全員に送る</button>
+      <div class="admcol"><div class="seg sm"><button data-adt="users" class="${ADM.tab === 'users' ? 'on' : ''}">ユーザー ${ADM.users.length}</button><button data-adt="all" class="${ADM.tab === 'all' ? 'on' : ''}">全員に送る</button><button data-adt="cmd" class="${ADM.tab === 'cmd' ? 'on' : ''}">コマンド一覧</button><button data-adt="code" class="${ADM.tab === 'code' ? 'on' : ''}">カスタム（コード）</button></div>
+        ${ADM.tab === 'users' ? `<input class="rkq" id="admq" placeholder="名前・IDでさがす" value="${esc(ADM.q)}"><div class="admlist">${list.map(x => `<button class="admu ${x.id === ADM.sel ? 'on' : ''} ${x.ban ? 'ban' : ''}" data-adu="${x.id}"><b>${esc(x.name || '（名前なし）')}</b>${x.id === PID ? '<em>自分</em>' : ''}${x.ban ? '<em class="bn">停止中</em>' : ''}${x.old ? '<em class="old">古いバージョン</em>' : ''}<small>${x.old ? `${esc(x.from)}・` : `${x.coins || 0}コイン・★${x.stars || 0}・`}${agoTxt(x.last)}</small></button>`).join('') || '<div class="loading">いない</div>'}</div>`
+        : ADM.tab === 'all' ? `<div class="admbox"><h4>全員にお知らせ</h4><textarea id="admAllMsg" maxlength="300" placeholder="お知らせの内容（写真をはりつけてもOK）"></textarea>${admImgZone('all')}<button class="btn green" data-ad="allnotice">全員に送る</button>
             <h4>全員にコインのプレゼント</h4><div class="admrow"><input id="admAllGift" type="text" inputmode="numeric" placeholder="コイン"><button class="btn green" data-ad="allgift">全員に送る</button></div></div>`
-        : `<div class="admbox"><h4>その他（コマンド）で使えるもの</h4><ul class="cmdl">${Object.entries(CMDS).map(([k, c]) => `<li><code>${k}</code>${esc(c.h)}</li>`).join('')}</ul><p class="small">ここにないコマンドは動かない（安全のため、好きなプログラムは動かせない）。</p></div>`}
+        : ADM.tab === 'code' ? codeTab()
+        : `<div class="admbox"><h4>その他（コマンド）で使えるもの</h4><ul class="cmdl">${Object.entries(CMDS).map(([k, c]) => `<li><code>${k}</code>${esc(c.h)}</li>`).join('')}</ul><p class="small">ここにないコマンドは動かない。自由なプログラムは「カスタム（コード）」でパスキーを使って動かす。</p>${patTable()}</div>`}
       </div>
       <div class="admcol">${u ? `<div class="admbox"><h3><span class="noffi">${esc(u.name || '（名前なし）')}</span>${isOffi(u.name) ? OFFI_TAG : ''}</h3><div class="small">ID ${esc(u.id)}・${u.coins || 0}コイン・★${u.stars || 0}・v${esc(u.ver || '?')}・${agoTxt(u.last)}</div>
           <h4>アカウント</h4><div class="admrow">${u.ban ? `<span class="bn">停止中${u.banMsg ? `：${esc(u.banMsg)}` : ''}</span><button class="btn green" data-ad="unban">アカウントを復元</button>` : `<input id="admBanMsg" maxlength="120" placeholder="停止の理由（相手に出る）"><button class="btn red" data-ad="ban">アカウントを停止</button>`}</div>
-          <h4>お知らせを送る</h4><div class="admrow"><input id="admMsg" maxlength="300" placeholder="お知らせの内容"><button class="btn green" data-ad="notice">送る</button></div>
+          <h4>お知らせを送る</h4><div class="admrow"><input id="admMsg" maxlength="300" placeholder="お知らせの内容（写真をはりつけてもOK）"><button class="btn green" data-ad="notice">送る</button></div>${admImgZone('one')}
           <h4>コインのプレゼント</h4><div class="admrow"><input id="admGift" type="text" inputmode="numeric" placeholder="あげるコイン"><button class="btn green" data-ad="gift">プレゼント</button></div>
           <h4>コインの変更</h4><div class="admrow"><input id="admSet" type="text" inputmode="numeric" placeholder="何コインにするか"><button class="btn" data-ad="set">変更</button></div>
           <h4>その他（コマンド）</h4><div class="admrow"><input id="admCmd" maxlength="120" placeholder="例：coins +100 ／ stars +5 ／ reload"><button class="btn" data-ad="cmd">実行</button></div><div class="small">使えるコマンドは左の「コマンド一覧」</div></div>`
@@ -9283,12 +9312,12 @@ $('#adminscr').addEventListener('click', async e => {
   if (b.dataset.adu){ ADM.sel = b.dataset.adu; ADM.tab = 'users'; renderAdmin(false); return; }
   const k = b.dataset.ad, val = id => ($('#' + id) ? $('#' + id).value : '').trim(), u = ADM.users.find(x => x.id === ADM.sel);
   const done = async (p, msg) => { b.disabled = true; try { await p; toastMsg(msg); } catch(err){ toastMsg('送れなかった'); } await renderAdmin(); };
-  if (k === 'allnotice'){ const m = val('admAllMsg'); if (!m) return toastMsg('内容を入れて'); if (!(await ask(`全員に「${m.slice(0, 20)}」を送る？`, '送る'))) return; return done(admPush('_all', {k:'notice', v:m}), '全員に送った'); }
+  if (k === 'allnotice'){ const m = val('admAllMsg'); if (!m && !ADM.img.all) return toastMsg('内容か写真を入れて'); if (!(await ask(`全員に「${(m || '写真').slice(0, 20)}」を送る？`, '送る'))) return; return done((async () => { const img = await admImgSave('all'); await admPush('_all', Object.assign({k:'notice', v:m}, img ? {img} : {})); })(), '全員に送った'); }
   if (k === 'allgift'){ const n = clampN(val('admAllGift'), 0, 100000); if (!n) return toastMsg('数字を入れて'); if (!(await ask(`全員に${n}コインを送る？`, '送る'))) return; return done(admPush('_all', {k:'gift', v:n}), '全員に送った'); }
   if (!u) return;
   if (k === 'ban'){ if (!(await ask(`「${u.name}」を停止する？`, '停止'))) return; return done(admPush(u.id, null, {ban:true, banMsg:val('admBanMsg')}), '停止した'); }
   if (k === 'unban') return done(admPush(u.id, null, {ban:false, banMsg:''}), '復元した');
-  if (k === 'notice'){ const m = val('admMsg'); if (!m) return toastMsg('内容を入れて'); return done(admPush(u.id, {k:'notice', v:m}), '送った'); }
+  if (k === 'notice'){ const m = val('admMsg'); if (!m && !ADM.img.one) return toastMsg('内容か写真を入れて'); return done((async () => { const img = await admImgSave('one'); await admPush(u.id, Object.assign({k:'notice', v:m}, img ? {img} : {})); })(), '送った'); }
   if (k === 'gift'){ const n = clampN(val('admGift'), 0, 100000); if (!n) return toastMsg('数字を入れて'); return done(admPush(u.id, {k:'gift', v:n}), `${n}コイン送った`); }
   if (k === 'set'){ const t = val('admSet'); if (!/^\d+$/.test(t)) return toastMsg('数字を入れて'); return done(admPush(u.id, {k:'set', v:clampN(t, 0, 9999999)}), '変更した'); }
   if (k === 'cmd'){ const c = val('admCmd'), w = (c.split(/\s+/)[0] || '').toLowerCase(); if (!CMDS[w]) return toastMsg('そのコマンドはない'); return done(admPush(u.id, {k:'cmd', v:c}), '実行した'); }
@@ -9379,6 +9408,283 @@ handleFx = function(st){
   }
   _handleFx25(st);
 };
+
+/* =====================================================================
+   運営の画面の追加
+   - お知らせに写真（選ぶ・はりつけ）
+   - 遊んでいる人を全員一覧に（名簿＋ランキング＋部屋から集める）
+   - pat の柄の一覧
+   - カスタム（コード）：パスキーで署名したコードだけ、各端末が確かめてから動かす
+       ・動かす場所は、ほかのデータにさわれない箱（sandbox の iframe）
+       ・できることは api（コイン・★・ゲームのデータ・お知らせなど）だけ
+   - 新しいバージョンが出たら知らせる
+   ===================================================================== */
+/* ---------- 写真 ---------- */
+function admImgZone(k){
+  const d = ADM.img[k];
+  return `<div class="admimg" data-imgzone="${k}">${d ? `<span class="admth"><img src="${d}" alt=""><button data-imgx="${k}" aria-label="写真を消す">×</button></span>` : ''}
+    <label class="btn sm"><input type="file" accept="image/*" data-imgf="${k}" hidden>写真を選ぶ</label><small>コピーした写真は、ここか文の欄にはりつけ（⌘V・長押しでペースト）</small></div>`;
+}
+function admImgRefresh(k){ const z = $(`[data-imgzone="${k}"]`); if (z) z.outerHTML = admImgZone(k); }
+function shrinkImg(file, max = 1024){
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file), im = new Image();
+    im.onload = () => { let w = im.naturalWidth, h = im.naturalHeight; const r = Math.min(1, max / Math.max(w, h)); w = Math.round(w * r); h = Math.round(h * r);
+      const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.drawImage(im, 0, 0, w, h); URL.revokeObjectURL(url);
+      let q = .82, d = c.toDataURL('image/jpeg', q); while (d.length > 650000 && q > .35){ q -= .12; d = c.toDataURL('image/jpeg', q); }
+      if (d.length > 900000) return rej(new Error('big')); res(d); };
+    im.onerror = () => { URL.revokeObjectURL(url); rej(new Error('img')); }; im.src = url;
+  });
+}
+async function admImgSet(k, file){
+  if (!file || !/^image\//.test(file.type)) return;
+  try { ADM.img[k] = await shrinkImg(file); admImgRefresh(k); toastMsg('写真を入れた'); } catch(e){ toastMsg('この写真は使えなかった'); }
+}
+async function admImgSave(k){
+  const d = ADM.img[k]; if (!d) return '';
+  const id = 'img' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  await FBX.setDoc(FBX.doc(FBX.db, 'nakayoshiAdminImg', id), {d, t:Date.now(), by:PID});
+  delete ADM.img[k]; return id;
+}
+const IMG_CACHE = {};
+async function admImgLoad(id){
+  if (IMG_CACHE[id]) return IMG_CACHE[id];
+  try { const s = await FBX.getDoc(FBX.doc(FBX.db, 'nakayoshiAdminImg', String(id))); const d = s.exists() ? s.data().d : ''; if (/^data:image\/(jpeg|png|webp|gif);base64,/.test(d)) return IMG_CACHE[id] = d; } catch(e){}
+  return '';
+}
+$('#adminscr').addEventListener('change', e => { const k = e.target.dataset && e.target.dataset.imgf; if (k && e.target.files[0]) admImgSet(k, e.target.files[0]); });
+$('#adminscr').addEventListener('click', e => { const x = e.target.closest('[data-imgx]'); if (x){ e.stopPropagation(); delete ADM.img[x.dataset.imgx]; admImgRefresh(x.dataset.imgx); } }, true);
+$('#adminscr').addEventListener('paste', e => {
+  const f = [...(e.clipboardData ? e.clipboardData.items : [])].find(i => i.kind === 'file' && /^image\//.test(i.type)); if (!f) return;
+  const k = e.target.closest('#admAllMsg,[data-imgzone="all"]') || ADM.tab === 'all' && !ADM.sel ? 'all' : $('#admMsg') ? 'one' : 'all';
+  e.preventDefault(); admImgSet(e.target.id === 'admAllMsg' ? 'all' : k, f.getAsFile());
+});
+
+/* ---------- 遊んでいる人を全員集める ---------- */
+async function admMoreUsers(ban){
+  const have = new Set(ADM.users.map(u => u.id)), more = {};
+  const add = (id, name, last, from) => { if (!id || have.has(id)) return; const m = more[id]; if (!m || (last || 0) > m.last) more[id] = {id, name:name || '', last:last || 0, from, old:true, ban:id in ban, banMsg:ban[id] || ''}; };
+  /* ランキング（ミニゲーム・週間） */
+  if (FBX.collectionGroup) try { const s = await FBX.getDocsFromServer(FBX.query(FBX.collectionGroup(FBX.db, 's'), FBX.limit(3000))); s.forEach(x => { const d = x.data(); add(x.id, d.name, d.at, 'ランキング'); }); } catch(e){}
+  /* 部屋（いま・さいきん遊んだ部屋の人） */
+  try { const s = await FBX.getDocsFromServer(FBX.query(FBX.collection(FBX.db, ROOT), FBX.orderBy('upd', 'desc'), FBX.limit(60)));
+    s.forEach(x => { const d = x.data(); let st = null; try { st = JSON.parse(d.s); } catch(e){} if (st && st.players) Object.entries(st.players).forEach(([id, p]) => add(id, p.name, d.upd, '部屋')); }); } catch(e){}
+  /* いつものメンバー・みんなのお店 */
+  try { const s = await FBX.getDocsFromServer(FBX.collection(FBX.db, 'nakayoshiPub')); s.forEach(x => { const d = x.data(); add(d.host, d.hn, d.upd, 'みんなのお店'); }); } catch(e){}
+  ADM.users = ADM.users.concat(Object.values(more).sort((a, b) => b.last - a.last));
+}
+
+/* ---------- pat（エプロンの柄）の一覧 ---------- */
+const RAR_JA = {N:'ノーマル', R:'レア', SR:'スーパーレア', L:'でんせつ'};
+function patTable(){
+  return `<details class="pattab"><summary>pat で使う柄のID（${PATS.length}こ）</summary><p class="small">pat は「エプロンの柄（ガチャで出るもの）」をプレゼントするコマンド。例：<code>pat ${PATS[0].id}</code></p>
+    <div class="patgrid">${PATS.map(p => `<span><i style="background:${p.c}"></i><b>${p.id}</b>${esc(p.n)}<small>${RAR_JA[p.r] || p.r}</small></span>`).join('')}</div></details>`;
+}
+
+/* ---------- パスキー ---------- */
+const b64u = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const ub64 = s => { s = String(s).replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return Uint8Array.from(atob(s), c => c.charCodeAt(0)); };
+const sha256 = async data => new Uint8Array(await crypto.subtle.digest('SHA-256', typeof data === 'string' ? new TextEncoder().encode(data) : data));
+const randB = n => crypto.getRandomValues(new Uint8Array(n));
+function derToRaw(der){
+  let i = 2; if (der[1] & 0x80) i += der[1] & 0x7f;
+  const part = () => { i++; const len = der[i++]; let v = der.slice(i, i + len); i += len; while (v.length > 32 && v[0] === 0) v = v.slice(1); const o = new Uint8Array(32); o.set(v, 32 - v.length); return o; };
+  const r = part(), s = part(), out = new Uint8Array(64); out.set(r); out.set(s, 32); return out;
+}
+const pkOK = () => !!(window.PublicKeyCredential && navigator.credentials && crypto.subtle);
+async function admCfg(){ try { const s = await FBX.getDoc(FBX.doc(FBX.db, 'nakayoshiAdmin', '_cfg')); return s.exists() ? s.data() : {}; } catch(e){ return {}; } }
+async function pkSign(cid, payload){
+  const a = await navigator.credentials.get({publicKey:{challenge:await sha256(payload), allowCredentials:[{type:'public-key', id:ub64(cid)}], userVerification:'required', timeout:90000, rpId:location.hostname}});
+  return {ad:b64u(a.response.authenticatorData), cd:b64u(a.response.clientDataJSON), s:b64u(a.response.signature)};
+}
+async function pkVerify(payload, sig, pk){
+  try {
+    if (!sig || !pk) return false;
+    const cd = JSON.parse(new TextDecoder().decode(ub64(sig.cd)));
+    if (cd.type !== 'webauthn.get' || cd.challenge !== b64u(await sha256(payload))) return false;
+    const ad = ub64(sig.ad), rp = await sha256(location.hostname);
+    if (rp.some((v, i) => v !== ad[i]) || !(ad[32] & 0x04)) return false;            // このサイトのパスキーで、本人確認ずみ
+    const key = await crypto.subtle.importKey('spki', ub64(pk), {name:'ECDSA', namedCurve:'P-256'}, false, ['verify']);
+    const data = new Uint8Array(ad.length + 32); data.set(ad); data.set(await sha256(ub64(sig.cd)), ad.length);
+    return await crypto.subtle.verify({name:'ECDSA', hash:'SHA-256'}, key, derToRaw(ub64(sig.s)), data);
+  } catch(e){ return false; }
+}
+async function pkRegister(){
+  if (!pkOK()) return toastMsg('この端末はパスキーが使えない');
+  const cfg = await admCfg();
+  try {
+    const cred = await navigator.credentials.create({publicKey:{challenge:randB(32), rp:{name:'なかよしキッチン 運営', id:location.hostname}, user:{id:randB(16), name:'nk-admin', displayName:'おれ（なかよしキッチン運営）'},
+      pubKeyCredParams:[{type:'public-key', alg:-7}], authenticatorSelection:{userVerification:'required', residentKey:'preferred'}, timeout:90000, attestation:'none'}});
+    const r = cred.response; if (!r.getPublicKey || r.getPublicKeyAlgorithm() !== -7) return toastMsg('このパスキーは使えない');
+    const pk = b64u(r.getPublicKey()), cid = b64u(cred.rawId), patch = {pk, cid, pkAt:Date.now()};
+    /* 前のパスキーがあれば、そのパスキーで「新しいのに変える」と署名（前からいる端末も、新しいパスキーを信じられるように） */
+    if (cfg.pk && cfg.cid){ toastMsg('前のパスキーで確認する'); try { patch.rot = await pkSign(cfg.cid, 'rotate:' + pk); patch.prev = cfg.pk; } catch(e){ toastMsg('前のパスキーで確認できなかった（前からいる端末ではコードが動かない）'); } }
+    await FBX.setDoc(FBX.doc(FBX.db, 'nakayoshiAdmin', '_cfg'), Object.assign({}, cfg, patch));
+    ADM.cfg = Object.assign({}, cfg, patch); toastMsg('パスキーを登録した'); renderAdmin(false);
+  } catch(e){ toastMsg('パスキーを登録できなかった'); }
+}
+/* 受け取る側：はじめて見たパスキーを覚えて、それ以外は（前のパスキーの署名つきで変えたとき以外）信じない */
+async function trustedPk(cfg){
+  const pin = LSJ.get('nk:admPk', '');
+  if (!cfg.pk) return pin;
+  if (!pin){ LSJ.set('nk:admPk', cfg.pk); return cfg.pk; }
+  if (pin === cfg.pk) return pin;
+  if (cfg.prev === pin && await pkVerify('rotate:' + cfg.pk, cfg.rot, pin)){ LSJ.set('nk:admPk', cfg.pk); return cfg.pk; }
+  return pin;
+}
+const codePayload = o => JSON.stringify(['nk-code', o.id, o.v, o.t, o.tg]);
+async function codeOp(o, docId){
+  if (!o.sig || o.tg !== docId) return;
+  const pk = await trustedPk(await admCfg());
+  if (!(await pkVerify(codePayload(o), o.sig, pk))) return;               // 運営のパスキーの署名がないものは動かさない
+  const r = await sandboxRun(String(o.v || ''));
+  FBX.setDoc(FBX.doc(FBX.db, 'nakayoshiAdminRes', `${o.id}_${PID}`), {op:o.id, pid:PID, name:ME.name || '', at:Date.now(), out:r.out.slice(0, 50).map(x => String(x).slice(0, 300)), err:r.err ? String(r.err).slice(0, 300) : '', ret:r.ret == null ? '' : String(r.ret).slice(0, 300)}).catch(() => {});
+}
+/* ---------- 箱の中でコードを動かす ---------- */
+const PROTECT = ['nk:admOK', 'nk:admPk', 'nk:admDone', 'nk:admSince', 'nk:banned', 'nk:pid'];
+const okKey = k => typeof k === 'string' && k.startsWith('nk:') && !PROTECT.includes(k);
+const SB_API = {
+  info:() => ({pid:PID, name:ME.name, coins:WALLET.get(), stars:totalStars(), ver:APP_VER, screen:curScreen}),
+  coins:() => WALLET.get(), setCoins:n => { LSJ.set('nk:wallet', clampN(n, 0, 9999999)); return WALLET.get(); }, addCoins:n => { WALLET.add(clampN(n, -9999999, 9999999)); return WALLET.get(); },
+  addStars:n => { LSJ.set('nk:admstar', (+LSJ.get('nk:admstar', 0) || 0) + clampN(n, -10000, 10000)); return totalStars(); },
+  ticket:n => { LSJ.set('nk:ticket', Math.max(0, TICKETS() + clampN(n, -100, 100))); return TICKETS(); },
+  pat:id => { if (!PATS.find(p => p.id === id)) return false; patAdd(id, 1); return true; },
+  name:n => { const v = String(n || '').trim().slice(0, 8); if (!v) return false; ME.name = v; saveMe(); if (NET.st) updateMe(); return v; },
+  toast:t => { toastMsg(String(t).slice(0, 80)); return true; }, notice:t => { admNotice(String(t).slice(0, 300)); return true; },
+  get:k => okKey(k) ? LSJ.get(k, null) : null, set:(k, v) => { if (!okKey(k)) return false; LSJ.set(k, v); return true; }, del:k => { if (!okKey(k)) return false; localStorage.removeItem(k); return true; },
+  keys:() => Object.keys(localStorage).filter(okKey),
+  title:() => { if (curScreen === 'title') renderTitle(); return true; }, reload:() => { setTimeout(() => hardReload(), 800); return true; }
+};
+function sandboxRun(code, ms = 15000){
+  return new Promise(res => {
+    const ch = 'sb' + Math.random().toString(36).slice(2), f = document.createElement('iframe');
+    f.setAttribute('sandbox', 'allow-scripts'); f.style.cssText = 'position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;left:-10px;top:-10px';
+    f.srcdoc = `<!DOCTYPE html><script>
+      const CH=${JSON.stringify(ch)}, out=[]; let n=0;
+      const P=(k,a)=>new Promise(r=>{const rid=++n;const h=e=>{if(e.data&&e.data.ch===CH&&e.data.rid===rid){removeEventListener('message',h);r(e.data.v);}};addEventListener('message',h);parent.postMessage({ch:CH,rid,k,a:a||[]},'*');});
+      const api=new Proxy({},{get:(t,k)=>k==='log'?(...a)=>{out.push(a.map(x=>typeof x==='string'?x:JSON.stringify(x)).join(' '));}:(...a)=>P(k,a)});
+      addEventListener('message',async e=>{if(!e.data||e.data.ch!==CH||e.data.run==null)return;
+        try{const r=await (new Function('api','"use strict";return (async()=>{\\n'+e.data.run+'\\n})();'))(api);parent.postMessage({ch:CH,done:1,out,ret:r===undefined?null:(typeof r==='string'?r:JSON.stringify(r))},'*');}
+        catch(err){parent.postMessage({ch:CH,done:1,out,err:String(err&&err.message||err)},'*');}});
+      parent.postMessage({ch:CH,ready:1},'*');<\/script>`;
+    let fin = false;
+    const end = r => { if (fin) return; fin = true; removeEventListener('message', h); clearTimeout(to); f.remove(); res(Object.assign({out:[], err:'', ret:null}, r)); };
+    const h = e => {
+      if (e.source !== f.contentWindow || !e.data || e.data.ch !== ch) return;
+      if (e.data.ready){ f.contentWindow.postMessage({ch, run:code}, '*'); return; }
+      if (e.data.done){ end(e.data); return; }
+      if (e.data.rid){ let v = null; const fn = SB_API[e.data.k]; try { v = fn ? fn(...(e.data.a || [])) : {error:'その api はない'}; } catch(err){ v = {error:String(err)}; } f.contentWindow.postMessage({ch, rid:e.data.rid, v:JSON.parse(JSON.stringify(v === undefined ? null : v))}, '*'); }
+    };
+    addEventListener('message', h); const to = setTimeout(() => end({err:'時間切れ（15秒）'}), ms);
+    document.body.append(f);
+  });
+}
+
+/* ---------- 運営の画面：カスタム（コード） ---------- */
+const CODE_EX = [['コインを100ふやす', 'await api.addCoins(100);\napi.log(await api.coins());'], ['お知らせを出す', "await api.notice('こんにちは！運営です');"], ['ようすを見る', 'api.log(await api.info());'],
+  ['★を5つ', 'await api.addStars(5);'], ['データのキー一覧', 'api.log(await api.keys());']];
+function codeTab(){
+  const c = ADM.cfg || {}, u = ADM.users.find(x => x.id === ADM.sel);
+  if (!pkOK()) return '<div class="admbox"><h4>カスタム（コード）</h4><p>この端末（ブラウザ）はパスキーが使えない。</p></div>';
+  if (!c.pk) return `<div class="admbox"><h4>カスタム（コード）</h4><p>自由なコードを相手の端末で動かすには、はじめにパスキー（Face ID・Touch ID など）を登録する。登録したパスキーで署名したコードだけが動く（ほかの人がまねして送っても動かない）。</p><button class="btn green" data-pk="reg">パスキーを登録</button></div>`;
+  return `<div class="admbox"><h4>カスタム（コード）</h4>
+    <div class="admrow"><span>送る先</span><div class="seg sm"><button data-cdt="one" class="${ADM.cdt !== 'all' ? 'on' : ''}" ${u ? '' : 'disabled'}>${u ? esc(u.name || u.id) : '（左で人を選ぶ）'}</button><button data-cdt="all" class="${ADM.cdt === 'all' ? 'on' : ''}">全員</button></div></div>
+    <textarea id="admCode" class="admcode" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="例：await api.addCoins(100);">${esc(ADM.code || '')}</textarea>
+    <div class="admrow">${CODE_EX.map(([t], i) => `<button class="btn sm" data-cex="${i}">${t}</button>`).join('')}</div>
+    <div class="admrow"><button class="btn green" data-pk="run">パスキーで署名して実行</button><button class="btn sm" data-pk="res">結果を見る</button><button class="btn sm" data-pk="reg">パスキーを登録しなおす</button></div>
+    <div id="admRes" class="admres">${ADM.res || ''}</div>
+    <details class="pattab"><summary>使える api</summary><ul class="cmdl">
+      <li><code>api.info()</code>名前・コイン・★・バージョン・いまの画面</li><li><code>api.coins()</code><code>api.setCoins(n)</code><code>api.addCoins(n)</code></li>
+      <li><code>api.addStars(n)</code><code>api.ticket(n)</code><code>api.pat(id)</code><code>api.name(名前)</code></li>
+      <li><code>api.toast(文)</code><code>api.notice(文)</code><code>api.title()</code><code>api.reload()</code></li>
+      <li><code>api.get(key)</code><code>api.set(key, 値)</code><code>api.del(key)</code><code>api.keys()</code>（nk: で始まるゲームのデータだけ）</li>
+      <li><code>api.log(…)</code>結果に出す。すべて await をつけて使う</li></ul>
+      <p class="small">コードは相手の端末の「箱」の中で動くので、ゲームのデータ（nk:）以外や、ほかのアプリのデータにはさわれない。</p></details></div>`;
+}
+async function codeSend(){
+  const code = ($('#admCode') || {}).value || ''; ADM.code = code;
+  if (!code.trim()) return toastMsg('コードを入れて');
+  const tg = ADM.cdt === 'all' ? '_all' : ADM.sel; if (!tg) return toastMsg('送る先を選んで');
+  const c = ADM.cfg || {}; if (!c.cid) return toastMsg('パスキーを登録して');
+  if (tg === '_all' && !(await ask('全員の端末でコードを動かす？', '動かす'))) return;
+  const op = {id:'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), k:'code', v:code, t:Date.now(), tg};
+  try { op.sig = await pkSign(c.cid, codePayload(op)); } catch(e){ return toastMsg('パスキーで署名できなかった'); }
+  const ref = FBX.doc(FBX.db, 'nakayoshiAdmin', tg); let d = {}; try { const s = await FBX.getDoc(ref); d = s.exists() ? s.data() : {}; } catch(e){}
+  const ops = (Array.isArray(d.ops) ? d.ops : []).slice(-60); ops.push(Object.assign({by:PID}, op));
+  try { await FBX.setDoc(ref, Object.assign({}, d, {ops})); } catch(e){ return toastMsg('送れなかった'); }
+  ADM.lastOp = op.id; ADM.res = '<div class="loading">送った。相手の端末が動かすと、ここに結果が出る（「結果を見る」）</div>'; toastMsg('送った'); renderAdmin(false);
+}
+async function codeRes(){
+  if (!ADM.lastOp) return toastMsg('まだ送っていない');
+  try {
+    const s = await FBX.getDocsFromServer(FBX.collection(FBX.db, 'nakayoshiAdminRes')); const rows = [];
+    s.forEach(x => { const d = x.data(); if (d.op === ADM.lastOp) rows.push(d); });
+    ADM.res = rows.length ? rows.map(r => `<div class="admr"><b>${esc(r.name || r.pid)}</b>${r.err ? `<span class="bn">エラー</span><pre>${esc(r.err)}</pre>` : ''}${(r.out || []).length ? `<pre>${esc(r.out.join('\n'))}</pre>` : ''}${r.ret ? `<pre>→ ${esc(r.ret)}</pre>` : ''}${!r.err && !(r.out || []).length && !r.ret ? '<small>動いた</small>' : ''}</div>`).join('') : '<div class="loading">まだ結果がない（相手がゲームを開いていると届く）</div>';
+  } catch(e){ ADM.res = '<div class="loading">読みこめなかった</div>'; }
+  const r = $('#admRes'); if (r) r.innerHTML = ADM.res;
+}
+$('#adminscr').addEventListener('click', e => {
+  const b = e.target.closest('[data-pk],[data-cdt],[data-cex]'); if (!b) return; e.stopPropagation(); sfx('tap');
+  const keep = () => { const t = $('#admCode'); if (t) ADM.code = t.value; };
+  if (b.dataset.cdt){ keep(); ADM.cdt = b.dataset.cdt; renderAdmin(false); return; }
+  if (b.dataset.cex){ ADM.code = CODE_EX[+b.dataset.cex][1]; const t = $('#admCode'); if (t) t.value = ADM.code; return; }
+  if (b.dataset.pk === 'reg'){ keep(); pkRegister(); return; }
+  if (b.dataset.pk === 'run'){ codeSend(); return; }
+  if (b.dataset.pk === 'res'){ codeRes(); return; }
+}, true);
+
+/* ---------- 新しいバージョンが出たら知らせる ---------- */
+const verNum = v => String(v).split('.').map(n => +n || 0).reduce((a, n) => a * 1000 + n, 0);
+let VER_NEW = '';
+async function verCheck(){
+  try {
+    const t = await (await fetch(location.pathname + '?vc=' + Date.now(), {cache:'no-store'})).text();
+    const m = t.match(/const APP_VER = '([\d.]+)'/); if (!m || verNum(m[1]) <= verNum(APP_VER) || VER_NEW === m[1]) return;
+    VER_NEW = m[1]; verBar();
+  } catch(e){}
+}
+function verBar(){
+  if (!VER_NEW || $('#verbar')) return;
+  const b = elm(`<div id="verbar" class="verbar"><span>新しいバージョン v${esc(VER_NEW)} があるよ</span><button class="btn sm green" data-vb="go">新しくする</button><button class="x" data-vb="x" aria-label="閉じる">×</button></div>`);
+  b.onclick = e => { const x = e.target.closest('[data-vb]'); if (!x) return; if (x.dataset.vb === 'go') hardReload(); else b.remove(); };
+  document.body.append(b);
+}
+setTimeout(verCheck, 6000); setInterval(verCheck, 10 * 60e3);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') verCheck(); });
+
+/* ---------- お知らせのメニュー（届いたお知らせを全部とっておく） ---------- */
+const NOTES = () => LSJ.get('nk:notes', []);
+const _admNotice26 = admNotice;
+admNotice = function(t, gift, img){
+  if (!t && !img) return;
+  const l = NOTES(); l.unshift({id:'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 4), t:String(t || ''), img:img || '', gift:!!gift, at:Date.now(), read:false}); LSJ.set('nk:notes', l.slice(0, 100));
+  _admNotice26(t, gift, img); noteBadge();
+};
+const unreadN = () => NOTES().filter(n => !n.read).length;
+function noteBadge(){ const b = $('#title [data-x="notes"] em'); if (b){ const n = unreadN(); b.textContent = n; b.hidden = !n; } }
+const fmtAt = t => { const d = new Date(t); return `${d.getMonth() + 1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`; };
+function renderNotes(){
+  const l = NOTES();
+  $('#notescr').innerHTML = `<div class="topbar"><button class="btn round" data-nt="back" aria-label="戻る"><span class="ic mono">${ICON.back()}</span></button><h2>お知らせ</h2>${l.length ? '<button class="btn sm" data-nt="clear">全部消す</button>' : ''}</div>
+    <div class="ntwrap">${l.length ? l.map(n => `<div class="ntc ${n.read ? '' : 'new'}" data-ntid="${n.id}"><div class="nth">${OFFI_TAG}<b>${n.gift ? 'プレゼント' : 'お知らせ'}</b>${n.read ? '' : '<em>新着</em>'}<small>${fmtAt(n.at)}</small><button class="x" data-ntx="${n.id}" aria-label="消す">×</button></div>${n.t ? `<p>${esc(n.t)}</p>` : ''}${n.img ? `<div class="admimgv loading" data-ntimg="${esc(n.img)}">写真を読みこみ中</div>` : ''}</div>`).join('') : '<div class="loading">お知らせはまだない</div>'}</div>`;
+  show('notescr');
+  $$('#notescr [data-ntimg]').forEach(v => admImgLoad(v.dataset.ntimg).then(d => { if (!d){ v.textContent = '写真を読みこめなかった'; return; } v.className = 'admimgv'; v.innerHTML = `<img src="${d}" alt="お知らせの写真">`; v.onclick = () => { const o = overlay(`<img class="phimg" src="${d}" alt="写真"><div class="ov-btns"><button class="btn green" data-iv="x">閉じる</button></div>`); o.onclick = e => { if (e.target.closest('[data-iv]')) closeOv(); }; }; }));
+  LSJ.set('nk:notes', l.map(n => Object.assign(n, {read:true})));
+}
+$('#notescr').addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return; sfx('tap');
+  if (b.dataset.nt === 'back'){ renderTitle(); return; }
+  if (b.dataset.nt === 'clear'){ if (await ask('お知らせを全部消す？', '消す')){ LSJ.set('nk:notes', []); renderNotes(); } return; }
+  if (b.dataset.ntx){ LSJ.set('nk:notes', NOTES().filter(n => n.id !== b.dataset.ntx)); renderNotes(); }
+});
+const _renderTitle26 = renderTitle;
+renderTitle = function(){
+  _renderTitle26();
+  const tb = $('#title .tbtns'); if (tb && !$('[data-x="notes"]', tb)) tb.prepend(elm(`<button class="btn notebtn" data-x="notes"><span class="ic">${BUBBLE ? BUBBLE() : ICON.star()}</span>お知らせ<em hidden>0</em></button>`));
+  noteBadge(); verBar();
+};
+$('#title').addEventListener('click', e => { if (e.target.closest('[data-x="notes"]')){ sfx('tap'); renderNotes(); } });
+if (curScreen === 'title') renderTitle();
 
 </script>
 </body>
