@@ -1290,6 +1290,79 @@ body.s-nointrorecipes #ov .menus,body.s-nointrorecipes #ov .menus ~ .lead:first-
 .trpick.small button i{width:34px;height:38px}
 .trto{font-size:13px}.mycode{font-size:12px;color:var(--sub);text-align:center}.mycode b{font-size:15px;color:var(--ink);letter-spacing:.06em;user-select:all;-webkit-user-select:all}
 .pgrid.res{width:100%;grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}.gres .ovcard{max-width:min(94vw,760px)}
+/* ---------- ミニゲーム（100こ） ---------- */
+.mgcount{font-size:12px;color:var(--sub);margin-left:8px;font-weight:700}
+.mgfilter{display:flex;flex-direction:column;gap:8px;margin-bottom:8px}
+.mgfilter input,.rkq{font:inherit;font-size:16px;padding:9px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+.gtabs{flex-wrap:nowrap;overflow-x:auto}.gtabs button small{margin-left:4px;font-size:10px;opacity:.7}
+.minilist.v2{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px}
+.minicard.v2{flex-direction:row;align-items:center;text-align:left;padding:10px 12px;gap:10px;border-radius:16px}
+.minicard.v2 > i{width:52px;height:52px;flex:none;padding:6px}
+.minicard.v2 > div{min-width:0;flex:1}.minicard.v2 b{display:block;font-size:15px}.minicard.v2 small{display:block;font-size:12px;color:var(--sub)}
+.mmeta{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--sub);margin-top:3px;flex-wrap:wrap}
+.mst{display:inline-flex;gap:1px}.mst i{width:13px;height:13px;display:block}.mst i:not(.on){opacity:.35}
+.gchip{font-style:normal;font-size:10px;font-weight:900;color:#fff;border-radius:999px;padding:1px 7px;background:#8c8279}
+.g-tap{background:#e0913a}.g-mem{background:#a86ad4}.g-quiz{background:#3a87d4}.g-math{background:#2e9a6b}.g-cook{background:#df5546}.g-focus{background:#5a6b7d}
+.burnt svg,svg.burnt{filter:brightness(.35) saturate(.2)}
+.mg-area.col{flex-direction:column;gap:16px}
+.tgrid{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:8px;width:min(92cqw,86cqh,520px);aspect-ratio:1}
+.tcell{border-radius:18px;background:var(--card2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none}
+.tcell i{width:78%;height:78%;display:block;transform:scale(0);transition:transform .12s}.tcell.up i{transform:scale(1)}
+.pgame{display:grid;grid-template-columns:repeat(var(--c),1fr);gap:8px;width:min(92cqw,92cqh * 1.2,620px)}
+.pc{position:relative;aspect-ratio:1;border:none;background:none;perspective:400px;padding:0}
+.pc span{position:absolute;inset:0;border-radius:14px;display:flex;align-items:center;justify-content:center;backface-visibility:hidden;transition:transform .3s;border:1px solid var(--line)}
+.pc .back{background:linear-gradient(135deg,#e0913a,#e2456f)}
+.pc .front{background:var(--card);transform:rotateY(180deg);padding:10%}.pc .front svg{width:100%;height:100%}
+.pc.on .back{transform:rotateY(180deg)}.pc.on .front{transform:rotateY(0)}.pc.ok .front{box-shadow:0 0 0 3px var(--ok) inset}
+.pname{font-size:clamp(11px,3cqmin,16px);text-align:center}
+.sgame{display:grid;grid-template-columns:repeat(var(--c),1fr);gap:12px;width:min(80cqw,80cqh,460px)}
+.sc{aspect-ratio:1;border-radius:20px;border:2px solid var(--line);background:var(--card);padding:12%;transition:transform .1s,background .1s}.sc i{display:block;width:100%;height:100%}
+.sc.lit{background:#fff3b0;border-color:#e0913a;transform:scale(1.06);box-shadow:0 0 0 4px rgba(224,145,58,.4)}
+.tapme-l.center{text-align:center}
+.tbar{position:relative;width:min(90cqw,600px);height:46px;border-radius:999px;background:linear-gradient(90deg,#ffe4a8,#e8a05a,#8a4b2f);border:2px solid var(--ink);overflow:hidden}
+.tbar .zone{position:absolute;top:0;bottom:0;background:rgba(91,211,154,.75);border-left:2px solid #fff;border-right:2px solid #fff}
+.tbar .mk{position:absolute;top:-4px;bottom:-4px;width:6px;margin-left:-3px;background:var(--ink);border-radius:3px}
+.misses{font-size:24px;font-weight:900;color:var(--bad);min-height:30px}
+.cgame{position:relative;width:min(92cqw,560px);height:min(86cqh,640px);background:linear-gradient(180deg,#e8f4ff,#fff8ee);border-radius:20px;border:1px solid var(--line);overflow:hidden;touch-action:none}
+.cgame .basket{position:absolute;bottom:3%;width:20%;height:9%;margin-left:-10%;background:#d9a26a;border:3px solid var(--ink);border-radius:6px 6px 20px 20px}
+.cgame .fall{position:absolute;width:12%;aspect-ratio:1;margin-left:-6%;display:block}
+.ogame{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:6px;width:min(92cqw,88cqh,560px)}
+.oc{aspect-ratio:1;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:10%}.oc i{display:block;width:100%;height:100%}
+.ngame{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:8px;width:min(90cqw,86cqh,480px)}
+.nc{aspect-ratio:1;border-radius:16px;border:1px solid var(--line);background:var(--card);font-size:clamp(18px,6cqmin,34px);font-weight:900}
+.nc.done{background:var(--ok);color:#fff;border-color:var(--ok)}
+.rgame{display:flex;gap:14px}.rb{display:flex;flex-direction:column;align-items:center;gap:4px;border-radius:24px;border:2px solid var(--line);background:var(--card);padding:16px 22px;font-weight:900;font-size:18px}
+.rb i{width:90px;height:90px;display:block}.rb.big i{width:150px;height:150px}
+.pp{animation:pp .15s}@keyframes pp{50%{transform:scale(.92)}}
+.hgame{display:flex;align-items:flex-end;gap:18px}
+.htank{position:relative;width:120px;height:min(50cqh,320px);border:3px solid var(--ink);border-top:none;border-radius:0 0 18px 18px;background:rgba(220,238,250,.4);overflow:hidden}
+.htank.scale{border-radius:12px;border-top:3px solid var(--ink)}
+.hfill{position:absolute;left:0;right:0;bottom:0;height:0;background:#d9a25c}.htank.juice .hfill{background:#ff9a5a}.htank.cup .hfill{background:#cfe6f5}
+.hline{position:absolute;left:0;right:0;border-top:3px dashed #e2456f}.hline span{position:absolute;right:4px;top:-20px;font-size:12px;font-weight:900;color:#e2456f}
+.hnum{font-size:34px;font-weight:900;font-variant-numeric:tabular-nums;min-width:110px}
+.react{width:min(80cqw,80cqh,420px);aspect-ratio:1;border-radius:50%;border:4px solid var(--line2);background:var(--card2);font-size:24px;font-weight:900;color:var(--sub);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.react.go{background:#e6f6ee;border-color:var(--ok);color:var(--ok)}.react i{width:45%;height:45%;display:block}
+.s2art{display:flex;flex-direction:column;align-items:center;gap:6px}.s2art i{width:min(40cqw,30cqh,200px);aspect-ratio:1;display:block}.s2art b{font-size:18px}
+.s2btns{display:flex;gap:16px}.s2btns .btn{min-width:140px}
+.kpnum{width:min(90cqw,420px);font-size:30px}.kp{width:min(90cqw,520px);flex:none;grid-template-rows:repeat(2,56px)}
+.bignum{font-size:44px;letter-spacing:.15em}
+.rkhead{display:flex;align-items:center;gap:10px;margin:4px 0 8px}.rkg{flex:1;display:flex;align-items:center;gap:10px;min-width:0}
+.rkg i{width:52px;height:52px;flex:none}.rkg b{display:block;font-size:18px}.rkg small{display:flex;gap:6px;align-items:center;color:var(--sub);font-size:12px}
+.rkme{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 14px;font-size:14px}
+.rkme .pos{font-size:22px;color:#e0913a}.rkme button{margin-left:auto}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:8px;max-width:560px;margin:12px auto 0}
+.pd{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}.pd i{width:64px;height:72px}.pd b{font-size:13px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pd span{font-weight:900}
+.pd .stand{width:100%;border-radius:12px 12px 0 0;color:#fff;font-size:24px;font-weight:900;display:flex;align-items:flex-start;justify-content:center;padding-top:6px}
+.pd.p1 .stand{height:84px;background:#e0b23a}.pd.p2 .stand{height:62px;background:#a9b2bd}.pd.p3 .stand{height:46px;background:#c98a5a}
+.pd.p1 i{width:80px;height:90px}.pd.me b{color:var(--ok)}
+.ranklist.v2 .rrow{max-width:560px;margin-left:auto;margin-right:auto}
+.rkpick .ovcard{max-width:min(94vw,720px)}
+.rkpl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;max-height:50vh;overflow-y:auto;margin:8px 0;width:100%}
+.rkpl button{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:6px 8px;font-size:12px;font-weight:700;text-align:left}
+.rkpl button i{width:30px;height:30px;flex:none}
+#mini i > svg,#mini .fall > svg,#mini .burnt > svg{width:100%;height:100%;display:block}
+#mini .fall .burnt{display:block;width:100%;height:100%}
+#mini .tcell i > .burnt{display:block;width:100%;height:100%}
 
 </style>
 </head>
@@ -7260,6 +7333,403 @@ renderTitle = function(){
 };
 $('#title').addEventListener('click', e => { const b = e.target.closest('[data-x="gacha"],[data-x="cshop"]'); if (!b) return; sfx('tap'); if (b.dataset.x === 'gacha') renderGacha(); else renderCoinShop(); });
 if (curScreen === 'title') renderTitle();
+
+/* =====================================================================
+   ミニゲーム100こ：遊び方の型（エンジン）× 中身 ／ ジャンル・検索 ／ 見やすいランキング
+   ===================================================================== */
+const GENRES = {tap:'タッチ', mem:'記憶', quiz:'クイズ', math:'計算', cook:'料理', focus:'さがす'};
+const OLD_GENRE = {chop:'cook', mix:'cook', quiz:'quiz', wash:'cook', catch:'tap', deco:'cook', bake:'cook', memory:'mem', order:'mem', find:'focus', sort:'quiz', count:'math', mole:'tap'};
+MINI.forEach(g => { g.g = g.g || OLD_GENRE[g.id] || 'tap'; });
+const Rn = n => Math.floor(Math.random() * n), pk = a => a[Rn(a.length)], shuf = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]);
+const hasArt = c => ING[c] && A[ING[c].raw];
+const grp = list => list.filter(hasArt);
+const G = {
+  veg:grp(['tomato', 'lettuce', 'kyuri', 'negi', 'ninjin', 'jaga', 'piman', 'kinoko', 'kyabetsu', 'horen', 'nasu', 'onion', 'kabocha', 'broccoli', 'moyashi', 'potato', 'corn', 'nira']),
+  fruit:grp(['ichigo', 'banana', 'kiwi', 'momo', 'pine', 'mango', 'blueberry', 'kuri']),
+  sea:grp(['maguro', 'salmon', 'ebi', 'tako', 'ika', 'hotate', 'ikura', 'katsuo', 'wakame', 'nori']),
+  sweet:grp(['choco', 'cookie', 'ice', 'cream', 'an', 'honey', 'jam', 'custard', 'melon', 'mochi'])
+};
+const ALLING = Object.keys(ING).filter(hasArt);
+const ALLDISH = () => SHOPS.flatMap(s => s.dishes.map(d => Object.assign({shop:s.id, shopName:s.name}, d))).filter(d => D[d.id]);
+const ANK = Object.keys(ANIMALS);
+const IA = c => A[ING[c].raw](), IR = c => (A[ING[c].ready] || A[ING[c].raw])();
+const BURNT = () => `<span class="burnt">${A.patty_ready()}</span>`;
+
+/* ---------- 共通 ---------- */
+function mgScore(v){ MG.score = Math.max(0, v); const e = $('#mgScore'); if (e) e.textContent = MG.score; }
+function mgLater(ms, f){ const id = MG && MG.eid; const t = setTimeout(() => { if (MG && MG.eid === id) f(); }, ms); if (MG) MG.to.push(t); }
+function mgDone(g){ if (!MG || MG.done) return; MG.done = 1; (MG.to || []).forEach(clearTimeout); if (MG.raf) cancelAnimationFrame(MG.raf); miniEnd(g, MG.score); }
+function mgTimed(g, secs, onEnd){ miniTimer(g, secs, () => { if (onEnd) onEnd(); mgDone(g); }); }
+const _stopMini14 = stopMini;
+stopMini = function(){ if (MG){ (MG.to || []).forEach(clearTimeout); if (MG.raf) cancelAnimationFrame(MG.raf); } _stopMini14(); };
+const pop = el => { if (!el) return; el.classList.remove('pp'); void el.offsetWidth; el.classList.add('pp'); };
+
+/* ---------- 型1：タッチ（出てきた正解だけタッチ） ---------- */
+function E_tap(g, p){
+  const n = p.n || 3;
+  miniFrame(g, `<div class="mg-area"><div class="tgrid" id="tg" style="--n:${n}">${Array.from({length:n * n}, (_, i) => `<div class="tcell" data-tc="${i}"></div>`).join('')}</div></div>`);
+  const spawn = () => {
+    const free = $$('#tg .tcell').filter(c => !c.dataset.v); if (free.length){ const c = pk(free), bad = p.bad && Math.random() < (p.badRate || .28);
+      c.dataset.v = bad ? 'b' : 'g'; c.innerHTML = `<i>${bad ? p.bad() : p.good()}</i>`; c.classList.add('up');
+      const life = Math.max(450, (p.life || 1150) - MG.score * 12); mgLater(life, () => { if (c.dataset.v){ c.dataset.v = ''; c.classList.remove('up'); c.innerHTML = ''; } }); }
+    mgLater(Math.max(260, (p.spawn || 620) - MG.score * 6), spawn);
+  };
+  spawn(); mgTimed(g, p.secs || 20);
+  MG.tap = e => { const c = e.target.closest('.tcell'); if (!c || !c.dataset.v) return; const v = c.dataset.v; c.dataset.v = ''; c.classList.remove('up'); c.innerHTML = '';
+    if (v === 'g'){ mgScore(MG.score + 1); sfx('pop'); } else { mgScore(MG.score - 1); sfx('nope'); } };
+}
+/* ---------- 型2：4択クイズ ---------- */
+function E_quiz(g, p){
+  miniFrame(g, `<div class="mg-area quiz" id="qz"></div>`);
+  MG.i = 0; const n = p.n || 8;
+  const next = () => {
+    if (!p.secs && MG.i >= n) return mgDone(g);
+    if (!p.secs) $('#mgTime').textContent = `${MG.i + 1}/${n}`;
+    const q = p.q(); MG.q = q; MG.lock = false;
+    $('#qz').innerHTML = `${q.art ? `<div class="qart show small"><i>${q.art}</i></div>` : ''}<div class="qtext">${q.text}</div><div class="qopts four">${q.opts.map((o, i) => `<button class="btn ${o.a ? 'withart' : ''}" data-qa="${i}">${o.a ? `<i>${o.a}</i>` : ''}${esc(o.t || '')}</button>`).join('')}</div>`;
+  };
+  MG.next = next; next();
+  if (p.secs) mgTimed(g, p.secs);
+  MG.tap = e => { const b = e.target.closest('[data-qa]'); if (!b || MG.lock) return; MG.lock = true; const ok = +b.dataset.qa === MG.q.ans;
+    b.classList.add(ok ? 'ok' : 'ng'); if (!ok){ const r = $(`[data-qa="${MG.q.ans}"]`); if (r) r.classList.add('ok'); }
+    sfx(ok ? 'plate' : 'nope'); if (ok) mgScore(MG.score + 1); MG.i++; mgLater(ok ? 380 : 900, next); };
+}
+const mkQ = (text, art, right, wrongs, artOpts) => { const opts = shuf([right, ...wrongs.slice(0, 3)]); return {text, art, opts:opts.map(o => artOpts ? {a:o.a, t:o.t || ''} : {t:String(o.t ?? o)}), ans:opts.indexOf(right)}; };
+const others = (pool, not, k, key = x => x) => shuf(pool.filter(x => key(x) !== key(not))).filter((x, i, a) => a.findIndex(y => key(y) === key(x)) === i).slice(0, k);
+const Q = {
+  ingName:() => { const c = pk(ALLING); return mkQ('この材料は？', IA(c), {t:ING[c].name}, others(ALLING, c, 3).map(x => ({t:ING[x].name})).filter(x => x.t !== ING[c].name)); },
+  ingArt:() => { const c = pk(ALLING); return mkQ(`「${esc(ING[c].name)}」はどれ？`, '', {a:IA(c)}, others(ALLING, c, 3).map(x => ({a:IA(x)})), true); },
+  dishName:() => { const all = ALLDISH(), d = pk(all); return mkQ('この料理は？', D[d.id](), {t:d.name}, others(all, d, 3, x => x.name).map(x => ({t:x.name}))); },
+  dishArt:() => { const all = ALLDISH(), d = pk(all); return mkQ(`「${esc(d.name)}」はどれ？`, '', {a:D[d.id]()}, others(all, d, 3, x => x.name).map(x => ({a:D[x.id]()})), true); },
+  dishShop:() => { const all = ALLDISH(), d = pk(all); return mkQ('どのお店の料理？', D[d.id](), {t:d.shopName}, others(SHOPS.map(s => s.name), d.shopName, 3)); },
+  dishCount:() => { const d = pk(ALLDISH()), n = d.comps.length; return mkQ(`「${esc(d.name)}」の材料はいくつ？`, D[d.id](), {t:n + 'つ'}, [1, 2, 3, 4, 5].filter(x => x !== n).map(x => ({t:x + 'つ'}))); },
+  dishHas:() => { const d = pk(ALLDISH().filter(x => x.comps.length >= 2)), c = pk(d.comps); return mkQ(`「${esc(d.name)}」に入っている材料は？`, D[d.id](), {a:IA(c), t:ING[c].name}, others(ALLING.filter(x => !d.comps.includes(x)), c, 3).map(x => ({a:IA(x), t:ING[x].name})), true); },
+  dishNot:() => { const d = pk(ALLDISH().filter(x => x.comps.length >= 3)), notIn = pk(ALLING.filter(x => !d.comps.includes(x))); return mkQ(`「${esc(d.name)}」に入っていない材料は？`, D[d.id](), {a:IA(notIn), t:ING[notIn].name}, shuf([...new Set(d.comps)]).slice(0, 3).map(x => ({a:IA(x), t:ING[x].name})), true); },
+  tool:() => { const c = pk(ALLING), m = ING[c].meas, r = m ? MEAS_TOOL[m.k] : '計らない'; return mkQ(`「${esc(ING[c].name)}」は何で計る？`, IA(c), {t:r}, ['はかり', '計量カップ', '計量スプーン', '計らない'].filter(x => x !== r)); },
+  role:() => { const s = pk([['cut', 'kiru'], ['cook', 'yaku'], ['mix', 'mazeru']]), c = pk(ALLING.filter(x => ING[x].steps.includes(s[0]))); return mkQ(`「${esc(ING[c].name)}」を${{cut:'切る', cook:'焼く', mix:'混ぜる'}[s[0]]}のは何係？`, IA(c), {t:roleOf(s[1]).name}, others(ROLES.map(r => r.name), roleOf(s[1]).name, 3)); },
+  steps:() => { const c = pk(ALLING), n = ING[c].steps.length; return mkQ(`「${esc(ING[c].name)}」は作業がいくつ？（計る以外）`, IA(c), {t:n ? n + 'つ' : 'なし'}, ['なし', '1つ', '2つ', '3つ'].filter(x => x !== (n ? n + 'つ' : 'なし'))); },
+  odd:() => { const ks = Object.keys(G).filter(k => G[k].length >= 3), k = pk(ks), k2 = pk(ks.filter(x => x !== k)), same = shuf(G[k]).slice(0, 3), o = pk(G[k2]); return mkQ('仲間はずれは？', '', {a:IA(o), t:ING[o].name}, same.map(x => ({a:IA(x), t:ING[x].name})), true); },
+  cooker:() => { const s = pk(SHOPS); return mkQ(`${esc(s.name)}で焼くのに使うのは？`, '', {t:s.cookName}, others([...new Set(SHOPS.map(x => x.cookName))], s.cookName, 3)); },
+  animal:() => { const k = pk(ANK); return mkQ('この動物は？', animalFace(k, 'happy'), {t:ANIMALS[k].name}, others(ANK, k, 3).map(x => ({t:ANIMALS[x].name}))); },
+  shopOf:() => { const s = pk(SHOPS), c = pk(s.ings.filter(hasArt)), wrong = shuf(SHOPS.filter(x => !x.ings.includes(c))).slice(0, 3); if (wrong.length < 3) return Q.ingName(); return mkQ(`「${esc(ING[c].name)}」を使うお店は？`, IA(c), {t:s.name}, wrong.map(x => ({t:x.name}))); },
+  event:() => { const e = pk(EVENTS), d = pk(e.dishes); return mkQ(`「${esc(d.name)}」はどのイベントの料理？`, D[d.id] ? D[d.id]() : '', {t:e.name}, others(EVENTS.map(x => x.name), e.name, 3)); },
+  price:() => { const all = ALLDISH(); let a = pk(all), b = pk(all), t = 0; while (yenOf(a.shop, a.id, null) === yenOf(b.shop, b.id, null) && t++ < 20) b = pk(all); const ya = yenOf(a.shop, a.id, null), yb = yenOf(b.shop, b.id, null), hi = ya > yb ? a : b;
+    const opts = shuf([a, b]); return {text:'高いのはどっち？', art:'', opts:opts.map(x => ({a:D[x.id](), t:x.name})), ans:opts.indexOf(hi)}; },
+  /* 計算 */
+  add1:() => { const a = 1 + Rn(9), b = 1 + Rn(9); return numQ(`${a} ＋ ${b} ＝ ？`, a + b); },
+  add2:() => { const a = 10 + Rn(60), b = 5 + Rn(39); return numQ(`${a} ＋ ${b} ＝ ？`, a + b); },
+  sub1:() => { const a = 5 + Rn(14), b = 1 + Rn(a - 1); return numQ(`${a} − ${b} ＝ ？`, a - b); },
+  sub2:() => { const a = 30 + Rn(70), b = 5 + Rn(a - 6); return numQ(`${a} − ${b} ＝ ？`, a - b); },
+  mul:() => { const a = 1 + Rn(9), b = 1 + Rn(9); return numQ(`${a} × ${b} ＝ ？`, a * b); },
+  div:() => { const b = 2 + Rn(8), q = 1 + Rn(9); return numQ(`${b * q} ÷ ${b} ＝ ？`, q); },
+  change:() => { const y = (1 + Rn(9)) * 100, pay = pk([1000, 1000, 500, 2000].filter(v => v > y)) || 1000; return numQ(`${fmtYen(pay)}円で ${fmtYen(y)}円 のお会計。お釣りは？`, pay - y, '円', 100); },
+  total:() => { const a = (1 + Rn(8)) * 100, b = (1 + Rn(8)) * 100; return numQ(`${fmtYen(a)}円 と ${fmtYen(b)}円。合わせていくら？`, a + b, '円', 100); },
+  bigger:() => { const a = Rn(100), b = Rn(100) + (Rn(2) ? 1 : 0); if (a === b) return Q.bigger(); return {text:'大きいのはどっち？', art:'', opts:[{t:String(a)}, {t:String(b)}], ans:a > b ? 0 : 1}; },
+  plates:() => { const n = 2 + Rn(4), k = 2 + Rn(4); return numQ(`お客${n}人に、お皿を${k}枚ずつ。お皿は全部で？`, n * k, '枚'); },
+  coinsum:() => { const c = [1, 5, 10, 50, 100].map(v => [v, Rn(4)]).filter(x => x[1]); const s = c.reduce((a, [v, k]) => a + v * k, 0) || 10; return numQ(`${c.map(([v, k]) => `${v}円が${k}枚`).join('、') || '10円が1枚'}。全部でいくら？`, s, '円'); }
+};
+function numQ(text, ans, unit = '', step = 1){ const w = new Set(); let t = 0; while (w.size < 3 && t++ < 40){ const d = (1 + Rn(3)) * step * (Rn(2) ? 1 : -1), v = ans + d; if (v >= 0 && v !== ans) w.add(v); } return mkQ(esc(text), '', {t:ans + unit}, [...w].map(v => ({t:v + unit}))); }
+/* ---------- 型3：神経衰弱 ---------- */
+function E_pairs(g, p){
+  const k = p.k || 6, pool = p.pool(), ids = shuf(pool).slice(0, k);
+  const cards = shuf(ids.flatMap(id => [{id, f:0}, {id, f:1}]));
+  miniFrame(g, `<div class="mg-area"><div class="pgame" style="--c:${p.cols || 4}">${cards.map((c, i) => `<button class="pc" data-pc="${i}"><span class="back"></span><span class="front">${p.face(c.id, c.f)}</span></button>`).join('')}</div></div>`);
+  MG.cards = cards; MG.open = []; MG.left = k;
+  mgTimed(g, p.secs || 45);
+  MG.tap = e => { const b = e.target.closest('.pc'); if (!b || b.classList.contains('on') || MG.open.length >= 2) return; b.classList.add('on'); sfx('tap'); MG.open.push(b);
+    if (MG.open.length === 2){ const [x, y] = MG.open, a = cards[+x.dataset.pc], c = cards[+y.dataset.pc];
+      if (a.id === c.id){ x.classList.add('ok'); y.classList.add('ok'); MG.open = []; mgScore(MG.score + 1); sfx('plate'); MG.left--; if (!MG.left){ const t = $('#mgTime'), rest = t ? parseFloat(t.textContent) || 0 : 0; mgScore(MG.score + Math.floor(rest / 5)); mgLater(400, () => mgDone(g)); } }
+      else mgLater(650, () => { x.classList.remove('on'); y.classList.remove('on'); MG.open = []; }); } };
+}
+/* ---------- 型4：順番おぼえ ---------- */
+function E_seq(g, p){
+  const items = shuf(p.pool()).slice(0, p.k || 4);
+  miniFrame(g, `<div class="mg-area"><div class="sgame" style="--c:${items.length > 4 ? 3 : 2}">${items.map((x, i) => `<button class="sc" data-sc="${i}"><i>${p.face(x)}</i></button>`).join('')}</div></div><div class="tapme-l center" id="sgMsg">見て覚える</div>`);
+  MG.seq = []; MG.pos = 0; MG.input = false;
+  const play = () => { MG.input = false; MG.seq.push(Rn(items.length)); $('#sgMsg').textContent = '見て覚える'; let i = 0;
+    const show = () => { if (i >= MG.seq.length){ MG.input = true; MG.pos = 0; $('#sgMsg').textContent = '同じ順にタッチ'; return; } const el = $(`[data-sc="${MG.seq[i]}"]`); el.classList.add('lit'); sfx('tap'); mgLater(p.ms || 520, () => { el.classList.remove('lit'); i++; mgLater(160, show); }); };
+    mgLater(600, show); };
+  play();
+  MG.tap = e => { const b = e.target.closest('.sc'); if (!b || !MG.input) return; const v = +b.dataset.sc; b.classList.add('lit'); setTimeout(() => b.classList.remove('lit'), 180);
+    if (v !== MG.seq[MG.pos]){ sfx('nope'); MG.input = false; mgLater(400, () => mgDone(g)); return; }
+    sfx('pop'); MG.pos++; if (MG.pos >= MG.seq.length){ mgScore(MG.seq.length); MG.input = false; if (MG.seq.length >= 15) return mgLater(300, () => mgDone(g)); play(); } };
+}
+/* ---------- 型5：タイミングで止める ---------- */
+function E_timing(g, p){
+  miniFrame(g, `<div class="mg-area col"><div class="tbar" id="tbar"><div class="zone" id="tzone"></div><div class="mk" id="tmk"></div></div><button class="btn big green" id="tstop" data-ts="1">${esc(p.btn || 'ストップ')}</button><div class="misses" id="tmiss"></div></div>`);
+  MG.x = 0; MG.dir = 1; MG.sp = p.sp || .55; MG.w = p.w || 18; MG.miss = 0;
+  const place = () => { MG.z = 8 + Math.random() * (84 - MG.w); const z = $('#tzone'); z.style.left = MG.z + '%'; z.style.width = MG.w + '%'; };
+  place(); let last = performance.now();
+  const loop = now => { const dt = now - last; last = now; MG.x += MG.dir * MG.sp * dt / 10; if (MG.x > 100){ MG.x = 100; MG.dir = -1; } if (MG.x < 0){ MG.x = 0; MG.dir = 1; } const m = $('#tmk'); if (m) m.style.left = MG.x + '%'; MG.raf = requestAnimationFrame(loop); };
+  MG.raf = requestAnimationFrame(loop);
+  mgTimed(g, p.secs || 30);
+  MG.tap = e => { if (!e.target.closest('[data-ts]')) return;
+    if (MG.x >= MG.z && MG.x <= MG.z + MG.w){ mgScore(MG.score + 1); sfx('plate'); MG.sp *= 1.07; MG.w = Math.max(6, MG.w - (p.shrink || .8)); place(); }
+    else { sfx('nope'); MG.miss++; $('#tmiss').textContent = '×'.repeat(MG.miss); if (MG.miss >= 3) mgDone(g); } };
+}
+/* ---------- 型6：キャッチ（かごを動かす） ---------- */
+function E_catch(g, p){
+  miniFrame(g, `<div class="mg-area"><div class="cgame" id="cg"><div class="basket" id="cb"></div></div></div>`);
+  const box = $('#cg'); MG.bx = 50; MG.items = []; let last = performance.now(), acc = 0;
+  const loop = now => { const dt = Math.min(50, now - last); last = now; acc += dt;
+    if (acc > (p.spawn || 700) - MG.score * 6){ acc = 0; const bad = p.bad && Math.random() < .28, el = document.createElement('i'); el.className = 'fall'; el.innerHTML = bad ? p.bad() : p.good(); const it = {x:6 + Math.random() * 88, y:-8, bad, el, v:(p.v || .03) * (1 + MG.score * .02)}; box.append(el); MG.items.push(it); }
+    MG.items = MG.items.filter(it => { it.y += it.v * dt; it.el.style.left = it.x + '%'; it.el.style.top = it.y + '%';
+      if (it.y > 82 && it.y < 92 && Math.abs(it.x - MG.bx) < 11){ it.el.remove(); if (it.bad){ mgScore(MG.score - 1); sfx('nope'); } else { mgScore(MG.score + 1); sfx('pop'); } return false; }
+      if (it.y > 105){ it.el.remove(); return false; } return true; });
+    const b = $('#cb'); if (b) b.style.left = MG.bx + '%'; MG.raf = requestAnimationFrame(loop); };
+  MG.raf = requestAnimationFrame(loop); mgTimed(g, p.secs || 30);
+  MG.move = e => { const r = box.getBoundingClientRect(); MG.bx = Math.max(6, Math.min(94, (e.clientX - r.left) / r.width * 100)); };
+}
+/* ---------- 型7：ちがうのさがし ---------- */
+function E_odd(g, p){
+  miniFrame(g, `<div class="mg-area"><div class="ogame" id="og"></div></div>`);
+  const board = () => { const n = p.n || 4, [a, b, mod] = p.pair(), k = Rn(n * n);
+    $('#og').style.setProperty('--n', n);
+    $('#og').innerHTML = Array.from({length:n * n}, (_, i) => `<button class="oc" data-oc="${i === k ? 1 : 0}"><i style="${i === k && mod ? mod : ''}">${i === k ? b : a}</i></button>`).join(''); };
+  board(); mgTimed(g, p.secs || 30);
+  MG.tap = e => { const c = e.target.closest('.oc'); if (!c) return; if (c.dataset.oc === '1'){ mgScore(MG.score + 1); sfx('plate'); board(); } else { sfx('nope'); pop(c); } };
+}
+/* ---------- 型8：順番にタッチ ---------- */
+const KANA = 'あいうえおかきくけこさしすせそたちつてと'.split('');
+function E_order(g, p){
+  miniFrame(g, `<div class="mg-area"><div class="ngame" id="ng"></div></div>`);
+  const board = () => { const n = p.n || 9, labels = p.mode === 'kana' ? KANA.slice(0, n) : p.mode === 'price' ? [...new Set(Array.from({length:40}, () => (1 + Rn(30)) * 10))].slice(0, n).sort((a, b) => a - b).map(v => v + '円') : Array.from({length:n}, (_, i) => String(i + 1));
+    const seq = p.mode === 'desc' ? labels.slice().reverse() : labels; MG.seq = seq; MG.pos = 0;
+    $('#ng').style.setProperty('--n', Math.round(Math.sqrt(n)));
+    $('#ng').innerHTML = shuf(seq.map((t, i) => ({t, i}))).map(x => `<button class="nc" data-nc="${x.i}">${esc(x.t)}</button>`).join(''); };
+  board(); mgTimed(g, p.secs || 30);
+  MG.tap = e => { const c = e.target.closest('.nc'); if (!c || c.classList.contains('done')) return;
+    if (+c.dataset.nc === MG.pos){ c.classList.add('done'); MG.pos++; mgScore(MG.score + 1); sfx('pop'); if (MG.pos >= MG.seq.length) mgLater(200, board); } else { sfx('nope'); pop(c); } };
+}
+/* ---------- 型9：連打 ---------- */
+function E_rapid(g, p){
+  miniFrame(g, `<div class="mg-area"><div class="rgame ${p.alt ? 'alt' : ''}">${p.alt ? `<button class="rb" data-rb="0"><i>${p.art()}</i>左</button><button class="rb" data-rb="1"><i>${p.art()}</i>右</button>` : `<button class="rb big" data-rb="0"><i>${p.art()}</i>タップ</button>`}</div></div>`);
+  MG.lastSide = -1; MG.started = false;
+  MG.tap = e => { const b = e.target.closest('.rb'); if (!b) return; if (!MG.started){ MG.started = true; mgTimed(g, p.secs || 10); }
+    const s = +b.dataset.rb; if (p.alt && s === MG.lastSide){ sfx('nope'); return; } MG.lastSide = s; mgScore(MG.score + 1); sfx('chop'); pop(b); };
+  $('#mgTime').textContent = 'タップで開始';
+}
+/* ---------- 型10：長押しで目盛りに合わせる ---------- */
+function E_hold(g, p){
+  miniFrame(g, `<div class="mg-area col"><div class="hgame"><div class="htank ${p.kind}"><div class="hfill" id="hf"></div><div class="hline" id="hl"><span id="ht"></span></div></div><div class="hnum" id="hn">0${esc(p.u)}</div></div><button class="btn big green" id="hb" data-hb="1">長押しで入れる</button></div>`);
+  MG.round = 0; MG.v = 0; MG.max = p.max || 300;
+  const next = () => { if (MG.round >= 5) return mgDone(g); MG.round++; $('#mgTime').textContent = `${MG.round}/5`; MG.v = 0; MG.t = Math.round((.25 + Math.random() * .6) * MG.max / (p.step || 10)) * (p.step || 10);
+    $('#hl').style.bottom = (MG.t / MG.max * 100) + '%'; $('#ht').textContent = MG.t + p.u; $('#hf').style.height = '0%'; $('#hn').textContent = p.kind === 'cup' ? '' : '0' + p.u; };
+  next();
+  MG.hDown = () => { if (MG.holding) return; MG.holding = true; let last = performance.now();
+    const loop = now => { if (!MG || !MG.holding) return; const dt = now - last; last = now; MG.v = Math.min(MG.max, MG.v + MG.max * dt / 2600 * (MG.v > MG.t * .7 ? .4 : 1)); $('#hf').style.height = (MG.v / MG.max * 100) + '%'; if (p.kind !== 'cup') $('#hn').textContent = Math.round(MG.v) + p.u; MG.raf = requestAnimationFrame(loop); };
+    MG.raf = requestAnimationFrame(loop); };
+  MG.hUp = () => { if (!MG.holding) return; MG.holding = false; cancelAnimationFrame(MG.raf);
+    const ok = Math.abs(MG.v - MG.t) <= MG.max * (p.tol || .05); sfx(ok ? 'plate' : 'nope'); if (ok) mgScore(MG.score + 1); toastMsg(ok ? 'ぴったり' : MG.v > MG.t ? '多すぎ' : '少ない'); mgLater(700, next); };
+}
+/* ---------- 型11：反応 ---------- */
+function E_react(g, p){
+  miniFrame(g, `<div class="mg-area"><button class="react" id="rx" data-rx="1"><span id="rxt">待って…</span></button></div>`);
+  MG.round = 0;
+  const next = () => { if (MG.round >= 5) return mgDone(g); MG.round++; $('#mgTime').textContent = `${MG.round}/5`; MG.ready = false; const b = $('#rx'); b.className = 'react'; $('#rxt').innerHTML = '待って…';
+    mgLater(900 + Math.random() * 2200, () => { MG.ready = true; MG.t0 = performance.now(); b.className = 'react go'; $('#rxt').innerHTML = `<i>${p.art()}</i>${esc(p.go || '今')}`; sfx('arrive'); }); };
+  next();
+  MG.tap = e => { if (!e.target.closest('[data-rx]')) return; if (!MG.ready){ sfx('nope'); toastMsg('早い'); MG.to.forEach(clearTimeout); MG.to = []; mgLater(500, next); return; }
+    const ms = performance.now() - MG.t0, pt = ms < 300 ? 3 : ms < 500 ? 2 : ms < 800 ? 1 : 0; mgScore(MG.score + pt); MG.ready = false; toastMsg(`${Math.round(ms)}ミリ秒`); sfx(pt ? 'plate' : 'tap'); mgLater(500, next); };
+}
+/* ---------- 型12：左右に仕分け ---------- */
+function E_sort2(g, p){
+  miniFrame(g, `<div class="mg-area col"><div class="s2art" id="s2"></div><div class="s2btns"><button class="btn big" data-s2="0">${esc(p.l)}</button><button class="btn big" data-s2="1">${esc(p.r)}</button></div></div>`);
+  const next = () => { MG.it = p.item(); $('#s2').innerHTML = `<i>${MG.it.art}</i><b>${esc(MG.it.name || '')}</b>`; pop($('#s2')); };
+  next(); mgTimed(g, p.secs || 30);
+  MG.tap = e => { const b = e.target.closest('[data-s2]'); if (!b) return; if (+b.dataset.s2 === MG.it.side){ mgScore(MG.score + 1); sfx('pop'); } else { mgScore(MG.score - 1); sfx('nope'); } next(); };
+}
+/* ---------- 型13：数字を入れる（レジ・カード） ---------- */
+function E_keypad(g, p){
+  miniFrame(g, `<div class="mg-area col"><div class="qtext" id="kq"></div><div class="rg-num kpnum"><b id="kv">　</b></div><div class="rg-keys kp">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 0, '消す', '決定'].map(k => `<button class="${k === '決定' ? 'ok' : k === '消す' ? 'sub' : ''}" data-kp="${k}">${k}</button>`).join('')}</div></div>`);
+  MG.v = ''; MG.round = 0;
+  const next = () => { if (!p.secs && MG.round >= 5) return mgDone(g); MG.round++; if (!p.secs) $('#mgTime').textContent = `${MG.round}/5`; MG.v = ''; $('#kv').textContent = '　'; const q = p.q(); MG.ans = q.ans; $('#kq').innerHTML = q.text; MG.hide = q.hide;
+    if (q.hide){ MG.lock = true; mgLater(q.hide, () => { $('#kq').textContent = 'さっきの番号は？'; MG.lock = false; }); } else MG.lock = false; };
+  next(); if (p.secs) mgTimed(g, p.secs);
+  MG.tap = e => { const b = e.target.closest('[data-kp]'); if (!b || MG.lock) return; const k = b.dataset.kp; sfx('tap');
+    if (k === '消す') MG.v = MG.v.slice(0, -1); else if (k === '決定'){ const ok = MG.v === String(MG.ans); sfx(ok ? 'plate' : 'nope'); if (ok) mgScore(MG.score + 1); else toastMsg(`答え ${MG.ans}`); return next(); } else if (MG.v.length < 6) MG.v += k;
+    $('#kv').textContent = MG.v || '　'; };
+}
+const ENG = {tap:E_tap, quiz:E_quiz, pairs:E_pairs, seq:E_seq, timing:E_timing, catch:E_catch, odd:E_odd, order:E_order, rapid:E_rapid, hold:E_hold, react:E_react, sort2:E_sort2, keypad:E_keypad};
+
+/* ---------- 中身（87こ。もとの13こと合わせて100こ） ---------- */
+const ing = k => () => IA(pk(G[k])), dish = () => D[pk(ALLDISH()).id](), anim = () => animalFace(pk(ANK), 'happy');
+const NEW_MINI = [
+  /* タッチ */
+  ['t_veg', '野菜タッチ', '野菜だけタッチ（20秒）', 'tap', 'tap', {good:ing('veg'), bad:BURNT}, '個', 4, [8, 14, 20], () => IA('tomato')],
+  ['t_fruit', 'くだものタッチ', 'くだものだけタッチ', 'tap', 'tap', {good:ing('fruit'), bad:BURNT}, '個', 4, [8, 14, 20], () => IA('ichigo')],
+  ['t_sea', '海の幸タッチ', '海の材料だけタッチ', 'tap', 'tap', {good:ing('sea'), bad:ing('veg')}, '個', 4, [8, 14, 20], () => IA('maguro')],
+  ['t_sweet', 'おかしタッチ', '甘いものだけタッチ', 'tap', 'tap', {good:ing('sweet'), bad:ing('sea')}, '個', 4, [8, 14, 20], () => IA('choco')],
+  ['t_animal', 'お客さんだけタッチ', '動物だけ。材料はさわらない', 'tap', 'tap', {good:anim, bad:ing('veg')}, '人', 4, [8, 14, 20], () => animalFace('neko', 'happy')],
+  ['t_dish', '料理タッチ', 'できた料理だけタッチ', 'tap', 'tap', {good:dish, bad:() => IA(pk(ALLING))}, '品', 4, [8, 14, 20], () => D.hamsand()],
+  ['t_coin', 'コイン集め', 'コインだけタッチ', 'tap', 'tap', {good:() => ICON.coin(), bad:BURNT}, '枚', 4, [10, 16, 22], () => ICON.coin()],
+  ['t_star', '星集め', '星だけタッチ（4×4）', 'tap', 'tap', {good:() => ICON.star(), bad:BURNT, n:4}, '個', 4, [10, 16, 22], () => ICON.star()],
+  ['t_fast', 'すばやくタッチ', 'すぐ消えるお客をタッチ', 'tap', 'tap', {good:anim, life:700, spawn:450}, '人', 4, [8, 14, 20], () => animalFace('usagi', 'happy')],
+  ['t_big', 'たくさんタッチ', '4×4のマスで材料タッチ', 'tap', 'tap', {good:() => IA(pk(ALLING)), bad:BURNT, n:4, spawn:420}, '個', 3, [12, 20, 28], () => IA('kinoko')],
+  /* クイズ */
+  ['q_ingname', '材料の名前クイズ', '絵を見て名前を当てる（8問）', 'quiz', 'quiz', {q:Q.ingName}, '問', 10, [4, 6, 8], () => IA('ninjin')],
+  ['q_ingart', '材料さがしクイズ', '名前を見て絵を当てる（8問）', 'quiz', 'quiz', {q:Q.ingArt}, '問', 10, [4, 6, 8], () => IA('piman')],
+  ['q_dishname', '料理の名前クイズ', '料理の絵から名前（8問）', 'quiz', 'quiz', {q:Q.dishName}, '問', 10, [4, 6, 8], () => D.cheeseburger()],
+  ['q_dishart', '料理さがしクイズ', '名前から料理の絵（8問）', 'quiz', 'quiz', {q:Q.dishArt}, '問', 10, [4, 6, 8], () => D.short()],
+  ['q_shop', 'どこのお店クイズ', '料理のお店を当てる（8問）', 'quiz', 'quiz', {q:Q.dishShop}, '問', 10, [4, 6, 8], () => ICON.door()],
+  ['q_count', '材料の数クイズ', '料理の材料はいくつ（8問）', 'quiz', 'quiz', {q:Q.dishCount}, '問', 10, [4, 6, 8], () => D.mixsand()],
+  ['q_has', '入っているのはどれ', '料理に入っている材料（8問）', 'quiz', 'quiz', {q:Q.dishHas}, '問', 10, [4, 6, 8], () => ROLE_ART.recipe()],
+  ['q_not', '入っていないのはどれ', '料理に入っていない材料（8問）', 'quiz', 'quiz', {q:Q.dishNot}, '問', 10, [4, 6, 8], () => ROLE_ART.recipe()],
+  ['q_tool', '何で計るクイズ', 'はかり・カップ・スプーン（8問）', 'quiz', 'quiz', {q:Q.tool}, '問', 10, [4, 6, 8], () => ROLE_ART.hakaru()],
+  ['q_role', '何係クイズ', 'その作業は何係（8問）', 'quiz', 'quiz', {q:Q.role}, '問', 10, [4, 6, 8], () => ROLE_ART.kiru()],
+  ['q_steps', '作業の数クイズ', '材料の作業はいくつ（8問）', 'quiz', 'quiz', {q:Q.steps}, '問', 10, [4, 6, 8], () => ROLE_ART.yaku()],
+  ['q_odd', '仲間はずれクイズ', '1つだけちがうなかま（8問）', 'quiz', 'quiz', {q:Q.odd}, '問', 10, [4, 6, 8], () => IA('banana')],
+  ['q_cooker', '焼く道具クイズ', 'お店で使う道具（8問）', 'quiz', 'quiz', {q:Q.cooker}, '問', 10, [4, 6, 8], () => ROLE_ART.yaku()],
+  ['q_animal', '動物クイズ', 'お客さんの動物の名前（8問）', 'quiz', 'quiz', {q:Q.animal}, '問', 10, [4, 6, 8], () => animalFace('panda', 'happy')],
+  ['q_shopof', '材料のお店クイズ', 'その材料を使うお店（8問）', 'quiz', 'quiz', {q:Q.shopOf}, '問', 10, [4, 6, 8], () => IA('men')],
+  ['q_event', '季節の料理クイズ', 'イベントの料理（8問）', 'quiz', 'quiz', {q:Q.event}, '問', 10, [4, 6, 8], () => ICON.star()],
+  ['q_price', '高いのどっち', 'ねだんが高い料理（8問）', 'quiz', 'quiz', {q:Q.price}, '問', 10, [4, 6, 8], () => ICON.coin()],
+  ['qs_ing', '材料クイズ早押し', '30秒で何問とけるか', 'quiz', 'quiz', {q:Q.ingName, secs:30}, '問', 6, [5, 9, 13], () => IA('lettuce')],
+  ['qs_dish', '料理クイズ早押し', '30秒で何問とけるか', 'quiz', 'quiz', {q:Q.dishName, secs:30}, '問', 6, [5, 9, 13], () => D.burger()],
+  ['qs_mix', 'ごちゃまぜ早押し', 'いろいろなクイズを30秒', 'quiz', 'quiz', {q:() => pk([Q.ingName, Q.dishName, Q.tool, Q.animal, Q.dishShop, Q.odd])(), secs:30}, '問', 6, [5, 9, 13], () => ICON.check ? ICON.check() : ICON.star()],
+  /* 計算 */
+  ['m_add1', 'たし算（1けた）', '30秒で何問', 'math', 'quiz', {q:Q.add1, secs:30}, '問', 5, [6, 11, 16], () => numIcon('+')],
+  ['m_add2', 'たし算（2けた）', '30秒で何問', 'math', 'quiz', {q:Q.add2, secs:30}, '問', 6, [4, 8, 12], () => numIcon('+')],
+  ['m_sub1', 'ひき算（1けた）', '30秒で何問', 'math', 'quiz', {q:Q.sub1, secs:30}, '問', 5, [6, 11, 16], () => numIcon('−')],
+  ['m_sub2', 'ひき算（2けた）', '30秒で何問', 'math', 'quiz', {q:Q.sub2, secs:30}, '問', 6, [4, 8, 12], () => numIcon('−')],
+  ['m_mul', 'かけ算（九九）', '30秒で何問', 'math', 'quiz', {q:Q.mul, secs:30}, '問', 6, [5, 10, 15], () => numIcon('×')],
+  ['m_div', 'わり算', '30秒で何問', 'math', 'quiz', {q:Q.div, secs:30}, '問', 6, [4, 8, 12], () => numIcon('÷')],
+  ['m_change', 'お釣りクイズ', 'お会計のお釣り（30秒）', 'math', 'quiz', {q:Q.change, secs:30}, '問', 6, [4, 8, 12], () => ROLE_ART.reji()],
+  ['m_total', '合計クイズ', '合わせていくら（30秒）', 'math', 'quiz', {q:Q.total, secs:30}, '問', 6, [4, 8, 12], () => ICON.coin()],
+  ['m_bigger', '大きいのどっち', '大きい数をタッチ（30秒）', 'math', 'quiz', {q:Q.bigger, secs:30}, '問', 4, [8, 14, 20], () => numIcon('>')],
+  ['m_plates', 'お皿の数クイズ', 'お皿は全部で何枚（30秒）', 'math', 'quiz', {q:Q.plates, secs:30}, '問', 6, [4, 8, 12], () => A.plate_clean()],
+  ['m_coins', '小銭を数えよう', '小銭の合計（30秒）', 'math', 'quiz', {q:Q.coinsum, secs:30}, '問', 7, [3, 6, 9], () => moneyArt(100)],
+  ['m_reji', 'レジ打ち', 'お釣りを数字で入力（30秒）', 'math', 'keypad', {q:() => { const y = (1 + Rn(9)) * 100, pay = y < 500 && Rn(2) ? 500 : 1000; return {text:`${fmtYen(pay)}円 − ${fmtYen(y)}円 ＝ ？`, ans:pay - y}; }, secs:30}, '問', 8, [3, 6, 9], () => ROLE_ART.reji()],
+  ['m_calc', '計算入力', 'たし算の答えを入力（30秒）', 'math', 'keypad', {q:() => { const a = 2 + Rn(30), b = 2 + Rn(30); return {text:`${a} ＋ ${b} ＝ ？`, ans:a + b}; }, secs:30}, '問', 6, [4, 8, 12], () => numIcon('+')],
+  /* 記憶 */
+  ['p_ing', '材料の神経衰弱', '同じ材料を2枚そろえる', 'mem', 'pairs', {pool:() => ALLING, face:c => IA(c)}, '組', 12, [3, 6, 8], () => IA('tomato')],
+  ['p_dish', '料理の神経衰弱', '同じ料理を2枚そろえる', 'mem', 'pairs', {pool:() => ALLDISH().map(d => d.id), face:id => D[id]()}, '組', 12, [3, 6, 8], () => D.cookie()],
+  ['p_animal', '動物の神経衰弱', '同じ動物を2枚そろえる', 'mem', 'pairs', {pool:() => ANK, face:k => animalFace(k, 'happy')}, '組', 12, [3, 6, 8], () => animalFace('kuma', 'happy')],
+  ['p_cut', '切る前と後', '材料と切ったあとをそろえる', 'mem', 'pairs', {pool:() => ALLING.filter(c => ING[c].ready !== ING[c].raw && A[ING[c].ready]), face:(c, f) => f ? IR(c) : IA(c)}, '組', 12, [3, 6, 8], () => IR('tomato')],
+  ['p_name', '名前と絵', '名前と絵をそろえる', 'mem', 'pairs', {pool:() => ALLING, face:(c, f) => f ? `<b class="pname">${esc(ING[c].name)}</b>` : IA(c)}, '組', 12, [3, 6, 8], () => IA('ham')],
+  ['p_big', '神経衰弱（8組）', '16枚でたくさんそろえる', 'mem', 'pairs', {pool:() => ALLING, face:c => IA(c), k:8, secs:60}, '組', 10, [4, 7, 10], () => IA('kyuri')],
+  ['s_ing', '材料の順番おぼえ', '光った順にタッチ', 'mem', 'seq', {pool:() => ALLING, face:c => IA(c)}, '回', 12, [3, 5, 7], () => IA('salmon')],
+  ['s_animal', 'お客の順番おぼえ', '光った順にタッチ', 'mem', 'seq', {pool:() => ANK, face:k => animalFace(k, 'happy')}, '回', 12, [3, 5, 7], () => animalFace('inu', 'happy')],
+  ['s_role', '係の順番おぼえ', '6つの係から順番', 'mem', 'seq', {pool:() => ROLE_IDS, face:r => ROLE_ART[r](), k:6}, '回', 14, [3, 5, 7], () => ROLE_ART.zairyo()],
+  ['s_dish', '料理の順番おぼえ', '6つの料理から順番', 'mem', 'seq', {pool:() => ALLDISH().map(d => d.id), face:id => D[id](), k:6}, '回', 14, [3, 5, 7], () => D.roll()],
+  ['s_fast', 'はやい順番おぼえ', 'すばやく光る', 'mem', 'seq', {pool:() => ALLING, face:c => IA(c), ms:330}, '回', 14, [3, 5, 7], () => IA('choco')],
+  ['k_card', 'カード番号おぼえ', '4けたを覚えて入力（5回）', 'mem', 'keypad', {q:() => { const n = String(1000 + Rn(9000)); return {text:`<b class="bignum">${n}</b>`, ans:n, hide:2000}; }}, '回', 20, [2, 4, 5], () => ROLE_ART.reji()],
+  /* 料理 */
+  ['ti_bake', '焼き加減タイミング', 'ちょうどいい所で止める', 'cook', 'timing', {btn:'取り出す'}, '回', 6, [4, 8, 12], () => ROLE_ART.yaku()],
+  ['ti_thin', 'ぴったりタイミング', 'せまい所で止める', 'cook', 'timing', {btn:'ストップ', w:10, shrink:.4}, '回', 7, [3, 6, 10], () => ICON.star()],
+  ['ti_pour', '注ぐタイミング', 'ゆっくり。でもせまくなる', 'cook', 'timing', {btn:'止める', sp:.35, shrink:1.4}, '回', 6, [4, 8, 12], () => ROLE_ART.hakaru()],
+  ['ti_flip', 'ひっくり返しタイミング', '動きがだんだん速く', 'cook', 'timing', {btn:'ひっくり返す', sp:.6}, '回', 6, [4, 8, 12], () => A.pancake ? A.pancake() : ROLE_ART.yaku()],
+  ['h_scale', 'はかりチャレンジ', 'ぴったりの量で離す（5回）', 'cook', 'hold', {kind:'scale', u:'g', max:300, step:10, tol:.04}, '回', 20, [2, 4, 5], () => ROLE_ART.hakaru()],
+  ['h_cup', '計量カップチャレンジ', '線まで注いで離す（5回）', 'cook', 'hold', {kind:'cup', u:'ml', max:300, step:10, tol:.04}, '回', 20, [2, 4, 5], () => ROLE_ART.hakaru()],
+  ['h_juice', 'ジュースそそぎ', 'こぼさず線まで（5回）', 'cook', 'hold', {kind:'cup juice', u:'ml', max:200, step:20, tol:.05}, '回', 20, [2, 4, 5], () => IA('momo')],
+  ['r_stamp', 'スタンプ連打', '10秒で何回押せるか', 'cook', 'rapid', {art:() => ICON.star()}, '回', 1, [30, 50, 70], () => ICON.star()],
+  ['r_pan', 'フライパンふり', '左右交互に10秒', 'cook', 'rapid', {art:() => ROLE_ART.yaku(), alt:true}, '回', 1, [24, 40, 56], () => ROLE_ART.yaku()],
+  ['r_dough', '生地こね', '15秒こねる', 'cook', 'rapid', {art:() => A.kiji(), secs:15}, '回', 1, [40, 70, 100], () => A.kiji()],
+  ['so_vf', '野菜とくだもの', '左右に仕分け（30秒）', 'cook', 'sort2', {l:'野菜', r:'くだもの', item:() => { const s = Rn(2), c = pk(s ? G.fruit : G.veg); return {art:IA(c), name:ING[c].name, side:s}; }}, '個', 4, [8, 14, 20], () => IA('kiwi')],
+  ['so_cc', '切る・焼く仕分け', '最初の作業で仕分け', 'cook', 'sort2', {l:'切る', r:'焼く', item:() => { const s = Rn(2), c = pk(ALLING.filter(x => ING[x].steps[0] === (s ? 'cook' : 'cut'))); return {art:IA(c), name:ING[c].name, side:s}; }}, '個', 4, [8, 14, 20], () => ROLE_ART.kiru()],
+  ['so_sea', '海と畑', '海の材料と畑の材料', 'cook', 'sort2', {l:'海', r:'畑', item:() => { const s = Rn(2), c = pk(s ? G.veg : G.sea); return {art:IA(c), name:ING[c].name, side:s}; }}, '個', 4, [8, 14, 20], () => IA('ebi')],
+  ['so_sweet', '甘い・甘くない', '甘いものを仕分け', 'cook', 'sort2', {l:'甘い', r:'甘くない', item:() => { const s = Rn(2), c = pk(s ? G.veg.concat(G.sea) : G.sweet.concat(G.fruit)); return {art:IA(c), name:ING[c].name, side:s}; }}, '個', 4, [8, 14, 20], () => IA('ice')],
+  ['so_meas', '計る・計らない', '計る材料か仕分け', 'cook', 'sort2', {l:'計る', r:'計らない', item:() => { const s = Rn(2), c = pk(ALLING.filter(x => !!ING[x].meas === !s)); return {art:IA(c), name:ING[c].name, side:s}; }}, '個', 4, [8, 14, 20], () => ROLE_ART.hakaru()],
+  /* タッチ（キャッチ・反応） */
+  ['c_fruit', 'くだものキャッチ', 'かごを動かしてキャッチ', 'tap', 'catch', {good:ing('fruit'), bad:BURNT}, '個', 4, [6, 12, 18], () => IA('momo')],
+  ['c_veg', '野菜キャッチ', 'かごを動かしてキャッチ', 'tap', 'catch', {good:ing('veg'), bad:BURNT}, '個', 4, [6, 12, 18], () => IA('ninjin')],
+  ['c_sweet', 'おかしキャッチ', '甘いものをキャッチ', 'tap', 'catch', {good:ing('sweet'), bad:ing('sea')}, '個', 4, [6, 12, 18], () => IA('cookie')],
+  ['c_coin', 'コインキャッチ', 'コインをキャッチ', 'tap', 'catch', {good:() => ICON.coin(), bad:BURNT, spawn:520}, '枚', 3, [8, 14, 20], () => ICON.coin()],
+  ['c_fast', 'はやいキャッチ', '落ちるのが速い', 'tap', 'catch', {good:() => IA(pk(ALLING)), bad:BURNT, v:.05}, '個', 5, [5, 10, 15], () => IA('tamago')],
+  ['x_bell', 'いらっしゃい反応', 'お客が来たらすぐタッチ', 'tap', 'react', {art:anim, go:'いらっしゃい'}, '点', 6, [5, 9, 12], () => animalFace('hamu', 'happy')],
+  ['x_burn', '焦げる前に', '焼けたらすぐタッチ', 'tap', 'react', {art:() => A.kiji_ready(), go:'焼けた'}, '点', 6, [5, 9, 12], () => ROLE_ART.yaku()],
+  /* さがす */
+  ['o_ing', 'ちがう材料さがし', '1つだけちがう材料', 'focus', 'odd', {pair:() => { const a = pk(ALLING), b = pk(ALLING.filter(x => x !== a)); return [IA(a), IA(b)]; }}, '個', 5, [5, 10, 15], () => IA('nasu')],
+  ['o_flip', '反対向きさがし', '1つだけ左右反対', 'focus', 'odd', {pair:() => { const a = IA(pk(ALLING)); return [a, a, 'transform:scaleX(-1)']; }}, '個', 6, [4, 8, 12], () => IA('banana')],
+  ['o_small', '小さいのさがし', '1つだけ小さい', 'focus', 'odd', {pair:() => { const a = IA(pk(ALLING)); return [a, a, 'transform:scale(.72)']; }}, '個', 5, [5, 10, 15], () => IA('ichigo')],
+  ['o_animal', 'ちがうお客さがし', '1人だけちがう動物', 'focus', 'odd', {pair:() => { const a = pk(ANK), b = pk(ANK.filter(x => x !== a)); return [animalFace(a, 'happy'), animalFace(b, 'happy')]; }}, '人', 5, [5, 10, 15], () => animalFace('kitsune', 'happy')],
+  ['o_big', 'ちがうのさがし（6×6）', 'たくさんの中から1つ', 'focus', 'odd', {pair:() => { const a = pk(ALLING), b = pk(ALLING.filter(x => x !== a)); return [IA(a), IA(b)]; }, n:6}, '個', 7, [3, 7, 11], () => IA('corn')],
+  ['n_9', '数字タッチ（9）', '1から9を順に', 'focus', 'order', {n:9}, '個', 2, [12, 22, 32], () => numIcon('1')],
+  ['n_16', '数字タッチ（16）', '1から16を順に', 'focus', 'order', {n:16}, '個', 2, [12, 22, 32], () => numIcon('16')],
+  ['n_desc', 'カウントダウンタッチ', '9から1を順に', 'focus', 'order', {n:9, mode:'desc'}, '個', 2, [12, 22, 32], () => numIcon('9')],
+  ['n_price', 'ねだん順タッチ', '安い順にタッチ', 'focus', 'order', {n:9, mode:'price'}, '個', 2, [10, 18, 26], () => ICON.coin()],
+  ['n_kana', 'あいうえおタッチ', 'あいうえお順にタッチ', 'focus', 'order', {n:9, mode:'kana'}, '個', 2, [10, 18, 26], () => numIcon('あ')]
+];
+function numIcon(t){ return svg(`<rect x="8" y="8" width="48" height="48" rx="12" fill="#fff3df" ${L}/><text x="32" y="42" font-size="${t.length > 1 ? 22 : 28}" font-weight="900" text-anchor="middle" fill="#e0913a">${esc(t)}</text>`); }
+NEW_MINI.forEach(([id, name, desc, g, eng, p, unit, coin, star, icon]) => { MINI.push({id, name, desc, g, eng, p, unit, coin, icon}); MINI_STAR[id] = star; });
+
+const _startMini14 = startMini;
+startMini = function(id){
+  const g = MINI.find(x => x.id === id);
+  if (!g || !g.eng) return _startMini14(id);
+  stopMini(); MG = {id, score:0, to:[], eid:Math.random()};
+  ENG[g.eng](g, g.p || {}); show('mini');
+};
+$('#mini').addEventListener('pointerdown', e => {
+  if (!MG || !MG.eid) return; const g = MINI.find(x => x.id === MG.id); if (!g || !g.eng) return;
+  if (MG.tap) MG.tap(e);
+  if (!MG) return;
+  if (MG.hDown && e.target.closest('[data-hb]')){ e.preventDefault(); MG.hDown(); }
+  if (MG.move && e.target.closest('#cg')){ MG.drag = true; MG.move(e); }
+});
+window.addEventListener('pointermove', e => { if (MG && MG.eid && MG.drag && MG.move) MG.move(e); });
+window.addEventListener('pointerup', () => { if (MG && MG.eid){ MG.drag = false; if (MG.hUp) MG.hUp(); } });
+
+/* ---------- ミニゲームの一覧：ジャンル・検索 ---------- */
+let miniG = 'all', miniQ = '';
+renderMini = function(){
+  stopMini();
+  const best = miniBest(), ms = LSJ.get('nk:ministar', {});
+  $('#mini').innerHTML = `<div class="topbar"><button class="btn round" data-m="back" aria-label="戻る"><span class="ic mono">${ICON.back()}</span></button><h2>ミニゲーム<small class="mgcount">${MINI.length}こ</small></h2><button class="btn sm" data-m="rank"><span class="ic">${ICON.star()}</span>ランキング</button><span class="starcount"><span class="ic">${ICON.coin()}</span>${WALLET.get()}</span></div>
+    <div class="mgfilter"><input id="mgq" type="search" placeholder="さがす（名前・遊び方）" value="${esc(miniQ)}" enterkeyhint="search"><div class="btabs gtabs">${[['all', 'すべて'], ...Object.entries(GENRES)].map(([k, t]) => `<button data-mgg="${k}" class="${k === miniG ? 'on' : ''}">${t}<small>${k === 'all' ? MINI.length : MINI.filter(x => x.g === k).length}</small></button>`).join('')}</div></div>
+    <div class="minilist v2" id="mgl"></div>`;
+  miniList(best, ms);
+  show('mini');
+};
+function miniList(best = miniBest(), ms = LSJ.get('nk:ministar', {})){
+  const q = miniQ.trim(), list = MINI.filter(x => (miniG === 'all' || x.g === miniG) && (!q || (x.name + x.desc + GENRES[x.g]).includes(q)));
+  const box = $('#mgl'); if (!box) return;
+  box.innerHTML = list.length ? list.map(g => `<button class="minicard v2" data-m="${g.id}"><i>${g.icon()}</i><div><b>${esc(g.name)}</b><small>${esc(g.desc)}</small><span class="mmeta"><em class="gchip g-${g.g}">${GENRES[g.g]}</em>最高 ${best[g.id] || 0}${g.unit}<span class="mst">${[0, 1, 2].map(i => `<i class="${i < (ms[g.id] || 0) ? 'on' : ''}">${ICON.star(i < (ms[g.id] || 0))}</i>`).join('')}</span></span></div></button>`).join('') : '<div class="loading">見つからない</div>';
+}
+$('#mini').addEventListener('input', e => { if (e.target.id === 'mgq'){ miniQ = e.target.value; miniList(); } });
+$('#mini').addEventListener('click', e => { const b = e.target.closest('[data-mgg]'); if (!b) return; e.stopImmediatePropagation(); sfx('tap'); miniG = b.dataset.mgg; $$('#mini [data-mgg]').forEach(x => x.classList.toggle('on', x === b)); miniList(); }, true);
+
+/* ---------- ランキング（見やすく） ---------- */
+let rkTimer = null;
+renderRank = function(gid){
+  stopMini();
+  rankTab = gid || rankTab || MINI[0].id;
+  const g = MINI.find(x => x.id === rankTab) || MINI[0], i = MINI.indexOf(g), my = miniBest()[g.id] || 0;
+  $('#rank').innerHTML = `<div class="topbar"><button class="btn round" data-rkb="back" aria-label="戻る"><span class="ic mono">${ICON.back()}</span></button><h2>ランキング</h2><button class="btn sm" data-rkpick="1">ゲームをえらぶ</button></div>
+    <div class="rkhead"><button class="btn round" data-rkgo="${(i - 1 + MINI.length) % MINI.length}" aria-label="前">‹</button><div class="rkg"><i>${g.icon()}</i><div><b>${esc(g.name)}</b><small><em class="gchip g-${g.g}">${GENRES[g.g]}</em>${esc(g.desc)}</small></div></div><button class="btn round" data-rkgo="${(i + 1) % MINI.length}" aria-label="次">›</button></div>
+    <div class="rkme" id="rkme"><span>自分の最高 <b>${my}${esc(g.unit)}</b></span><span id="rkpos">順位を確認中</span><button class="btn sm green" data-rkplay="${g.id}">遊ぶ</button></div>
+    <div class="podium" id="rkpod"></div><div class="rankcd" id="rankCd"></div><div class="ranklist v2" id="rankList"><div class="loading">読み込み中</div></div>`;
+  show('rank');
+  const load = () => rankFetch(g.id).then(list => {
+    if (rankTab !== g.id || curScreen !== 'rank') return;
+    if (!list){ $('#rankList').innerHTML = '<div class="loading">オフライン</div>'; $('#rkpos').textContent = ''; return; }
+    const me = list.findIndex(x => x.id === PID);
+    $('#rkpos').innerHTML = me >= 0 ? `<b class="pos">${me + 1}位</b> / ${list.length}人` : list.length ? `圏外（${list.length}人）` : 'まだ記録なし';
+    const av = x => chef({color:x.color || COLORS[0], hat:x.hat || 'chef', skin:x.skin || 0, cloth:x.cloth || 'basic', mood:'happy'});
+    $('#rkpod').innerHTML = list.length ? [1, 0, 2].map(k => list[k] ? `<div class="pd p${k + 1} ${list[k].id === PID ? 'me' : ''}"><i>${av(list[k])}</i><b>${esc(list[k].name || 'コック')}</b><span>${list[k].score}${esc(g.unit)}</span><div class="stand">${k + 1}</div></div>` : '<div class="pd empty"></div>').join('') : '';
+    $('#rankList').innerHTML = list.slice(3).map((x, k) => `<div class="rrow ${x.id === PID ? 'me' : ''}"><span class="no">${k + 4}</span><i>${av(x)}</i><b>${esc(x.name || 'コック')}</b><span class="sc">${x.score}<small>${esc(g.unit)}</small></span></div>`).join('') || (list.length ? '' : '<div class="loading">まだ記録なし。遊ぶと1位になれる</div>');
+  });
+  rankSubmit(g.id, my).then(load);
+  clearInterval(rkTimer); let left = 10;
+  rkTimer = setInterval(() => { if (curScreen !== 'rank' || rankTab !== g.id){ clearInterval(rkTimer); return; } const c = $('#rankCd'); if (!S('rankAuto')){ if (c) c.textContent = '自動更新はオフ（設定）'; return; } left--; if (c) c.textContent = `${left}秒後に更新`; if (left <= 0){ left = 10; load(); } }, 1000);
+};
+function rankPicker(){
+  let gq = '', gg = 'all';
+  const draw = () => { const list = MINI.filter(x => (gg === 'all' || x.g === gg) && (!gq || (x.name + x.desc).includes(gq)));
+    $('#rkpl').innerHTML = list.map(g => `<button data-rkgo="${MINI.indexOf(g)}"><i>${g.icon()}</i>${esc(g.name)}</button>`).join('') || '<div class="loading">見つからない</div>'; };
+  const o = overlay(`<h3>ゲームをえらぶ</h3><input id="rkq" type="search" placeholder="さがす" class="rkq"><div class="btabs gtabs">${[['all', 'すべて'], ...Object.entries(GENRES)].map(([k, t]) => `<button data-rkg="${k}" class="${k === 'all' ? 'on' : ''}">${t}</button>`).join('')}</div><div class="rkpl" id="rkpl"></div><button class="btn" data-rkx="1">閉じる</button>`, 'rkpick');
+  draw();
+  o.addEventListener('input', e => { if (e.target.id === 'rkq'){ gq = e.target.value.trim(); draw(); } });
+  o.onclick = e => { const b = e.target.closest('button'); if (!b) return; sfx('tap');
+    if (b.dataset.rkx){ closeOv(); return; } if (b.dataset.rkg){ gg = b.dataset.rkg; $$('[data-rkg]', o).forEach(x => x.classList.toggle('on', x === b)); draw(); return; }
+    if (b.dataset.rkgo){ closeOv(); renderRank(MINI[+b.dataset.rkgo].id); } };
+}
+$('#rank').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.rkgo){ e.stopImmediatePropagation(); sfx('tap'); renderRank(MINI[+b.dataset.rkgo].id); }
+  if (b.dataset.rkpick){ e.stopImmediatePropagation(); sfx('tap'); rankPicker(); }
+  if (b.dataset.rkplay){ e.stopImmediatePropagation(); sfx('tap'); startMini(b.dataset.rkplay); }
+}, true);
 
 </script>
 </body>
