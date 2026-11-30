@@ -1208,6 +1208,14 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .mhead .mxn{font-size:10px;font-weight:900;color:#fff;background:#2e9a6b;border-radius:999px;padding:1px 7px;white-space:nowrap}
 .meass{grid-template-columns:repeat(var(--n,3),minmax(0,1fr))}
 @container (max-width:460px){ .meass{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr)} }
+.rg-num{display:flex;align-items:center;justify-content:center;gap:4px;cursor:text}
+.rg-num input{width:100%;min-width:0;background:transparent;border:none;outline:none;color:#9be39b;font:inherit;font-weight:900;font-size:clamp(18px,7cqmin,26px);letter-spacing:.12em;text-align:center;font-variant-numeric:tabular-nums;padding:0}
+.rg-num input::placeholder{color:rgba(155,227,155,.45);font-size:14px;letter-spacing:.05em}
+.rg-num.yen input{text-align:right}
+.rg-num:focus-within{box-shadow:0 0 0 3px #3a87d4}
+.lb-right{overflow-y:auto;overscroll-behavior:contain}
+.lb-right .roles{flex:none;overflow:visible}
+.lb-start{position:sticky;bottom:0;z-index:2;background:var(--bg);padding:8px 0 2px}
 
 </style>
 </head>
@@ -2811,7 +2819,7 @@ const isBill = v => v >= 1000;
 function yenOf(shopId, dishId, st){
   const d = dishOf(shopId, dishId); if (!d) return 300;
   const base = 180 + d.comps.length * 140 + (hashStr(shopId + dishId) % 12) * 10;
-  return isEasy(st) ? Math.round(base / 100) * 100 : base;
+  return Math.max(100, Math.round(base / 100) * 100);   // キリのいい ねだん（100円ごと）
 }
 /* お札・硬貨に分ける（多い方から） */
 function splitYen(v){ const out = []; for (const m of MONEY.slice().reverse()){ while (v >= m){ out.push(m); v -= m; } } return out; }
@@ -2824,7 +2832,8 @@ function makePay(st, price, r1, r2){
     return {k:'card', num};
   }
   const up = u => Math.ceil(price / u) * u;
-  const cand = [...new Set([up(100), up(500), up(1000), price < 5000 ? 5000 : up(1000), price < 10000 && !easy ? 10000 : up(1000), price])].filter(v => v >= price);
+  /* お釣りがキリのいい数（100円ごと）になる払い方 */
+  const cand = (easy ? [up(500), up(1000)] : [up(500), up(1000), up(1000), price < 5000 ? 5000 : up(1000), price]).filter(v => v >= price);
   const v = cand[Math.floor(r2 * cand.length) % cand.length];
   /* 端数をそろえて出す人もいる（例：1080円に 1100円） */
   return {k:'cash', v, bills:splitYen(v)};
@@ -5974,16 +5983,31 @@ function regBody(st, r){
   const top = `<div class="rg-top"><div class="face">${animalFace(r.animal, 'happy')}</div><div class="rg-bill"><small>合計</small><b>${fmtYen(r.yen)}<span>円</span></b></div>
     <div class="rg-paid">${card ? `<div class="rg-card"><small>カード</small><b>${r.pay.num.replace(/(\d{4})(?=\d)/g, '$1 ')}</b></div>` : `<small>お預かり ${fmtYen(r.pay.v)}円</small><div class="rg-cash">${r.pay.bills.map(m => `<i class="${isBill(m) ? 'bl' : ''}">${moneyArt(m)}</i>`).join('')}</div>`}</div><div class="pat"><b></b></div></div>`;
   const keys = `<div class="rg-keys">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 0, '消す', '決定'].map(k => `<button class="${k === '決定' ? 'ok' : k === '消す' ? 'sub' : ''}" data-key="${k}">${k}</button>`).join('')}</div>`;
-  if (card) return top + `<div class="rg-ask">カードの番号を入力</div><div class="rg-num"><b data-rgnum></b></div>` + keys;
+  if (card) return top + `<div class="rg-ask">カードの番号を入力</div><label class="rg-num"><input data-rgin inputmode="numeric" pattern="[0-9]*" autocomplete="off" enterkeyhint="done" placeholder="タップで入力"></label>` + keys;
   return top + `<div class="rg-ask">お釣り <b>${easy ? fmtYen(r.pay.v - r.yen) : '？'}</b>円<small>（${fmtYen(r.pay.v)} − ${fmtYen(r.yen)}）</small><button class="btn sm rg-calc" data-rg="calc">電卓</button></div>
-    <div class="rg-num yen"><b data-rgnum></b><span>円</span></div>` + keys;
+    <label class="rg-num yen"><input data-rgin inputmode="numeric" pattern="[0-9]*" autocomplete="off" enterkeyhint="done" placeholder="タップで入力"><span>円</span></label>` + keys;
 }
 function regTray(pb){
   const t = $('[data-rgtray]', pb); if (!t) return;
   const sum = REG.tray.reduce((a, b) => a + b, 0);
   t.innerHTML = REG.tray.length ? REG.tray.map((m, i) => `<i class="${isBill(m) ? 'bl' : ''}" data-rgt="${i}">${moneyArt(m)}</i>`).join('') + `<span class="sum">${fmtYen(sum)}円</span>` : '<span class="none">お釣りをのせる（0円なら そのまま渡す）</span>';
 }
-function regNum(pb){ const n = $('[data-rgnum]', pb); if (!n) return; const r = NET.st && (NET.st.reg || [])[0]; n.textContent = r && r.pay.k === 'cash' ? (REG.num ? fmtYen(+REG.num) : '　') : (REG.num.replace(/(\d{4})(?=\d)/g, '$1 ') || '　'); }
+function regNum(pb){ const n = $('[data-rgin]', pb); if (n && n.value !== REG.num) n.value = REG.num; }
+/* 決定 */
+function regSubmit(box){
+  const r = NET.st && (NET.st.reg || [])[0]; if (!r || r.id !== REG.id) return;
+  if (r.pay.k === 'card'){ if (REG.num === r.pay.num){ sfx('plate'); send({t:'pay', r:r.id, v:REG.num}); } else { sfx('nope'); toastMsg('番号がちがう'); REG.num = ''; } }
+  else { const want = r.pay.v - r.yen, got = +(REG.num || '0'); if (got === want){ sfx('plate'); send({t:'pay', r:r.id, v:got}); } else { sfx('nope'); toastMsg(got > want ? 'お釣りが多い' : 'お釣りが少ない'); REG.num = ''; } }
+  regNum(box);
+}
+const regMax = r => r.pay.k === 'card' ? r.pay.num.length : 5;
+function regType(box, v){
+  const r = NET.st && (NET.st.reg || [])[0]; if (!r || r.id !== REG.id) return;
+  if (v === 'del') REG.num = REG.num.slice(0, -1);
+  else if (v === 'ok') return regSubmit(box);
+  else if (/^\d$/.test(v) && REG.num.length < regMax(r)) REG.num = (r.pay.k !== 'card' && REG.num === '0' ? '' : REG.num) + v;
+  regNum(box);
+}
 function regPaid(f){
   const pb = $('#stations [data-st="reji"] .regi'); if (!pb) return;
   const c = elm(`<div class="rg-coin"><i>${ICON.coin()}</i>+${f.coins}${f.quick ? '<small>早い</small>' : ''}</div>`); pb.append(c); setTimeout(() => c.remove(), 1100);
@@ -6093,13 +6117,7 @@ $('#play').addEventListener('click', e => {
   const k = e.target.closest('[data-key]');
   if (k){
     const v = k.dataset.key; sfx('tap');
-    if (v === '消す') REG.num = REG.num.slice(0, -1);
-    else if (v === '決定'){
-      if (r.pay.k === 'card'){ if (REG.num === r.pay.num){ sfx('plate'); send({t:'pay', r:r.id, v:REG.num}); } else { sfx('nope'); toastMsg('番号がちがう'); REG.num = ''; } }
-      else { const want = r.pay.v - r.yen, got = +(REG.num || '0'); if (got === want){ sfx('plate'); send({t:'pay', r:r.id, v:got}); } else { sfx('nope'); toastMsg(got > want ? 'お釣りが多い' : 'お釣りが少ない'); REG.num = ''; } }
-    }
-    else if (REG.num.length < (r.pay.k === 'card' ? r.pay.num.length : 5)) REG.num = (REG.num === '0' ? '' : REG.num) + v;
-    regNum(box); return;
+    regType(box, v === '消す' ? 'del' : v === '決定' ? 'ok' : v); return;
   }
   const b = e.target.closest('[data-rg]'); if (!b) return;
   if (b.dataset.rg === 'calc'){ sfx('tap'); calcOpen(); }
@@ -6138,6 +6156,23 @@ function calcOpen(){
   });
 }
 function calcShow(){ const c = $('#calc'); if (!c) return; $('.cx-d b', c).textContent = CALC.d; $('.cx-d small', c).textContent = CALC.op && CALC.acc != null ? `${CALC.acc} ${CALC.op}` : ''; }
+
+/* 端末のキーボードでも入力できる（タップで数字キーボード、外付けキーボードもそのまま） */
+document.addEventListener('input', e => {
+  const inp = e.target.closest && e.target.closest('[data-rgin]'); if (!inp) return;
+  const r = NET.st && (NET.st.reg || [])[0]; if (!r) return;
+  REG.num = inp.value.replace(/\D/g, '').slice(0, regMax(r)); if (inp.value !== REG.num) inp.value = REG.num;
+});
+document.addEventListener('keydown', e => {
+  if (curScreen !== 'play' || !NET.st || NET.st.phase !== 'play') return;
+  const box = $('#stations [data-st="reji"] .regi.on'); if (!box) return;
+  const inp = e.target.closest && e.target.closest('[data-rgin]');
+  if (inp){ if (e.key === 'Enter'){ e.preventDefault(); regSubmit(box); } return; }
+  if (e.target.closest && e.target.closest('input,textarea')) return;
+  if (/^\d$/.test(e.key)){ e.preventDefault(); regType(box, e.key); }
+  else if (e.key === 'Backspace'){ e.preventDefault(); regType(box, 'del'); }
+  else if (e.key === 'Enter'){ e.preventDefault(); regType(box, 'ok'); }
+});
 
 /* =====================================================================
    お店カレンダー（3日ごとのお店の交代）
@@ -6298,7 +6333,7 @@ const MISSIONS = [
 ];
 function todayMissions(){
   const k = dayKey(); let h = hashStr('m' + k); const pool = MISSIONS.slice(), out = [];
-  while (out.length < 3){ const m = pool.splice(h % pool.length, 1)[0]; out.push({m, n:m.n[(h >> 3) % m.n.length]}); h = Math.imul(h ^ (h >>> 13), 2654435761) >>> 0; }
+  while (out.length < 3){ const m = pool.splice(h % pool.length, 1)[0]; out.push({m, n:m.n[(h >>> 3) % m.n.length]}); h = Math.imul(h ^ (h >>> 13), 2654435761) >>> 0; }
   return out;
 }
 function missionCheck(){
