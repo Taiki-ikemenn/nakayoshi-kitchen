@@ -1216,6 +1216,40 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .lb-right{overflow-y:auto;overscroll-behavior:contain}
 .lb-right .roles{flex:none;overflow:visible}
 .lb-start{position:sticky;bottom:0;z-index:2;background:var(--bg);padding:8px 0 2px}
+/* ---------- 設定 ---------- */
+.setwrap{flex:1;min-height:0;overflow-y:auto;padding:4px max(3vw,14px) 40px}
+.setgroup{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:6px 14px;margin-bottom:12px;max-width:760px;margin-left:auto;margin-right:auto}
+.setgroup h4{font-size:13px;color:var(--sub);letter-spacing:.1em;padding:6px 0}.setgroup h4 small{margin-left:8px;font-size:11px;letter-spacing:0}
+.setgroup > .btn{margin:6px auto;display:block}
+.setrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:15px;font-weight:700}
+.setrow > span{min-width:0}
+.sw{flex:none;width:52px;height:30px;border-radius:999px;border:none;background:var(--line2);position:relative;transition:background .2s}
+.sw i{position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .2s}
+.sw.on{background:var(--ok)}.sw.on i{left:25px}
+.seg.sm{flex:none;flex-wrap:wrap;justify-content:flex-end}.seg.sm button{font-size:12px;padding:5px 10px}
+/* 設定の反映 */
+body.s-dark{--bg:#1d1a17; --bg2:#26221e; --card:#2a2622; --card2:#24201c; --ink:#f1ebe3; --sub:#a89c8f; --line:#3b352f; --line2:#4a433b; --wall:#1d1a17; --sh:0 1px 2px rgba(0,0,0,.3), 0 10px 28px rgba(0,0,0,.3); --sh2:0 2px 8px rgba(0,0,0,.25); color-scheme:dark}
+body.s-dark .board{background:linear-gradient(160deg,#6b5a45,#5a4a38)}
+body.s-dark .mdesk{background:linear-gradient(180deg,#4a4230,#3d3626)}
+body.s-dark .regi{background:linear-gradient(180deg,#2f3640,#262c35)}
+body.s-dark .sink{background:linear-gradient(180deg,#2c4a52,#24404a)}
+body.s-bigtext .order .nm,body.s-bigtext .crate .lb,body.s-bigtext .platecard .top b,body.s-bigtext .mhead b{font-size:16px}
+body.s-bigtext .panel .ph{font-size:18px}body.s-bigtext .toast,body.s-bigtext #toast{font-size:18px}
+body.s-bigtext .btn{font-size:17px}
+body.s-reduce-motion *,body.s-reduce-motion *::before,body.s-reduce-motion *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+body.s-nodots{background:var(--bg)}
+body.s-lefty #stations{direction:rtl}body.s-lefty #stations > *{direction:ltr}
+body.s-nohowto #title .howto{display:none}
+body.s-noev #title .evbanner,body.s-noev #title .evnext{display:none}
+body.s-nopat #orders .order .pat{visibility:hidden}
+body.s-nodishname #orders .order .nm{display:none}
+body.s-noingname .crate .lb{display:none}
+body.s-nobadge #tabs .bd{display:none!important}
+body.s-noeta #hud .eta{display:none}
+body.s-nowxchip #hud .wxchip{display:none}
+body.s-nowxfx #wxfx{display:none!important}
+body.s-nointrorecipes #ov .menus,body.s-nointrorecipes #ov .menus ~ .lead:first-of-type{display:none}
+.clockchip{font-size:13px;font-weight:900;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-variant-numeric:tabular-nums}
 
 </style>
 </head>
@@ -1243,6 +1277,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
 <section class="screen" id="origscr"></section>
 <section class="screen" id="albumscr"></section>
 <section class="screen" id="graphscr"></section>
+<section class="screen" id="setscr"></section>
 <!-- プレイ -->
 <section class="screen" id="play">
   <div class="hud" id="hud"></div>
@@ -2760,6 +2795,82 @@ function shopIngs(st){
 }
 
 /* =====================================================================
+   設定（50こ）：S('id') で値を読む。保存は nk:set
+   ===================================================================== */
+const SETTINGS = [
+  /* 音 */
+  {id:'sfx', g:'音', n:'効果音', t:'b', d:true},
+  {id:'bgm', g:'音', n:'BGM', t:'b', d:true},
+  {id:'sfxVol', g:'音', n:'効果音の大きさ', t:'c', d:'mid', o:[['low', '小'], ['mid', '中'], ['high', '大']]},
+  {id:'bgmVol', g:'音', n:'BGMの大きさ', t:'c', d:'mid', o:[['low', '小'], ['mid', '中'], ['high', '大']]},
+  {id:'countSound', g:'音', n:'スタート前のカウント音', t:'b', d:true},
+  {id:'vibrate', g:'音', n:'振動（対応している端末）', t:'b', d:false},
+  /* 見た目 */
+  {id:'dark', g:'見た目', n:'画面の色', t:'c', d:'light', o:[['light', '明るい'], ['dark', '暗い']]},
+  {id:'bigText', g:'見た目', n:'文字を大きく', t:'b', d:false},
+  {id:'motion', g:'見た目', n:'動きを減らす', t:'b', d:false},
+  {id:'bgdots', g:'見た目', n:'背景の模様', t:'b', d:true},
+  {id:'leftHand', g:'見た目', n:'左手モード（係の並びを左右反対）', t:'b', d:false},
+  {id:'howto', g:'見た目', n:'タイトルに係の説明', t:'b', d:true},
+  {id:'evBanner', g:'見た目', n:'タイトルにイベントのお知らせ', t:'b', d:true},
+  /* プレイ中の表示 */
+  {id:'patbar', g:'プレイ中の表示', n:'お客の待ち時間バー', t:'b', d:true},
+  {id:'dishName', g:'プレイ中の表示', n:'お客の料理名', t:'b', d:true},
+  {id:'ingName', g:'プレイ中の表示', n:'材料の名前（材料係）', t:'b', d:true},
+  {id:'badges', g:'プレイ中の表示', n:'タブの数字', t:'b', d:true},
+  {id:'eta', g:'プレイ中の表示', n:'あと約○分', t:'b', d:true},
+  {id:'wxchip', g:'プレイ中の表示', n:'天気・時間帯の表示', t:'b', d:true},
+  {id:'wxfx', g:'プレイ中の表示', n:'雨・雪の演出', t:'b', d:true},
+  {id:'clock', g:'プレイ中の表示', n:'時計', t:'b', d:false},
+  {id:'coinfx', g:'プレイ中の表示', n:'コインとハートの演出', t:'b', d:true},
+  {id:'streakBanner', g:'プレイ中の表示', n:'「連続」の表示', t:'b', d:true},
+  {id:'rushBanner', g:'プレイ中の表示', n:'「ラッシュ」の表示', t:'b', d:true},
+  {id:'stamps', g:'プレイ中の表示', n:'仲間のひとこと', t:'b', d:true},
+  {id:'introRecipes', g:'プレイ中の表示', n:'ステージ紹介に作り方', t:'b', d:true},
+  /* そうさ */
+  {id:'guide', g:'そうさ', n:'はじめてガイド（指さし）', t:'b', d:true},
+  {id:'dragSens', g:'そうさ', n:'ドラッグの始まり', t:'c', d:'mid', o:[['low', '少し動かす'], ['mid', 'ふつう'], ['high', '大きく動かす']]},
+  {id:'holdMs', g:'そうさ', n:'焼けた物を取り出す長押し', t:'c', d:'mid', o:[['low', '短い'], ['mid', 'ふつう'], ['high', '長い']]},
+  {id:'confirmQuit', g:'そうさ', n:'やめるときに確認', t:'b', d:true},
+  {id:'wakeLock', g:'そうさ', n:'プレイ中は画面を暗くしない', t:'b', d:true},
+  {id:'autoNext', g:'そうさ', n:'ひとりのとき自動で次のステージ', t:'b', d:false},
+  /* お店のルール（ホストの設定がその部屋で使われる） */
+  {id:'diffDef', g:'お店のルール', n:'はじめの難しさ', t:'c', d:'normal', o:[['easy', 'やさしい'], ['normal', 'ふつう']]},
+  {id:'req', g:'お店のルール', n:'お客のリクエスト', t:'b', d:true},
+  {id:'resv', g:'お店のルール', n:'予約のお客', t:'b', d:true},
+  {id:'weather', g:'お店のルール', n:'天気', t:'c', d:'rand', o:[['rand', 'いろいろ'], ['hare', 'いつも晴れ']]},
+  {id:'tod', g:'お店のルール', n:'時間帯の効果', t:'b', d:true},
+  {id:'course', g:'お店のルール', n:'コース料理', t:'b', d:true},
+  {id:'hurry', g:'お店のルール', n:'急ぎのお客', t:'b', d:true},
+  {id:'rush', g:'お店のルール', n:'ラッシュ', t:'b', d:true},
+  {id:'burn', g:'お店のルール', n:'焦げる', t:'b', d:true},
+  {id:'chopEasy', g:'お店のルール', n:'切る回数を少なく', t:'b', d:false},
+  {id:'measWide', g:'お店のルール', n:'計るときのずれを広く', t:'b', d:false},
+  {id:'npcSpeed', g:'お店のルール', n:'NPCの速さ', t:'c', d:'mid', o:[['low', 'ゆっくり'], ['mid', 'ふつう'], ['high', 'はやい']]},
+  {id:'introShort', g:'お店のルール', n:'ステージ紹介を短く', t:'b', d:false},
+  {id:'favAnimal', g:'お店のルール', n:'よく来るお客', t:'c', d:'all', o:[['all', 'いろいろ'], ['neko', 'ねこ'], ['inu', 'いぬ'], ['usagi', 'うさぎ'], ['kuma', 'くま'], ['panda', 'パンダ']]},
+  /* そのほか */
+  {id:'loginPopup', g:'そのほか', n:'ログインボーナスの画面', t:'b', d:true},
+  {id:'rankAuto', g:'そのほか', n:'ランキングの自動更新', t:'b', d:true},
+  {id:'invites', g:'そのほか', n:'招待を受け取る', t:'b', d:true},
+  {id:'pubSolo', g:'そのほか', n:'ひとりプレイをみんなが見に来られる', t:'b', d:true}
+];
+const SETV = () => { try{ return JSON.parse(localStorage.getItem('nk:set') || '{}'); }catch(e){ return {}; } };
+function S(id){ const v = SETV(); if (id in v) return v[id]; const d = SETTINGS.find(x => x.id === id); return d ? d.d : undefined; }
+function setS(id, val){ const v = SETV(); v[id] = val; localStorage.setItem('nk:set', JSON.stringify(v)); }
+/* 前からある保存と合わせる */
+(function migrate(){
+  const v = SETV(); if (v._m) return;
+  if (localStorage.getItem('nk:sound') === '0') v.sfx = false;
+  if (localStorage.getItem('nk:music') === '0') v.bgm = false;
+  try{ if (localStorage.getItem('nk:guide') === 'false') v.guide = false; if (localStorage.getItem('nk:pub') === 'false') v.pubSolo = false; if (JSON.parse(localStorage.getItem('nk:diff') || '"normal"') === 'easy') v.diffDef = 'easy'; }catch(e){}
+  v._m = 1; localStorage.setItem('nk:set', JSON.stringify(v));
+})();
+/* ホストのルールを部屋の状態へ（クライアントも同じ値で表示できる） */
+const hostOpt = () => ({req:S('req'), resv:S('resv'), wx:S('weather'), tod:S('tod'), course:S('course'), hurry:S('hurry'), rush:S('rush'), burn:S('burn'), chop:S('chopEasy'), tol:S('measWide'), npc:S('npcSpeed'), intro:S('introShort'), fav:S('favAnimal')});
+const OPT = (st, k) => { const o = st && st.opt; return o && k in o ? o[k] : hostOpt()[k]; };
+
+/* =====================================================================
    計る係・レジ係（データ）
    ===================================================================== */
 /* 計り方：scale＝はかり（g・長押し） cup＝計量カップ（ml/cc・メモリまで長押し） spoon＝計量スプーン（大さじ/小さじ・ドラッグ）
@@ -2807,7 +2918,7 @@ function measTarget(st, c, r){
 }
 /* ずれてもいい量（強化で広がります） */
 const measTol = (st, mt, pid) => {
-  const up = 1 + .5 * pUp(st, pid, 'gauge');
+  const up = (1 + .5 * pUp(st, pid, 'gauge')) * (OPT(st, 'tol') ? 1.6 : 1);
   if (mt.k === 'cup') return Math.round((isEasy(st) ? 40 : 25) * up);
   return Math.max(isEasy(st) ? 12 : 8, Math.round(mt.v * (isEasy(st) ? .22 : .14) * up));
 };
@@ -3244,8 +3355,8 @@ addMenu('yoshoku', [], [{id:'y_ebicream', name:'えびクリームパスタ', co
 const BURN = 9000;          // できあがりから こげるまで
 /* やさしい：連打が少なく、焦げにくく、お客が長く待つ */
 const isEasy = st => !!st && st.diff === 'easy';
-const chopN = (c, st, pid) => { const n = (ING[c].chop || 4) - pUp(st, pid, 'knife'); return isEasy(st) ? Math.max(2, Math.ceil(n * .6)) : Math.max(2, n); };   // 何回たたくと切れるか
-const burnMs = st => isEasy(st) ? BURN * 1.8 : BURN;
+const chopN = (c, st, pid) => { const n = Math.round(((ING[c].chop || 4) - pUp(st, pid, 'knife')) * (OPT(st, 'chop') ? .6 : 1)); return isEasy(st) ? Math.max(2, Math.ceil(n * .6)) : Math.max(2, n); };   // 何回たたくと切れるか
+const burnMs = st => OPT(st, 'burn') === false ? 1e9 : isEasy(st) ? BURN * 1.8 : BURN;
 const mixN = (st, pid) => Math.max(1, (isEasy(st) ? 2 : 3) - pUp(st, pid, 'whisk'));       // 何周まぜるか
 const washN = (st, pid) => Math.max(3, (isEasy(st) ? 4 : 7) - 2 * pUp(st, pid, 'sponge'));      // 何往復こするか
 const on = (st, r) => !!st && (st.enabled || BASE_ROLES).includes(r);
@@ -3330,7 +3441,7 @@ function startStage(st, n){
   st.queue = st.cfg.queue.slice(); delete st.cfg.queue;
   /* 予約のお客（ステージ2から。決まった時間に来る） */
   st.resv = null;
-  if (n >= 2 && !st.one && st.cfg.total >= 4){ const ds = st.cfg.dishes; st.resv = {dish:ds[Math.floor(Math.random() * ds.length)], animal:ANIMAL_KEYS[Math.floor(Math.random() * ANIMAL_KEYS.length)], at:0, came:0}; st.cfg.total++; }
+  if (n >= 2 && !st.one && st.cfg.total >= 4 && OPT(st, 'resv') !== false){ const ds = st.cfg.dishes; st.resv = {dish:ds[Math.floor(Math.random() * ds.length)], animal:ANIMAL_KEYS[Math.floor(Math.random() * ANIMAL_KEYS.length)], at:0, came:0}; st.cfg.total++; }
   st.orders = []; st.items = []; st.streak = 0; st.lastServe = 0; st.stats = {}; st.maxStreak = 0; st.hurryServed = 0; st.lastAct = {}; st.team = 0; st.bossDone = 0; st.courseDone = 0;
   st.clean = on(st, 'arau') ? st.cfg.maxActive + 1 + 2 * upLv(st, 'plate') : null; st.fast = null; st.dishN = {}; st.sink = []; st.rushOn = false; st.coins = 0; st.served = 0; st.missed = 0; st.result = null; st.reg = []; st.regN = 0; st.reqDone = 0; st.resvDone = 0; st.npcT = {};
   st.phase = 'intro'; st.introUntil = st.now + (st.cfg.newDish ? 6500 + Math.max(0, (st.cfg.newDishes || []).length - 1) * 1500 : 3500);
@@ -3353,7 +3464,7 @@ function tick(st, now){
     if (q.group){ o.gid = o.id; o.pat = Math.round(st.cfg.patience * 1.5); o.until = now + o.pat;
       q.group.slice(1).forEach(dish => { const o2 = {id:nid(st), dish, animal:ANIMAL_KEYS[Math.floor(Math.random() * ANIMAL_KEYS.length)], at:now, until:now + o.pat, pat:o.pat, plate:[], state:'wait', boss:1, gid:o.id}; st.orders.push(o2); }); }
     if (q.course){ o.course = q.course; o.ci = 0; }
-    if (!q.boss && !q.course && !q.group && st.stage >= 2 && Math.random() < .22){ const cs = dishOf(st.shop, o.dish).comps; if (cs.length >= 3 && Math.random() < .5) o.req = {k:'nuki', c:cs[cs.length - 1]}; else o.req = {k:'omori', c:cs[cs.length - 1]}; }
+    if (OPT(st, 'req') !== false && !q.boss && !q.course && !q.group && st.stage >= 2 && Math.random() < .22){ const cs = dishOf(st.shop, o.dish).comps; if (cs.length >= 3 && Math.random() < .5) o.req = {k:'nuki', c:cs[cs.length - 1]}; else o.req = {k:'omori', c:cs[cs.length - 1]}; }
     st.orders.push(o); st.nextAt = now + st.cfg.gap * (q.rush ? .3 : 1); fx(st, 'arrive', {o:o.id}); ch = true;
     if (q.rush && !st.rushOn){ st.rushOn = true; fx(st, 'rush'); }
     if (!q.rush) st.rushOn = false;
@@ -3587,7 +3698,7 @@ const TOD = {asa:{n:'朝', d:'お客がのんびり'}, hiru:{n:'お昼', d:'お�
 function todNow(t = new Date()){ const h = t.getHours(); return h >= 5 && h < 11 ? 'asa' : h < 15 ? 'hiru' : h < 17 ? 'oyatsu' : h < 20 ? 'yu' : 'yoru'; }
 function applyWeather(st, n){
   const m = new Date().getMonth() + 1, pool = ['hare', 'hare', 'kumori', 'ame'].concat(m === 12 || m <= 2 ? ['yuki', 'yuki'] : []);
-  st.wx = pool[Math.floor(Math.random() * pool.length)]; st.tod = todNow();
+  st.wx = OPT(st, 'wx') === 'hare' ? 'hare' : pool[Math.floor(Math.random() * pool.length)]; st.tod = OPT(st, 'tod') === false ? '' : todNow();
   const q = st.cfg.queue, c = st.cfg;
   const add = k => { for (let i = 0; i < k; i++){ const j = Math.floor(Math.random() * Math.max(1, q.length - 1)); q.splice(j + 1, 0, {dish:q[j].dish === undefined ? c.dishes[0] : c.dishes[Math.floor(Math.random() * c.dishes.length)], animal:ANIMAL_KEYS[Math.floor(Math.random() * ANIMAL_KEYS.length)]}); } };
   const drop = k => { for (let i = 0; i < k && q.length > 4; i++){ const j = q.findIndex((x, ix) => ix >= 2 && !x.boss && !x.group && !x.course); if (j >= 0) q.splice(j, 1); } };
@@ -3634,7 +3745,7 @@ function npcTick(st, now){
   for (const r of list){
     if (now < (st.npcT[r] || 0)) continue;
     const ok = npcAct(st, r); ch = ch || ok;
-    st.npcT[r] = now + (ok ? NPC_MS[r] * (isEasy(st) ? .85 : 1) : 400);
+    st.npcT[r] = now + (ok ? NPC_MS[r] * (isEasy(st) ? .85 : 1) * ({low:1.6, mid:1, high:.6}[OPT(st, 'npc')] || 1) : 400);
   }
   return ch;
 }
@@ -4650,7 +4761,7 @@ function decoEnd(){
 }
 window.addEventListener('pointermove', e => {
   if (GEST || DECO){ e.preventDefault(); gestMove(e); decoMove(e); return; }
-  if (DRAG.pending && Math.hypot(e.clientX - DRAG.pending.x, e.clientY - DRAG.pending.y) > 8) beginDrag();
+  if (DRAG.pending && Math.hypot(e.clientX - DRAG.pending.x, e.clientY - DRAG.pending.y) > ({low:4, mid:8, high:14}[S('dragSens')] || 8)) beginDrag();
   if (DRAG.on){ e.preventDefault(); moveDrag(e.clientX, e.clientY); }
 }, {passive:false});
 window.addEventListener('pointerup', e => {
@@ -4761,7 +4872,7 @@ $('#play').addEventListener('pointerdown', e => {
     if (sl.dataset.pend === sl.dataset.i) return;
     if (!sl.classList.contains('ready')){ sfx('tap'); toastMsg('まだ焼けていない'); return; }
     const id = sl.dataset.i, burnt = sl.classList.contains('burnt');
-    holdStart(sl, 450, () => {
+    holdStart(sl, {low:250, mid:450, high:700}[S('holdMs')] || 450, () => {
       if (sl.dataset.i !== id) return;
       if (burnt) sfx('trash'); else { sfx('out'); fly(sl, $('.it', sl).innerHTML); }
       sl.dataset.pend = id; sl.classList.add('taken'); send({t:'out', i:id});
@@ -4810,7 +4921,7 @@ $('#play').addEventListener('click', async e => {
   if (e.target.closest('[data-a="quit"]')){
     sfx('tap'); endDrag(true);
     const soloLike = NET.mode === 'solo' || (NET.st.soloPub && NET.isHost);
-    if (!(await ask(soloLike ? 'やめる？' : '部屋から出る？', soloLike ? 'やめる' : '出る', '続ける'))) return;
+    if (S('confirmQuit') && !(await ask(soloLike ? 'やめる？' : '部屋から出る？', soloLike ? 'やめる' : '出る', '続ける'))) return;
     if (NET.mode === 'solo') stopNet(); else await leaveRoom();
     bgmStop(); renderTitle();
   }
@@ -6405,7 +6516,7 @@ function renderWeek(){
     if (!list.length){ box.innerHTML = '<div class="loading">まだ記録なし。ステージを遊ぶと載る</div>'; return; }
     box.innerHTML = list.map((x, i) => `<div class="rrow ${x.id === PID ? 'me' : ''} ${i < 3 ? 'top' + (i + 1) : ''}"><span class="no">${i + 1}</span><i>${chef({color:x.color || COLORS[0], hat:x.hat || 'chef', skin:x.skin || 0, cloth:x.cloth || 'basic', mood:'happy'})}</i><b>${esc(x.name || 'コック')}${i === 0 ? '<em class="wkmvp">今週のMVP</em>' : ''}</b><span class="sc">${x.score}<small>コイン</small></span><span class="sc2">笑顔 ${x.served || 0}</span></div>`).join('');
   });
-  load(); clearInterval(weekTimer); weekTimer = setInterval(() => { if (curScreen !== 'weekscr'){ clearInterval(weekTimer); return; } load(); }, 10000);
+  load(); clearInterval(weekTimer); weekTimer = setInterval(() => { if (curScreen !== 'weekscr'){ clearInterval(weekTimer); return; } if (S('rankAuto')) load(); }, 10000);
 }
 $('#weekscr').addEventListener('click', e => { if (e.target.closest('[data-wk="back"]')){ sfx('tap'); renderTitle(); } });
 
@@ -6428,7 +6539,7 @@ let invSeen = LSJ.get('nk:invSeen', 0);
   whenFB().then(() => {
     FBX.onSnapshot(FBX.doc(FBX.db, INV_ROOT, PID), snap => {
       const v = snap.exists() && snap.data(); if (!v || !v.at || v.at <= invSeen || Date.now() - v.at > 10 * 60e3) return;
-      invSeen = v.at; LSJ.set('nk:invSeen', invSeen);
+      invSeen = v.at; LSJ.set('nk:invSeen', invSeen); if (!S('invites')) return;
       if (NET.mode === 'room' && NET.code === v.code) return;
       if (curScreen === 'play' && NET.st && NET.st.phase === 'play'){ toastMsg(`${v.from}から招待（合言葉 ${v.code}）`); return; }
       sfx('arrive');
@@ -6699,6 +6810,7 @@ function loginBonus(){
   LSJ.set('nk:login', {last:today, streak}); WALLET.add(coins);
   if (day === 7){ const ms = LSJ.get('nk:ministar', {}); ms['login:' + today] = 1; LSJ.set('nk:ministar', ms); }
   setTimeout(() => {
+    if (!S('loginPopup')){ toastMsg(`ログインボーナス ${coins}コイン${day === 7 ? '・★1' : ''}`); return; }
     if (curScreen !== 'title' || $('#ov .overlay')) return;
     sfx('star');
     const o = overlay(`<h3>ログインボーナス</h3><div class="lead">${streak}日連続${streak > 7 ? '' : ''}</div>
@@ -6742,6 +6854,108 @@ renderTitle = function(){
 $('#title').addEventListener('click', e => {
   const b = e.target.closest('[data-x="prac"],[data-x="orig"],[data-x="album"],[data-x="graph"]'); if (!b) return; sfx('tap');
   const x = b.dataset.x; if (x === 'prac') showPractice(); if (x === 'orig') renderOrig(); if (x === 'album') renderAlbum(); if (x === 'graph') renderGraph();
+});
+if (curScreen === 'title') renderTitle();
+
+/* =====================================================================
+   設定画面と、設定の反映
+   ===================================================================== */
+/* 前からある保存と同じにしておく */
+function setSide(id, v){
+  if (id === 'sfx'){ SND.on = !!v; localStorage.setItem('nk:sound', v ? '1' : '0'); if (!v) bgmStop(); }
+  if (id === 'bgm'){ SND.music = !!v; localStorage.setItem('nk:music', v ? '1' : '0'); if (!v) bgmStop(); }
+  if (id === 'guide') LSJ.set('nk:guide', !!v);
+  if (id === 'pubSolo') LSJ.set('nk:pub', !!v);
+  if (id === 'diffDef') LSJ.set('nk:diff', v);
+  if (id === 'sfxVol' || id === 'bgmVol') applyVol();
+  applyBody();
+}
+const SVAL = id => { if (id === 'sfx') return SND.on; if (id === 'bgm') return SND.music; if (id === 'guide') return LSJ.get('nk:guide', true); if (id === 'pubSolo') return LSJ.get('nk:pub', true); return S(id); };
+function applyVol(){ if (!SND.ctx) return; SND.sfx.gain.value = {low:.4, mid:.8, high:1.25}[S('sfxVol')] || .8; SND.bgm.gain.value = {low:.07, mid:.16, high:.3}[S('bgmVol')] || .16; }
+const _actx12 = actx;
+actx = function(){ const fresh = !SND.ctx, c = _actx12(); if (c && fresh) applyVol(); return c; };
+const _sfx12 = sfx;
+sfx = function(name){
+  if (name === 'count' && !S('countSound')) return;
+  if (S('vibrate') && navigator.vibrate && ['tap', 'chop', 'pop', 'take', 'nope'].includes(name)){ try{ navigator.vibrate(name === 'nope' ? [20, 30, 20] : 12); }catch(e){} }
+  _sfx12(name);
+};
+const BODY_SET = {dark:v => v === 'dark', bigtext:() => S('bigText'), 'reduce-motion':() => S('motion'), nodots:() => !S('bgdots'), lefty:() => S('leftHand'), nohowto:() => !S('howto'), noev:() => !S('evBanner'),
+  nopat:() => !S('patbar'), nodishname:() => !S('dishName'), noingname:() => !S('ingName'), nobadge:() => !S('badges'), noeta:() => !S('eta'), nowxchip:() => !S('wxchip'), nowxfx:() => !S('wxfx'), nointrorecipes:() => !S('introRecipes')};
+function applyBody(){ const b = document.body; Object.entries(BODY_SET).forEach(([c, f]) => b.classList.toggle('s-' + c, !!f(S('dark')))); const m = $('meta[name=theme-color]'); if (m && S('dark') === 'dark') m.content = '#1d1a17'; }
+applyBody();
+
+/* 演出 */
+const _burst12 = burstOrder;
+burstOrder = function(oid, coins){ if (S('coinfx')) _burst12(oid, coins); };
+const _banner12 = banner;
+banner = function(t, cls){ if (!S('streakBanner') && /^連続/.test(t)) return; if (!S('rushBanner') && t === 'ラッシュ') return; _banner12(t, cls); };
+const _showStamp12 = showStamp;
+showStamp = function(f){ if (!S('stamps') && f.p !== PID) return; _showStamp12(f); };
+
+/* ホストのルール（部屋の状態に入れる） */
+const _startStage12 = startStage;
+startStage = function(st, n){
+  st.opt = hostOpt();
+  _startStage12(st, n);
+  const o = st.opt;
+  st.queue.forEach(q => { if (!o.course) delete q.course; if (!o.hurry) delete q.hurry; if (!o.rush) delete q.rush; });
+  if (!o.rush) st.cfg.rush = 0; if (!o.hurry) st.cfg.hurry = 0;
+  if (o.fav && o.fav !== 'all') st.queue.forEach(q => { if (Math.random() < .6) q.animal = o.fav; });
+  if (o.intro){ const t = st.now + (st.cfg.newDish ? 3500 : 2200), d = st.introUntil - t; st.introUntil = t; if (st.resv && st.resv.at) st.resv.at -= d; }
+};
+
+/* 時計・画面を暗くしない・自動で次へ */
+let WAKE = null;
+async function wakeOn(){ if (WAKE || !S('wakeLock') || !navigator.wakeLock) return; try{ WAKE = await navigator.wakeLock.request('screen'); WAKE.addEventListener('release', () => { WAKE = null; }); }catch(e){} }
+function wakeOff(){ if (WAKE){ try{ WAKE.release(); }catch(e){} WAKE = null; } }
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && curScreen === 'play') wakeOn(); });
+const _renderPlay12 = renderPlay;
+renderPlay = function(){
+  _renderPlay12();
+  if (curScreen !== 'play' || !NET.st) return;
+  wakeOn();
+  const hud = $('#hud'); if (!hud) return;
+  let c = $('.clockchip', hud);
+  if (S('clock') && !c){ c = elm('<span class="clockchip"></span>'); const co = $('.coins', hud); if (co) hud.insertBefore(c, co); }
+  if (c){ if (!S('clock')) c.remove(); else { const d = new Date(), t = `${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`; if (c.textContent !== t) c.textContent = t; } }
+};
+setInterval(() => { if (curScreen === 'play' && S('clock')){ const c = $('#hud .clockchip'); if (c){ const d = new Date(); c.textContent = `${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`; } } }, 15000);
+const _renderTitle12 = renderTitle;
+renderTitle = function(){
+  wakeOff(); _renderTitle12();
+  const foot = $('#title .title-foot'); if (foot && !$('[data-a="settings"]', foot)) foot.insertBefore(elm(`<button class="btn sm" data-a="settings">設定</button>`), foot.firstChild.nextSibling);
+};
+$('#title').addEventListener('click', e => { if (e.target.closest('[data-a="settings"]')){ e.stopPropagation(); sfx('tap'); renderSettings(); } }, true);
+let autoNextT = null;
+const _showResult12 = showResult;
+showResult = function(){
+  _showResult12();
+  clearTimeout(autoNextT);
+  const st = NET.st; if (!st || NET.mode !== 'solo' || !S('autoNext') || st.practice || st.vsRun) return;
+  const btn = $('#ov [data-r="next"]'); if (!btn) return;
+  let k = 6; const tick = () => { if (!document.body.contains(btn)) return; k--; btn.textContent = `次のステージ（${k}）`; if (k <= 0){ btn.click(); return; } autoNextT = setTimeout(tick, 1000); };
+  autoNextT = setTimeout(tick, 1000);
+};
+if (typeof rankTick === 'function'){ const _rankTick12 = rankTick; rankTick = function(){ if (!S('rankAuto')){ const c = $('#rankCd'); if (c) c.textContent = '自動更新はオフ（設定）'; if (curScreen !== 'rank'){ clearInterval(rankTimer); rankTimer = null; } return; } _rankTick12(); }; }
+
+/* ---------- 設定画面 ---------- */
+function renderSettings(){
+  const groups = [...new Set(SETTINGS.map(s => s.g))];
+  $('#setscr').innerHTML = `<div class="topbar"><button class="btn round" data-sb="back" aria-label="戻る"><span class="ic mono">${ICON.back()}</span></button><h2>設定</h2><span class="starcount">${SETTINGS.length}こ</span></div>
+    <div class="setwrap">${groups.map(g => `<div class="setgroup"><h4>${esc(g)}${g === 'お店のルール' ? '<small>ホストの設定がその部屋で使われる</small>' : ''}</h4>${SETTINGS.filter(s => s.g === g).map(s => { const v = SVAL(s.id);
+      return `<div class="setrow"><span>${esc(s.n)}</span>${s.t === 'b' ? `<button class="sw ${v ? 'on' : ''}" data-sid="${s.id}" role="switch" aria-checked="${v ? 'true' : 'false'}"><i></i></button>` : `<div class="seg sm">${s.o.map(([k, t]) => `<button data-sid="${s.id}" data-sv="${k}" class="${v === k ? 'on' : ''}">${esc(t)}</button>`).join('')}</div>`}</div>`; }).join('')}</div>`).join('')}
+      <div class="setgroup"><button class="btn" data-sb="reset">設定を元に戻す</button></div></div>`;
+  show('setscr');
+}
+$('#setscr').addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.sb === 'back'){ sfx('tap'); renderTitle(); return; }
+  if (b.dataset.sb === 'reset'){ sfx('tap'); if (!(await ask('設定を元に戻す？', '戻す'))) return; localStorage.setItem('nk:set', JSON.stringify({_m:1})); SETTINGS.forEach(s => setSide(s.id, s.d)); renderSettings(); toastMsg('元に戻した'); return; }
+  const id = b.dataset.sid; if (!id) return;
+  const def = SETTINGS.find(s => s.id === id), v = def.t === 'b' ? !SVAL(id) : b.dataset.sv;
+  setS(id, v); setSide(id, v); sfx('tap');
+  const y = $('#setscr .setwrap').scrollTop; renderSettings(); $('#setscr .setwrap').scrollTop = y;
 });
 if (curScreen === 'title') renderTitle();
 
