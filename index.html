@@ -1384,6 +1384,10 @@ body.s-nointrorecipes #ov .menus,body.s-nointrorecipes #ov .menus ~ .lead:first-
 .ptgain i{width:26px;height:26px;display:block}.ptgain i svg{width:100%;height:100%;display:block}
 .btn.pink{background:#e2456f;color:#fff;border-color:#e2456f}
 .ptmark{white-space:nowrap}
+.wchip{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:900;background:#fff3df;border:1px solid #f0c890;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.wchip small{font-size:10px;color:#e0913a}.wchip em{font-style:normal;font-size:10px;color:#fff;background:#e2456f;border-radius:999px;padding:0 6px}
+.wfloat{position:fixed;transform:translateX(-50%);z-index:90;font-weight:900;color:#e0913a;font-size:18px;pointer-events:none;animation:wfl 1.2s ease-out forwards}
+@keyframes wfl{to{transform:translate(-50%,-26px);opacity:0}}
 
 </style>
 </head>
@@ -7770,7 +7774,7 @@ $('#rank').addEventListener('click', e => {
 /* =====================================================================
    バージョンと再読み込み（タイトルのメニューの下）
    ===================================================================== */
-const APP_VER = '3.22.0';
+const APP_VER = '3.23.0';
 function hardReload(){
   sfx('tap');
   /* 古い保存を使わず、いちばん新しいものを読みこむ */
@@ -7850,6 +7854,43 @@ $('#gachascr').addEventListener('click', e => {
   if (TICKETS() <= 0) return; LSJ.set('nk:ticket', TICKETS() - 1); WALLET.add(50); gachaRun(1);
 }, true);
 if (curScreen === 'title') renderTitle();
+
+/* =====================================================================
+   見ている人（観戦・幽霊）にもコイン：お店のコインが増えるたびに、その2倍が自分の財布へ
+   （結果の画面でまとめて入れるのはやめて、二重にならないようにする）
+   ===================================================================== */
+const isViewer = st => !!(st && st.players && st.players[PID] && (st.players[PID].watch || st.players[PID].ghost));
+let WCH = {key:'', coins:0, total:0};
+function watchCoins(){
+  const st = NET.st; if (!st || !isViewer(st) || !(st.phase === 'play' || st.phase === 'result')) return;
+  const key = `${NET.code}:${st.stage}:${st.startAt || st.introUntil || 0}`;
+  if (WCH.key !== key){ WCH = {key, coins:st.coins || 0, total:0}; return; }
+  const d = (st.coins || 0) - WCH.coins; if (d <= 0){ WCH.coins = st.coins || 0; return; }
+  WCH.coins = st.coins; const add = d * 2; WCH.total += add; WALLET.add(add);
+  const hud = $('#hud'); if (!hud) return;
+  let c = $('.wchip', hud); if (!c){ c = elm('<span class="wchip"></span>'); hud.insertBefore(c, $('.coins', hud)); }
+  c.innerHTML = `<small>見てる</small>自分 +${WCH.total}<em>2倍</em>`;
+  const f = elm(`<div class="wfloat">+${add}</div>`); const r = c.getBoundingClientRect(); f.style.left = (r.left + r.width / 2) + 'px'; f.style.top = (r.bottom + 4) + 'px'; document.body.append(f); setTimeout(() => f.remove(), 1200);
+}
+const _renderPlay17 = renderPlay;
+renderPlay = function(){ _renderPlay17(); try{ watchCoins(); }catch(e){} };
+/* 結果のときは、もう入れてあるので二重に入れない */
+const _recordResult17 = recordResult;
+recordResult = function(r){
+  if (!isViewer(NET.st)) return _recordResult17(r);
+  const w = WALLET.get(), out = _recordResult17(r), extra = WALLET.get() - w - Math.round(r.coins * (1 + .1 * ((UP().tip) || 0)));
+  LSJ.set('nk:wallet', w + Math.max(0, extra));   // スタンプなどのおまけだけ残す
+  return out;
+};
+const _showResult17 = showResult;
+showResult = function(){
+  _showResult17();
+  const st = NET.st; if (!isViewer(st)) return;
+  const c = $('#ov .ovcard'); if (!c) return;
+  const g = $('.gain', c), line = `<span class="pill achp"><i>${ICON.coin()}</i>見ていたボーナス +${WCH.total}（2倍）</span>`;
+  if (g) g.insertAdjacentHTML('afterbegin', line); else c.insertBefore(elm(`<div class="gain">${line}</div>`), $('.ov-btns', c));
+  $$('.gain .pill', c).forEach(p => { if (/財布 \+/.test(p.textContent)) p.remove(); });
+};
 
 </script>
 </body>
