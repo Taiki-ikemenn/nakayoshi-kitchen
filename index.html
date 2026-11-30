@@ -1370,6 +1370,9 @@ body.s-nointrorecipes #ov .menus,body.s-nointrorecipes #ov .menus ~ .lead:first-
 .minicard.v2 > i svg{width:100%;height:100%;display:block}
 .mmeta em.gchip{flex:none}
 .rkpl button i svg,.pd i svg,.rrow i svg,.rkg i svg,.frrow i svg,.trpick i svg,.csitem .av svg,.pcard .av svg,.orig-ings i svg,.orig-item i svg,.photo .pic i svg,.lgdays i svg,.wkroles i svg,.resvchip i svg,.wxchip i svg,.origline i svg,.npcline i svg{width:100%;height:100%;display:block}
+.verline{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px auto 4px;font-size:13px;color:var(--sub)}
+.verline b{color:var(--ink);font-variant-numeric:tabular-nums}
+.verbox{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;font-weight:700}
 
 </style>
 </head>
@@ -7752,6 +7755,31 @@ $('#rank').addEventListener('click', e => {
   if (b.dataset.rkpick){ e.stopImmediatePropagation(); sfx('tap'); rankPicker(); }
   if (b.dataset.rkplay){ e.stopImmediatePropagation(); sfx('tap'); startMini(b.dataset.rkplay); }
 }, true);
+
+/* =====================================================================
+   バージョンと再読み込み（タイトルのメニューの下）
+   ===================================================================== */
+const APP_VER = '3.21.0';
+function hardReload(){
+  sfx('tap');
+  /* 古い保存を使わず、いちばん新しいものを読みこむ */
+  const go = () => location.replace(location.pathname + '?v=' + Date.now());
+  try{ if (window.caches && caches.keys) caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k)))).finally(go); else go(); }catch(e){ go(); }
+}
+const _renderTitle15 = renderTitle;
+renderTitle = function(){
+  _renderTitle15();
+  const t = $('#title'); if (!t || $('.verline', t)) return;
+  const sub = $('.title-sub', t), line = elm(`<div class="verline"><span>バージョン <b>v${APP_VER}</b></span><button class="btn sm" data-a="reload">再読み込み</button></div>`);
+  if (sub) sub.after(line); else t.append(line);
+};
+$('#title').addEventListener('click', e => { if (e.target.closest('[data-a="reload"]')){ e.stopPropagation(); hardReload(); } }, true);
+const _renderSettings15 = renderSettings;
+renderSettings = function(){ _renderSettings15(); const w = $('#setscr .setwrap'); if (w) w.insertAdjacentHTML('beforeend', `<div class="setgroup verbox"><span>バージョン v${APP_VER}</span><button class="btn sm" data-a="reload2">再読み込み</button></div>`); };
+$('#setscr').addEventListener('click', e => { if (e.target.closest('[data-a="reload2"]')){ e.stopImmediatePropagation(); hardReload(); } }, true);
+/* ?v= は使い終わったら消す（ブックマークをきれいに） */
+if (/[?&]v=\d+/.test(location.search)){ const u = new URLSearchParams(location.search); u.delete('v'); history.replaceState(null, '', location.pathname + (u.toString() ? '?' + u : '')); }
+if (curScreen === 'title') renderTitle();
 
 </script>
 </body>
