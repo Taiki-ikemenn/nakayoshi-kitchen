@@ -2827,7 +2827,7 @@ function splitYen(v){ const out = []; for (const m of MONEY.slice().reverse()){ 
 function makePay(st, price, r1, r2){
   const easy = isEasy(st);
   if (r1 < (easy ? .2 : .3)){
-    const len = easy ? 4 : 8;
+    const len = 4;
     let num = ''; for (let i = 0; i < len; i++) num += Math.floor((hashStr(String(r2 * 1e9 + i)) % 10));
     return {k:'card', num};
   }
